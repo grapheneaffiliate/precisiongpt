@@ -90,7 +90,7 @@ footer{padding:2px 10px 30px;text-align:center;color:var(--muted);font-size:13px
 <main>
 <section class="hero"><div><div class="upper">Mixed precision &nbsp; / &nbsp; Research and software</div><h1>Run GPT‑2 on a CPU with a <span>92.4 MB model.</span></h1>
 <p>One vocabulary table handles both input and output. Eight directions stay in higher precision while the CPU rounds the remaining activations.</p>
-<div class="actions"><a class="button server" href="https://github.com/grapheneaffiliate/precisiongpt/releases/download/v1.0.0/PrecisionGPT-Windows-x64.zip" download>Download for Windows · 93.6 MB</a><a href="#files" class="server">Linux and source files</a></div>
+<div class="actions"><a class="button server" href="PrecisionGPT-Windows-x64.zip" download>Download for Windows · 93.6 MB</a><a href="#files" class="server">Linux and source files</a></div>
 <p class="hint">This interactive calculator runs offline. GPT‑2 continues text and can produce unreliable or offensive output.</p>
 </div><aside>
 <div class="upper">Serialized model size</div>
@@ -173,15 +173,15 @@ footer{padding:2px 10px 30px;text-align:center;color:var(--muted);font-size:13px
 <div class="grid2">
 <div class="links server">
 <h3>Offline model</h3>
-<a href="https://github.com/grapheneaffiliate/precisiongpt/releases/download/v1.0.0/PrecisionGPT-Windows-x64.zip" download>Windows x64 · 93.6 MB ZIP</a><br>
-<a href="https://github.com/grapheneaffiliate/precisiongpt/releases/download/v1.0.0/PrecisionGPT-Linux-x64.zip" download>Linux x64 · 93.2 MB ZIP</a>
+<a href="PrecisionGPT-Windows-x64.zip" download>Windows x64 · 93.6 MB ZIP</a><br>
+<a href="PrecisionGPT-Linux-x64.zip" download>Linux x64 · 93.2 MB ZIP</a>
 <p class="hint">Each archive includes the model, tokenizer, executable and C++ source. The x64 builds target Haswell or newer with AVX2, FMA and F16C. Windows tests used Wine on Linux.</p>
 <details><summary>How to run a completion</summary><p>Extract the whole ZIP. Keep the executable, model.bin and tokens.bin together. On Windows, open PrecisionGPT.exe. On Linux, run <code>./PrecisionGPT</code>. Try entering <em>The first time I saw the ocean</em>. Press Enter on a blank line to quit. No setup, account, GPU or network is needed. If the executable is blocked, keep your security controls enabled and inspect or build the included source.</p></details>
 </div>
 <div class="links">
 <h3>Verification and allocation</h3>
 <div class="server">
-<a href="https://github.com/grapheneaffiliate/precisiongpt/releases/download/v1.0.0/GPT2-schedule-proof.zip" download>Full interval proof · 88.2 MB ZIP</a><br>
+<a href="GPT2-schedule-proof.zip" download>Full interval proof · 88.2 MB ZIP</a><br>
 <a href="optimizer.py" download>Python allocation tool</a> · <a href="ledger.csv" download>425 choices</a><br>
 <a href="maps.csv" download>All frozen model maps</a> · <a href="precision-lab.html" download>Offline calculator</a><br>
 <a href="../math/">Equation, print sheet and 44-page math reference</a>

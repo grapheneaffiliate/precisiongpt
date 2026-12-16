@@ -6,7 +6,7 @@
 
 ## Try it
 
-Download the [Windows x64](https://github.com/grapheneaffiliate/precisiongpt/releases/download/v1.0.0/PrecisionGPT-Windows-x64.zip) or [Linux x64](https://github.com/grapheneaffiliate/precisiongpt/releases/download/v1.0.0/PrecisionGPT-Linux-x64.zip) release and extract the entire archive. Keep the executable, model.bin and tokens.bin together. Both builds target Haswell-class x86-64 processors with AVX2, FMA and F16C. On Windows open PrecisionGPT.exe. On Linux run **./PrecisionGPT**. The program completes text offline. It does not need an account or a GPU.
+Download the [Windows x64](https://github.com/grapheneaffiliate/precisiongpt/raw/refs/heads/master/docs/files/PrecisionGPT-Windows-x64.zip) or [Linux x64](https://github.com/grapheneaffiliate/precisiongpt/raw/refs/heads/master/docs/files/PrecisionGPT-Linux-x64.zip) release and extract the entire archive. Keep the executable, model.bin and tokens.bin together. Both builds target Haswell-class x86-64 processors with AVX2, FMA and F16C. On Windows open PrecisionGPT.exe. On Linux run **./PrecisionGPT**. The program completes text offline. It does not need an account or a GPU.
 
 These unsigned research builds include source and [checksums](docs/files/hashes.txt). Windows tests used Wine on Linux. If your machine blocks a binary, keep its protections enabled and use the [build instructions](research/README.md). GPT-2 is an older completion model and can produce inaccurate, repetitive or offensive text.
 
@@ -37,7 +37,7 @@ The byte-constrained selector requires only Python 3.10 or later. From the repos
 
 The returned map should occupy **92,422,912 bytes**. The frontier search is exact on its calibrated additive loss table. Full-model quality needs an independent test.
 
-A separate 24-switch Q8_0 experiment certified a unique optimum among 16,777,216 schedules on 64 frozen positions. The search needed four loss scores including the reference. Matrix construction and independent verification required additional work. The fitted mask increased KL on separate text, so the shipped Q5_K model uses the simpler all-before policy. See the [proof](research/PROOF.md) and the [independent interval verifier and numerical panel](https://github.com/grapheneaffiliate/precisiongpt/releases/download/v1.0.0/GPT2-schedule-proof.zip).
+A separate 24-switch Q8_0 experiment certified a unique optimum among 16,777,216 schedules on 64 frozen positions. The search needed four loss scores including the reference. Matrix construction and independent verification required additional work. The fitted mask increased KL on separate text, so the shipped Q5_K model uses the simpler all-before policy. See the [proof](research/PROOF.md) and the [independent interval verifier and numerical panel](https://github.com/grapheneaffiliate/precisiongpt/raw/refs/heads/master/docs/files/GPT2-schedule-proof.zip).
 
 ## Three mathematical papers
 
