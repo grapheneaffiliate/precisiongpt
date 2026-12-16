@@ -1,0 +1,125 @@
+{
+  "stats_code": "38ffe6a29e3c80cddd3f38e54f981d1488d6e1b845a9e9c462e7b11c631be883",
+  "corpus_url": "https://huggingface.co/datasets/allenai/c4/resolve/1588ec454efa1a09f29cd18ddd04fe05fc8653a2/en/c4-validation.00001-of-00008.json.gz",
+  "corpus_sha256": "db4c23d7a336032de37dfe2f3ed39653c8afd94004d4e8d9c73c03222299292c",
+  "tokenizers": {
+    "gpt2": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+    "qwen3": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "documents": "3f36495f13bf36e37e285b62ba845f24848878cf8b13a0a7804403d5348e833f",
+  "counts": {
+    "gpt2": 3072,
+    "qwen3": 1024
+  },
+  "models": {
+    "gpt2": [
+      "teacher",
+      "stock",
+      "affine",
+      "six",
+      "matrix",
+      "rows",
+      "signed"
+    ],
+    "qwen3": [
+      "teacher",
+      "stock",
+      "affine",
+      "six",
+      "matrix",
+      "rows"
+    ]
+  },
+  "primary": [
+    "affine",
+    "six",
+    "matrix"
+  ],
+  "source": {
+    "protocol.txt": "bc4380b802291d9fb0772533129afbbae0075d918365ea8a8ddecc7e8bb30e5c",
+    "registry.py": "ac9185426c0f9148344a5f751256f77b0f7777ce0f87acedb073095246478874",
+    "run.py": "c13ebab2452119fb92ca388208e876d1cc05a737afd6fe1482461f2e298c0a8d",
+    "analyze.py": "d5ebfee980c5a9529f5beb145c5dc2fe543a2c825d7e498ca1b04e5b9b6dcf7f"
+  },
+  "engine": {
+    "model.py": "df8b15eeff2619b962f2a1f7a18a9c4280a27e9ab34b19515039a9e10dfab9cd",
+    "packed.cpp": "7cfbe13a9be45230a8e58aa356bb896218765a3e089541f1509ee832a2aa013a",
+    "evaluate.py": "8623f712001cc3b9f3117b2749879a27556067f0f09f793d30231ff31d92c8f8",
+    "mechanism.py": "d42018047a15a61a493633068afff61240e41692ebafe22373e1897295863353",
+    "artifact.py": "3c5eb89db9960af217c1b9b2ddcc059732e86ce8e2de163fcc05e4f9dd321b24"
+  },
+  "parents": {
+    "wiki4": "34a4d6913a06439f4a63f9ea2e12df7dab333a3fd261050af8f95f749b96d327",
+    "first": "b08328c1c4f26dabbb50e0527592664a5168cb1713ba065d8e421b119479ff64",
+    "follow": "a2832f3758410011bb64f74dc9996215f820660cfb835de7eb2766ae24719655"
+  },
+  "gpt2": {
+    "teacher": {
+      "bytes": 497768768,
+      "sha256": "fe13cfe7e4584c1eeda01e435fbe5591642d6aae1cfe0d9d3a79587150634d5d"
+    },
+    "stock": {
+      "bytes": 205805888,
+      "sha256": "972872627db7e412bd4f258cd4ddfaee01ae4e144bdabc933853e5d0aa58c4f7"
+    },
+    "affine": {
+      "bytes": 205805888,
+      "sha256": "e7bbb0e949d638ed8ff467ad3ee767780d340dd81bb99f238ebc165a15f7d9a2"
+    },
+    "six": {
+      "bytes": 205805888,
+      "sha256": "269f177b16fa1f122c121b33106cc57fa890562f8b49506c51544d78f626398e"
+    },
+    "matrix": {
+      "bytes": 205805888,
+      "sha256": "d5c16c06b55e75e755d61da997a206a4dd2b5148e72156f1cee10baa93f7e314"
+    },
+    "rows": {
+      "bytes": 205805888,
+      "sha256": "8cc62e51b3426ee6a41028ab526807721364b32c894963e80da4b1c8fd3ec50e"
+    },
+    "signed": {
+      "bytes": 205805888,
+      "sha256": "257bf1151e89735b57fbd6fbde70122e345fe14d5847c8b3f6d84cab6e6d637a"
+    }
+  },
+  "qwen3": {
+    "stock": {
+      "sha256": "24c5303459bc58bfe803eea88fc392abf7a0904e78ae2ce55f24c9f4fb26c30f",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "affine": {
+      "sha256": "29fd8741abd56c9ce6cfbe6bfb2818ffad45e53d9306751deb0d356b28062318",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "six": {
+      "sha256": "3160d8d69c9c7731da9ffc27057d1c265888f6fbd7465b49a9bf33b2a268c10b",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "matrix": {
+      "sha256": "6e085f9515472bb336a8f1d1cbc0a5fb856ec3e51ad337144dd3debcd6f61a18",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "rows": {
+      "sha256": "ae8cd0c21875021784bce478d859368c4e58d446f128cd261c23d1d9bf24eb9a",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    }
+  },
+  "common": {
+    "bytes": 622606592,
+    "sha256": "d9d5eecbe040852fc69cf1831e82f8eb3f423a781d9b3f53af6a6a02a78097ef",
+    "parameters": 155648000,
+    "count": 114
+  },
+  "qwen3_teacher": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "bootstrap": [
+    914004,
+    914005
+  ],
+  "draws": 50000
+}

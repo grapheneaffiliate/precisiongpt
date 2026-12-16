@@ -1,0 +1,5646 @@
+{
+  "inputs": {
+    "qwen/model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "qwen/config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "qwen/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "inputs/test.parquet": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "inputs/validation.parquet": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "model.py": "df8b15eeff2619b962f2a1f7a18a9c4280a27e9ab34b19515039a9e10dfab9cd",
+    "mechanism.py": "d42018047a15a61a493633068afff61240e41692ebafe22373e1897295863353"
+  },
+  "source": {
+    "second/plan.txt": "d935d6914ca91ec36bb652afba74ac8dc15f1037e6e3796e6ca5c586caae27b9",
+    "second/transfer.py": "dc017bff6bf0fd8362e9424580688d553a38a95036488305dd96b4e4605dcf2f",
+    "second/analyze.py": "9bf30fc9543c2b4c212b565fdd959d7fd89191d4cab5609aa97fb88a624017d7",
+    "calibrated/qwen_transfer.py": "94d4465707fb9ee6adc1ba7a83dac6951f726f25d55b349a1875b7763cb47819",
+    "calibrated/chol.py": "48947e817abea4cbef21cb6671c01dec979bb84eaf4c731834c37b04d8c59f4d",
+    "calibrated/grids.py": "ba232603384b80949a63a336b61a366cf1d9c10a41bf929f64164ced8020b233",
+    "calibrated/rounding.cpp": "fe558e72eb56fbd8c4dca2b5393969b9c4ff70148bbcf77fc5817785a45d59a3",
+    "equaltotal/projective.py": "562e8370b5f812edcfc5249dfe5b0aaf564c9f2eaaf502fd44bcbef1ff575415",
+    "equaltotal/rays.cpp": "7e5cd80a484db502bf20fb232d8646ba80f9749b652870b35f8fccfcc3ad5374",
+    "equaltotal/paircodec.py": "44102a3eb34aef4ddddf6257a5662a4f748c4e5ee03a9445f3f3b4b857fdb760",
+    "equaltotal/pairkern.hpp": "b3f95dd9fa3804e1dd1b52cea4a56597c6430379181a208cddffa8c20cef0212",
+    "equaltotal/propose.cpp": "5314b472f137c51607a90805d287887bd6467076caf1eff9315066afeed652d5",
+    "equaltotal/solve_pairs.cpp": "4fafe304a50c5952c360cbbd3bcae56c42501aaa4fdb342bd8bb70e838d1cd00",
+    "equaltotal/allocate.py": "53af19d890e4c930d345e8340e69d9424f31a2230e0b088f07a1666cf0e7e6c9",
+    "levels/rowcodec.py": "0e9ebdef3eb278fe06e944b2982e354c86df9aaaef45e7aa2b34c875bd1aec1c",
+    "levels/model36.py": "131818a9a28b4a15a3e05591de0349fe7fb92a8aa36bf638436ecce2a9154bf3",
+    "levels/optimize.py": "22a8d618cc7ca573af461e9c6ce5cf344fb6a599971ee19abdb8ce7eb3c59a33",
+    "levels/affine.py": "030a2219eb2e91c417200e15322179b856636b706bcf34f94a55c82e7cbe69d7",
+    "levels/search.cpp": "a637cc724b855738ca0a3a085ff85933e4cb68b05a879b0552ab0e538dc4dbcb",
+    "levels/levelkern.hpp": "9165dccbde03ff012e5c758ad942b1bc7df72a122aeb286d529dcbeb7f68cf99",
+    "levels/meta.cpp": "5bcdfe53f7ac6346599e52613bc3de92326ef823c645aafff4c189ea63b60bc3",
+    "levels/fit.cpp": "1fe278e3bd12d5c02a17e0affdecb4ed96a15b13a2cb9ab96eabd315d71689dd",
+    "levels/bind.cpp": "73463de3941bb8d3f422119d8491e026d716e52f0a2e2850f9fe21996598025b"
+  },
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "common": {
+    "bytes": 622606592,
+    "sha256": "d9d5eecbe040852fc69cf1831e82f8eb3f423a781d9b3f53af6a6a02a78097ef",
+    "parameters": 155648000,
+    "count": 114
+  },
+  "arms": {
+    "stock": {
+      "sha256": "24c5303459bc58bfe803eea88fc392abf7a0904e78ae2ce55f24c9f4fb26c30f",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "chol": {
+      "sha256": "17440872a32d6922be822a864116290ce5ffad2955f2a50bb406e442bd32e39a",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "two": {
+      "sha256": "51b9e2a58c6f1cd9370863f337c6f317c210b7ea99d7b6fb49c44a788c8f53d5",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "affine": {
+      "sha256": "29fd8741abd56c9ce6cfbe6bfb2818ffad45e53d9306751deb0d356b28062318",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "six": {
+      "sha256": "3160d8d69c9c7731da9ffc27057d1c265888f6fbd7465b49a9bf33b2a268c10b",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "matrix": {
+      "sha256": "6e085f9515472bb336a8f1d1cbc0a5fb856ec3e51ad337144dd3debcd6f61a18",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    },
+    "rows": {
+      "sha256": "ae8cd0c21875021784bce478d859368c4e58d446f128cd261c23d1d9bf24eb9a",
+      "bytes": 247751168,
+      "total_bytes": 870357760
+    }
+  },
+  "projection_weights": 440401920,
+  "calibration": [
+    1240,
+    923,
+    1299,
+    3512,
+    237,
+    2971,
+    2288,
+    2569,
+    3539,
+    3538,
+    2524,
+    1281,
+    52,
+    2455,
+    1143,
+    2391,
+    3783,
+    813,
+    2990,
+    1293,
+    3574,
+    3526,
+    1108,
+    2960,
+    3519,
+    3347,
+    2264,
+    2016,
+    85,
+    1954,
+    578,
+    1942,
+    1861,
+    1668,
+    273,
+    3618,
+    2659,
+    3818,
+    723,
+    2109,
+    2271,
+    895,
+    1436,
+    3690,
+    2974,
+    1944,
+    2033,
+    3557,
+    3448,
+    1608,
+    130,
+    1984,
+    2458,
+    1171,
+    548,
+    1091,
+    3915,
+    3575,
+    3768,
+    2325,
+    3975,
+    2268,
+    865,
+    711
+  ],
+  "summary": [
+    {
+      "layer": 0,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.0.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31713,
+        1,
+        1,
+        541,
+        491,
+        21
+      ],
+      "k_rows": 2048,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.2547113700792318,
+        "affine": 0.1923077118235175,
+        "rows": 0.1923077118235175,
+        "matrix": 0.1923077118235175
+      }
+    },
+    {
+      "layer": 0,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.0.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15913,
+        0,
+        0,
+        255,
+        209,
+        7
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.1176988458659875,
+        "affine": 0.08963234814561635,
+        "rows": 0.08963234814561635,
+        "matrix": 0.08963234814561635
+      }
+    },
+    {
+      "layer": 0,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.0.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15910,
+        0,
+        0,
+        239,
+        223,
+        12
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.08636276608465673,
+        "affine": 0.0658692584360636,
+        "rows": 0.0658692584360636,
+        "matrix": 0.0658692584360636
+      }
+    },
+    {
+      "layer": 0,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.0.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        30306,
+        4,
+        1,
+        1006,
+        1281,
+        170
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.06456420456020291,
+        "affine": 0.05165704626304947,
+        "rows": 0.05165704626304947,
+        "matrix": 0.05165704626304947
+      }
+    },
+    {
+      "layer": 0,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.0.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47069,
+        1,
+        0,
+        1024,
+        989,
+        69
+      ],
+      "k_rows": 2969,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.305213100197646,
+        "affine": 2.045751388983449,
+        "rows": 2.0442737336013774,
+        "matrix": 2.045751388983449
+      }
+    },
+    {
+      "layer": 0,
+      "key": "mlp.up_proj",
+      "name": "model.layers.0.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46962,
+        0,
+        1,
+        1120,
+        1007,
+        62
+      ],
+      "k_rows": 2937,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.1473961089636289,
+        "affine": 1.0310558639874352,
+        "rows": 1.0299640455854162,
+        "matrix": 1.0310558639874352
+      }
+    },
+    {
+      "layer": 0,
+      "key": "mlp.down_proj",
+      "name": "model.layers.0.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48888,
+        0,
+        0,
+        127,
+        136,
+        1
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.05814655132818076,
+        "affine": 0.04654268464141607,
+        "rows": 0.04654268464141607,
+        "matrix": 0.04654268464141607
+      }
+    },
+    {
+      "layer": 1,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.1.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31229,
+        1,
+        1,
+        730,
+        765,
+        42
+      ],
+      "k_rows": 2031,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.08645741084726358,
+        "affine": 0.07432950193517679,
+        "rows": 0.07432048429130174,
+        "matrix": 0.07432950193517679
+      }
+    },
+    {
+      "layer": 1,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.1.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15573,
+        1,
+        1,
+        370,
+        415,
+        24
+      ],
+      "k_rows": 1014,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.03828459625401476,
+        "affine": 0.032993530606471616,
+        "rows": 0.03298422308671505,
+        "matrix": 0.032993530606471616
+      }
+    },
+    {
+      "layer": 1,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.1.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15635,
+        0,
+        0,
+        354,
+        376,
+        19
+      ],
+      "k_rows": 1011,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.035192415733333614,
+        "affine": 0.030957071377223654,
+        "rows": 0.03094796239400188,
+        "matrix": 0.030957071377223654
+      }
+    },
+    {
+      "layer": 1,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.1.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        32218,
+        0,
+        0,
+        310,
+        231,
+        9
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.016593609688123602,
+        "affine": 0.013055906813705036,
+        "rows": 0.013055906813705036,
+        "matrix": 0.013055906813705036
+      }
+    },
+    {
+      "layer": 1,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.1.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46184,
+        3,
+        14,
+        1415,
+        1425,
+        111
+      ],
+      "k_rows": 383,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 36,
+      "objective": {
+        "six": 13.062908738179527,
+        "affine": 14.518096337094022,
+        "rows": 12.940094885806385,
+        "matrix": 13.062908738179527
+      }
+    },
+    {
+      "layer": 1,
+      "key": "mlp.up_proj",
+      "name": "model.layers.1.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46087,
+        0,
+        3,
+        1448,
+        1514,
+        100
+      ],
+      "k_rows": 239,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 36,
+      "objective": {
+        "six": 3.666366100174486,
+        "affine": 4.135884909163467,
+        "rows": 3.633238340526859,
+        "matrix": 3.666366100174486
+      }
+    },
+    {
+      "layer": 1,
+      "key": "mlp.down_proj",
+      "name": "model.layers.1.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48858,
+        1,
+        0,
+        155,
+        137,
+        1
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.07710688970614953,
+        "affine": 0.05729226491979025,
+        "rows": 0.05729226491979025,
+        "matrix": 0.05729226491979025
+      }
+    },
+    {
+      "layer": 2,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.2.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30497,
+        1,
+        2,
+        1023,
+        1168,
+        77
+      ],
+      "k_rows": 1976,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.17223287735528156,
+        "affine": 0.14531406087360832,
+        "rows": 0.1451313465706707,
+        "matrix": 0.14531406087360832
+      }
+    },
+    {
+      "layer": 2,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.2.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15325,
+        0,
+        1,
+        499,
+        515,
+        44
+      ],
+      "k_rows": 980,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.07417817834342649,
+        "affine": 0.06363996500902469,
+        "rows": 0.06355776280960615,
+        "matrix": 0.06363996500902469
+      }
+    },
+    {
+      "layer": 2,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.2.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15508,
+        0,
+        1,
+        394,
+        454,
+        27
+      ],
+      "k_rows": 994,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.06795397417148687,
+        "affine": 0.05884453590231272,
+        "rows": 0.058806725962403314,
+        "matrix": 0.05884453590231272
+      }
+    },
+    {
+      "layer": 2,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.2.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        30932,
+        4,
+        4,
+        945,
+        757,
+        126
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.028388514352342503,
+        "affine": 0.0215182967970026,
+        "rows": 0.0215182967970026,
+        "matrix": 0.0215182967970026
+      }
+    },
+    {
+      "layer": 2,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.2.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46073,
+        0,
+        2,
+        1440,
+        1518,
+        119
+      ],
+      "k_rows": 790,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 36,
+      "objective": {
+        "six": 9.06063394847203,
+        "affine": 9.564832627288398,
+        "rows": 8.900817846663488,
+        "matrix": 9.06063394847203
+      }
+    },
+    {
+      "layer": 2,
+      "key": "mlp.up_proj",
+      "name": "model.layers.2.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46279,
+        1,
+        3,
+        1327,
+        1456,
+        86
+      ],
+      "k_rows": 535,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 36,
+      "objective": {
+        "six": 3.136243792923814,
+        "affine": 3.3479593947228543,
+        "rows": 3.0840967445394574,
+        "matrix": 3.136243792923814
+      }
+    },
+    {
+      "layer": 2,
+      "key": "mlp.down_proj",
+      "name": "model.layers.2.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        16570,
+        6224,
+        5666,
+        5260,
+        6541,
+        8891
+      ],
+      "k_rows": 1015,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 60.52480383351674,
+        "affine": 2.197000126788421,
+        "rows": 2.1536088541426928,
+        "matrix": 2.197000126788421
+      }
+    },
+    {
+      "layer": 3,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.3.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30274,
+        0,
+        0,
+        1167,
+        1228,
+        99
+      ],
+      "k_rows": 2016,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.259769845217116,
+        "affine": 1.0833883617454383,
+        "rows": 1.08303579975897,
+        "matrix": 1.0833883617454383
+      }
+    },
+    {
+      "layer": 3,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.3.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15109,
+        0,
+        0,
+        593,
+        631,
+        51
+      ],
+      "k_rows": 1004,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.5990777804554817,
+        "affine": 0.5125368004259876,
+        "rows": 0.5123453173777559,
+        "matrix": 0.5125368004259876
+      }
+    },
+    {
+      "layer": 3,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.3.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15215,
+        1,
+        0,
+        546,
+        572,
+        50
+      ],
+      "k_rows": 998,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.581263397622749,
+        "affine": 0.5140734514102415,
+        "rows": 0.5138507684024349,
+        "matrix": 0.5140734514102415
+      }
+    },
+    {
+      "layer": 3,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.3.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        30993,
+        0,
+        0,
+        1042,
+        683,
+        50
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.03470881114814619,
+        "affine": 0.027238192921194365,
+        "rows": 0.027238192921194365,
+        "matrix": 0.027238192921194365
+      }
+    },
+    {
+      "layer": 3,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.3.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45287,
+        2,
+        1,
+        1755,
+        1935,
+        172
+      ],
+      "k_rows": 1528,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 11.6527563538901,
+        "affine": 11.56645169409203,
+        "rows": 11.237366323643808,
+        "matrix": 11.56645169409203
+      }
+    },
+    {
+      "layer": 3,
+      "key": "mlp.up_proj",
+      "name": "model.layers.3.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45472,
+        2,
+        2,
+        1748,
+        1779,
+        149
+      ],
+      "k_rows": 1460,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.345152954885852,
+        "affine": 4.318578086970999,
+        "rows": 4.1981962443319745,
+        "matrix": 4.318578086970999
+      }
+    },
+    {
+      "layer": 3,
+      "key": "mlp.down_proj",
+      "name": "model.layers.3.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48670,
+        1,
+        0,
+        238,
+        235,
+        8
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.18667006668020567,
+        "affine": 0.14213252925544595,
+        "rows": 0.14213252925544595,
+        "matrix": 0.14213252925544595
+      }
+    },
+    {
+      "layer": 4,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.4.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30087,
+        3,
+        1,
+        1290,
+        1256,
+        131
+      ],
+      "k_rows": 1949,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.1813110792672525,
+        "affine": 1.0466169581357112,
+        "rows": 1.0451652886252385,
+        "matrix": 1.0466169581357112
+      }
+    },
+    {
+      "layer": 4,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.4.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15089,
+        0,
+        1,
+        635,
+        596,
+        63
+      ],
+      "k_rows": 967,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.5537303344192956,
+        "affine": 0.4892550330832043,
+        "rows": 0.4884779753842578,
+        "matrix": 0.4892550330832043
+      }
+    },
+    {
+      "layer": 4,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.4.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15138,
+        0,
+        0,
+        642,
+        556,
+        48
+      ],
+      "k_rows": 951,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.5605024520361485,
+        "affine": 0.5089728309864616,
+        "rows": 0.5079378647742364,
+        "matrix": 0.5089728309864616
+      }
+    },
+    {
+      "layer": 4,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.4.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        30483,
+        1,
+        0,
+        1015,
+        1179,
+        90
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.06807500026123106,
+        "affine": 0.05322930048920661,
+        "rows": 0.05322930048920661,
+        "matrix": 0.05322930048920661
+      }
+    },
+    {
+      "layer": 4,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.4.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45195,
+        1,
+        1,
+        1991,
+        1790,
+        174
+      ],
+      "k_rows": 2752,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 10.475420568862244,
+        "affine": 9.669162760655805,
+        "rows": 9.638785794858403,
+        "matrix": 9.669162760655805
+      }
+    },
+    {
+      "layer": 4,
+      "key": "mlp.up_proj",
+      "name": "model.layers.4.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45283,
+        0,
+        0,
+        1903,
+        1804,
+        162
+      ],
+      "k_rows": 2846,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.395777831767401,
+        "affine": 4.032172016714993,
+        "rows": 4.0248488771168915,
+        "matrix": 4.032172016714993
+      }
+    },
+    {
+      "layer": 4,
+      "key": "mlp.down_proj",
+      "name": "model.layers.4.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48690,
+        0,
+        0,
+        231,
+        229,
+        2
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.229740502177314,
+        "affine": 0.17445369898851185,
+        "rows": 0.17445369898851185,
+        "matrix": 0.17445369898851185
+      }
+    },
+    {
+      "layer": 5,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.5.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30291,
+        1,
+        0,
+        1197,
+        1175,
+        104
+      ],
+      "k_rows": 1782,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.9649441814397468,
+        "affine": 1.7953387144426007,
+        "rows": 1.7884241454297147,
+        "matrix": 1.7953387144426007
+      }
+    },
+    {
+      "layer": 5,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.5.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15075,
+        1,
+        1,
+        636,
+        621,
+        50
+      ],
+      "k_rows": 857,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.8322859828210161,
+        "affine": 0.7646081428744287,
+        "rows": 0.7607464390288011,
+        "matrix": 0.7646081428744287
+      }
+    },
+    {
+      "layer": 5,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.5.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15056,
+        1,
+        0,
+        632,
+        638,
+        57
+      ],
+      "k_rows": 832,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.8119015141847654,
+        "affine": 0.7599417317863026,
+        "rows": 0.7550232265004966,
+        "matrix": 0.7599417317863026
+      }
+    },
+    {
+      "layer": 5,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.5.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        29992,
+        5,
+        4,
+        1193,
+        1348,
+        226
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.09254455725760732,
+        "affine": 0.07217228061477719,
+        "rows": 0.07217228061477719,
+        "matrix": 0.07217228061477719
+      }
+    },
+    {
+      "layer": 5,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.5.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45744,
+        0,
+        0,
+        1639,
+        1626,
+        143
+      ],
+      "k_rows": 3019,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 6.844305083518073,
+        "affine": 6.063903679619001,
+        "rows": 6.062223473411445,
+        "matrix": 6.063903679619001
+      }
+    },
+    {
+      "layer": 5,
+      "key": "mlp.up_proj",
+      "name": "model.layers.5.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45816,
+        0,
+        0,
+        1607,
+        1590,
+        139
+      ],
+      "k_rows": 3030,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 3.9506185985115665,
+        "affine": 3.4833362815248274,
+        "rows": 3.4823182884815402,
+        "matrix": 3.4833362815248274
+      }
+    },
+    {
+      "layer": 5,
+      "key": "mlp.down_proj",
+      "name": "model.layers.5.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48732,
+        0,
+        0,
+        197,
+        221,
+        2
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.2500247493191239,
+        "affine": 0.1922098814309204,
+        "rows": 0.1922098814309204,
+        "matrix": 0.1922098814309204
+      }
+    },
+    {
+      "layer": 6,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.6.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30133,
+        2,
+        2,
+        1204,
+        1294,
+        133
+      ],
+      "k_rows": 1999,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.2900687885738618,
+        "affine": 1.118792569092784,
+        "rows": 1.1180658057021902,
+        "matrix": 1.118792569092784
+      }
+    },
+    {
+      "layer": 6,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.6.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        14985,
+        0,
+        0,
+        656,
+        680,
+        63
+      ],
+      "k_rows": 991,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.5695809025976007,
+        "affine": 0.4936105930401202,
+        "rows": 0.4930255730195754,
+        "matrix": 0.4936105930401202
+      }
+    },
+    {
+      "layer": 6,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.6.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15210,
+        0,
+        0,
+        548,
+        576,
+        50
+      ],
+      "k_rows": 1008,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.5139087096826888,
+        "affine": 0.4524748682932182,
+        "rows": 0.45232136869517386,
+        "matrix": 0.4524748682932182
+      }
+    },
+    {
+      "layer": 6,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.6.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        30525,
+        7,
+        1,
+        984,
+        1025,
+        226
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.07507611489764696,
+        "affine": 0.05937542610942459,
+        "rows": 0.05937542610942459,
+        "matrix": 0.05937542610942459
+      }
+    },
+    {
+      "layer": 6,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.6.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45871,
+        0,
+        1,
+        1577,
+        1585,
+        118
+      ],
+      "k_rows": 3020,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 7.896034323206752,
+        "affine": 6.960228572275245,
+        "rows": 6.9579654500425345,
+        "matrix": 6.960228572275245
+      }
+    },
+    {
+      "layer": 6,
+      "key": "mlp.up_proj",
+      "name": "model.layers.6.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45962,
+        1,
+        0,
+        1582,
+        1500,
+        107
+      ],
+      "k_rows": 3049,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.763914258945098,
+        "affine": 4.170612308280886,
+        "rows": 4.1698448081661965,
+        "matrix": 4.170612308280886
+      }
+    },
+    {
+      "layer": 6,
+      "key": "mlp.down_proj",
+      "name": "model.layers.6.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48588,
+        0,
+        0,
+        320,
+        240,
+        4
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.30330252322378626,
+        "affine": 0.22852402699961155,
+        "rows": 0.22852402699961155,
+        "matrix": 0.22852402699961155
+      }
+    },
+    {
+      "layer": 7,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.7.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30386,
+        0,
+        1,
+        1063,
+        1215,
+        103
+      ],
+      "k_rows": 1989,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.4291855253355576,
+        "affine": 2.126166355767197,
+        "rows": 2.124932236046977,
+        "matrix": 2.126166355767197
+      }
+    },
+    {
+      "layer": 7,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.7.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15182,
+        0,
+        0,
+        550,
+        595,
+        57
+      ],
+      "k_rows": 970,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.0448789168833925,
+        "affine": 0.9186676897713889,
+        "rows": 0.9173871170466534,
+        "matrix": 0.9186676897713889
+      }
+    },
+    {
+      "layer": 7,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.7.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15336,
+        0,
+        0,
+        497,
+        516,
+        35
+      ],
+      "k_rows": 1000,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.0405208376229624,
+        "affine": 0.9225697979655726,
+        "rows": 0.9219976648998883,
+        "matrix": 0.9225697979655726
+      }
+    },
+    {
+      "layer": 7,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.7.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        32122,
+        0,
+        1,
+        332,
+        303,
+        10
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.1305942175200151,
+        "affine": 0.10168358574314174,
+        "rows": 0.10168358574314174,
+        "matrix": 0.10168358574314174
+      }
+    },
+    {
+      "layer": 7,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.7.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45987,
+        1,
+        0,
+        1515,
+        1535,
+        114
+      ],
+      "k_rows": 3006,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 8.790437938357337,
+        "affine": 7.805847586174868,
+        "rows": 7.8013928727717605,
+        "matrix": 7.805847586174868
+      }
+    },
+    {
+      "layer": 7,
+      "key": "mlp.up_proj",
+      "name": "model.layers.7.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        45975,
+        1,
+        3,
+        1452,
+        1608,
+        113
+      ],
+      "k_rows": 3027,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.222514969177156,
+        "affine": 4.587314655179025,
+        "rows": 4.586083369614476,
+        "matrix": 4.587314655179025
+      }
+    },
+    {
+      "layer": 7,
+      "key": "mlp.down_proj",
+      "name": "model.layers.7.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        47403,
+        20,
+        0,
+        837,
+        860,
+        32
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.38626132798962015,
+        "affine": 0.2592994492077396,
+        "rows": 0.2592994492077396,
+        "matrix": 0.2592994492077396
+      }
+    },
+    {
+      "layer": 8,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.8.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30446,
+        1,
+        2,
+        1054,
+        1177,
+        88
+      ],
+      "k_rows": 1991,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.798468211981873,
+        "affine": 2.467831881766715,
+        "rows": 2.465555135012624,
+        "matrix": 2.467831881766715
+      }
+    },
+    {
+      "layer": 8,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.8.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15170,
+        0,
+        3,
+        570,
+        591,
+        50
+      ],
+      "k_rows": 1000,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.2125052231728273,
+        "affine": 1.0476261014182664,
+        "rows": 1.0469885891595336,
+        "matrix": 1.0476261014182664
+      }
+    },
+    {
+      "layer": 8,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.8.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15349,
+        2,
+        0,
+        469,
+        525,
+        39
+      ],
+      "k_rows": 1014,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.1236065066137244,
+        "affine": 0.9823350233843113,
+        "rows": 0.9820746217156865,
+        "matrix": 0.9823350233843113
+      }
+    },
+    {
+      "layer": 8,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.8.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        29837,
+        5,
+        3,
+        1303,
+        1397,
+        223
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.12199103265538908,
+        "affine": 0.09327847624165826,
+        "rows": 0.09327847624165826,
+        "matrix": 0.09327847624165826
+      }
+    },
+    {
+      "layer": 8,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.8.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46422,
+        1,
+        0,
+        1309,
+        1325,
+        95
+      ],
+      "k_rows": 2988,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 8.317697160434353,
+        "affine": 7.390734595126523,
+        "rows": 7.3866750671208505,
+        "matrix": 7.390734595126523
+      }
+    },
+    {
+      "layer": 8,
+      "key": "mlp.up_proj",
+      "name": "model.layers.8.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46402,
+        0,
+        0,
+        1344,
+        1325,
+        81
+      ],
+      "k_rows": 3031,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.158134910297336,
+        "affine": 4.53378729367733,
+        "rows": 4.5326545703879555,
+        "matrix": 4.53378729367733
+      }
+    },
+    {
+      "layer": 8,
+      "key": "mlp.down_proj",
+      "name": "model.layers.8.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48701,
+        0,
+        0,
+        224,
+        224,
+        3
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.32786327723808184,
+        "affine": 0.24884112324198504,
+        "rows": 0.24884112324198504,
+        "matrix": 0.24884112324198504
+      }
+    },
+    {
+      "layer": 9,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.9.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30656,
+        1,
+        0,
+        962,
+        1074,
+        75
+      ],
+      "k_rows": 1778,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.972553996041249,
+        "affine": 4.568279619046931,
+        "rows": 4.550044440102368,
+        "matrix": 4.568279619046931
+      }
+    },
+    {
+      "layer": 9,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.9.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15199,
+        0,
+        2,
+        550,
+        592,
+        41
+      ],
+      "k_rows": 859,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.0357477860761044,
+        "affine": 1.8891260169911914,
+        "rows": 1.8763218598417903,
+        "matrix": 1.8891260169911914
+      }
+    },
+    {
+      "layer": 9,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.9.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15356,
+        1,
+        1,
+        510,
+        493,
+        23
+      ],
+      "k_rows": 907,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.9093888019028111,
+        "affine": 1.757117904103654,
+        "rows": 1.7512057719137535,
+        "matrix": 1.757117904103654
+      }
+    },
+    {
+      "layer": 9,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.9.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31312,
+        1,
+        0,
+        702,
+        690,
+        63
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.21402508544828241,
+        "affine": 0.16533335863602758,
+        "rows": 0.16533335863602758,
+        "matrix": 0.16533335863602758
+      }
+    },
+    {
+      "layer": 9,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.9.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46530,
+        0,
+        1,
+        1302,
+        1245,
+        74
+      ],
+      "k_rows": 2487,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 8.539027125166257,
+        "affine": 8.05741871544856,
+        "rows": 8.002779183316466,
+        "matrix": 8.05741871544856
+      }
+    },
+    {
+      "layer": 9,
+      "key": "mlp.up_proj",
+      "name": "model.layers.9.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46620,
+        1,
+        0,
+        1193,
+        1264,
+        74
+      ],
+      "k_rows": 2599,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.179087081126131,
+        "affine": 4.8307706623569215,
+        "rows": 4.807427001346895,
+        "matrix": 4.8307706623569215
+      }
+    },
+    {
+      "layer": 9,
+      "key": "mlp.down_proj",
+      "name": "model.layers.9.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48654,
+        0,
+        0,
+        260,
+        236,
+        2
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.3863136731386083,
+        "affine": 0.2879223457906074,
+        "rows": 0.2879223457906074,
+        "matrix": 0.2879223457906074
+      }
+    },
+    {
+      "layer": 10,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.10.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31283,
+        0,
+        0,
+        752,
+        685,
+        48
+      ],
+      "k_rows": 1687,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 3.817079509817906,
+        "affine": 3.5343832864233473,
+        "rows": 3.512663812166496,
+        "matrix": 3.5343832864233473
+      }
+    },
+    {
+      "layer": 10,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.10.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15587,
+        0,
+        0,
+        384,
+        391,
+        22
+      ],
+      "k_rows": 787,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.6641298070210415,
+        "affine": 1.5693900782683061,
+        "rows": 1.5536407494937303,
+        "matrix": 1.5693900782683061
+      }
+    },
+    {
+      "layer": 10,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.10.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15617,
+        0,
+        0,
+        389,
+        349,
+        29
+      ],
+      "k_rows": 839,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.5500899348727297,
+        "affine": 1.4617832683856598,
+        "rows": 1.4515083307868473,
+        "matrix": 1.4617832683856598
+      }
+    },
+    {
+      "layer": 10,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.10.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        32156,
+        0,
+        0,
+        302,
+        286,
+        24
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.21691146324518168,
+        "affine": 0.16724758966860614,
+        "rows": 0.16724758966860614,
+        "matrix": 0.16724758966860614
+      }
+    },
+    {
+      "layer": 10,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.10.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46646,
+        1,
+        1,
+        1166,
+        1238,
+        100
+      ],
+      "k_rows": 1995,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 8.026298784115825,
+        "affine": 7.786290294311835,
+        "rows": 7.658588811083976,
+        "matrix": 7.786290294311835
+      }
+    },
+    {
+      "layer": 10,
+      "key": "mlp.up_proj",
+      "name": "model.layers.10.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46686,
+        0,
+        1,
+        1244,
+        1140,
+        81
+      ],
+      "k_rows": 2210,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.858048551396498,
+        "affine": 4.635843193264858,
+        "rows": 4.584969118661791,
+        "matrix": 4.635843193264858
+      }
+    },
+    {
+      "layer": 10,
+      "key": "mlp.down_proj",
+      "name": "model.layers.10.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48125,
+        0,
+        0,
+        483,
+        529,
+        15
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.5332319674616046,
+        "affine": 0.38706843396731183,
+        "rows": 0.38706843396731183,
+        "matrix": 0.38706843396731183
+      }
+    },
+    {
+      "layer": 11,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.11.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30966,
+        1,
+        0,
+        794,
+        955,
+        52
+      ],
+      "k_rows": 1790,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 7.918154188212016,
+        "affine": 7.160067675273671,
+        "rows": 7.128875868204311,
+        "matrix": 7.160067675273671
+      }
+    },
+    {
+      "layer": 11,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.11.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15364,
+        1,
+        0,
+        464,
+        521,
+        34
+      ],
+      "k_rows": 865,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 3.1463417510951537,
+        "affine": 2.8496750458005735,
+        "rows": 2.831684142489582,
+        "matrix": 2.8496750458005735
+      }
+    },
+    {
+      "layer": 11,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.11.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15486,
+        1,
+        0,
+        394,
+        466,
+        37
+      ],
+      "k_rows": 912,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.5812198549810432,
+        "affine": 2.334488010523043,
+        "rows": 2.3268786818341214,
+        "matrix": 2.334488010523043
+      }
+    },
+    {
+      "layer": 11,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.11.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        30855,
+        7,
+        8,
+        828,
+        933,
+        137
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.4960108833997272,
+        "affine": 0.37460012860063696,
+        "rows": 0.37460012860063696,
+        "matrix": 0.37460012860063696
+      }
+    },
+    {
+      "layer": 11,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.11.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47130,
+        0,
+        0,
+        980,
+        985,
+        57
+      ],
+      "k_rows": 2689,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.7741637435864615,
+        "affine": 5.333248542836498,
+        "rows": 5.311014952988704,
+        "matrix": 5.333248542836498
+      }
+    },
+    {
+      "layer": 11,
+      "key": "mlp.up_proj",
+      "name": "model.layers.11.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47262,
+        2,
+        2,
+        926,
+        902,
+        58
+      ],
+      "k_rows": 2784,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.292078340011396,
+        "affine": 3.9225242601125023,
+        "rows": 3.912248561943161,
+        "matrix": 3.9225242601125023
+      }
+    },
+    {
+      "layer": 11,
+      "key": "mlp.down_proj",
+      "name": "model.layers.11.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48324,
+        1,
+        0,
+        413,
+        400,
+        14
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.4950504817739922,
+        "affine": 0.35563922748461974,
+        "rows": 0.35563922748461974,
+        "matrix": 0.35563922748461974
+      }
+    },
+    {
+      "layer": 12,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.12.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31556,
+        0,
+        0,
+        561,
+        633,
+        18
+      ],
+      "k_rows": 1900,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.984058959449087,
+        "affine": 5.406528402918662,
+        "rows": 5.395593269453979,
+        "matrix": 5.406528402918662
+      }
+    },
+    {
+      "layer": 12,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.12.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15719,
+        0,
+        0,
+        297,
+        357,
+        11
+      ],
+      "k_rows": 907,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.2619972429500232,
+        "affine": 2.05157470063377,
+        "rows": 2.042260250259031,
+        "matrix": 2.05157470063377
+      }
+    },
+    {
+      "layer": 12,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.12.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15794,
+        0,
+        0,
+        291,
+        284,
+        15
+      ],
+      "k_rows": 970,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.150418673898467,
+        "affine": 1.9390336079519837,
+        "rows": 1.936338228983915,
+        "matrix": 1.9390336079519837
+      }
+    },
+    {
+      "layer": 12,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.12.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        32334,
+        0,
+        0,
+        248,
+        169,
+        17
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.19158618214545242,
+        "affine": 0.14685044129792504,
+        "rows": 0.14685044129792504,
+        "matrix": 0.14685044129792504
+      }
+    },
+    {
+      "layer": 12,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.12.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46837,
+        2,
+        0,
+        1153,
+        1091,
+        69
+      ],
+      "k_rows": 2707,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.990628690339208,
+        "affine": 4.608786674525857,
+        "rows": 4.589940000482417,
+        "matrix": 4.608786674525857
+      }
+    },
+    {
+      "layer": 12,
+      "key": "mlp.up_proj",
+      "name": "model.layers.12.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46875,
+        2,
+        3,
+        1129,
+        1075,
+        68
+      ],
+      "k_rows": 2797,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 3.9729730213683236,
+        "affine": 3.627027480917355,
+        "rows": 3.6175197327682955,
+        "matrix": 3.627027480917355
+      }
+    },
+    {
+      "layer": 12,
+      "key": "mlp.down_proj",
+      "name": "model.layers.12.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48479,
+        0,
+        1,
+        330,
+        335,
+        7
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.4364445886019068,
+        "affine": 0.32702814712868084,
+        "rows": 0.32702814712868084,
+        "matrix": 0.32702814712868084
+      }
+    },
+    {
+      "layer": 13,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.13.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31475,
+        0,
+        0,
+        611,
+        654,
+        28
+      ],
+      "k_rows": 1460,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 6.1503777295902795,
+        "affine": 5.82547500504246,
+        "rows": 5.764552117837247,
+        "matrix": 5.82547500504246
+      }
+    },
+    {
+      "layer": 13,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.13.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15577,
+        0,
+        0,
+        385,
+        402,
+        20
+      ],
+      "k_rows": 616,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.261942954656259,
+        "affine": 2.1914209674859806,
+        "rows": 2.143384864138267,
+        "matrix": 2.1914209674859806
+      }
+    },
+    {
+      "layer": 13,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.13.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15765,
+        1,
+        0,
+        297,
+        309,
+        12
+      ],
+      "k_rows": 722,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.3640884173896213,
+        "affine": 2.2648558857237093,
+        "rows": 2.239530342791492,
+        "matrix": 2.2648558857237093
+      }
+    },
+    {
+      "layer": 13,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.13.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        32424,
+        0,
+        0,
+        118,
+        218,
+        8
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.3044533287097386,
+        "affine": 0.2313588620425261,
+        "rows": 0.2313588620425261,
+        "matrix": 0.2313588620425261
+      }
+    },
+    {
+      "layer": 13,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.13.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46866,
+        1,
+        0,
+        1136,
+        1073,
+        76
+      ],
+      "k_rows": 2847,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.4333351457725065,
+        "affine": 4.9185364103500415,
+        "rows": 4.907932410326614,
+        "matrix": 4.9185364103500415
+      }
+    },
+    {
+      "layer": 13,
+      "key": "mlp.up_proj",
+      "name": "model.layers.13.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46949,
+        1,
+        1,
+        1100,
+        1033,
+        68
+      ],
+      "k_rows": 2914,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.304988968190736,
+        "affine": 3.8734395533218615,
+        "rows": 3.8680761867812468,
+        "matrix": 3.8734395533218615
+      }
+    },
+    {
+      "layer": 13,
+      "key": "mlp.down_proj",
+      "name": "model.layers.13.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48409,
+        0,
+        0,
+        376,
+        355,
+        12
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.47518383915830764,
+        "affine": 0.3542308011871087,
+        "rows": 0.3542308011871087,
+        "matrix": 0.3542308011871087
+      }
+    },
+    {
+      "layer": 14,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.14.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31121,
+        1,
+        1,
+        747,
+        861,
+        37
+      ],
+      "k_rows": 1532,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 8.087092066690637,
+        "affine": 7.63327688347279,
+        "rows": 7.5504403591465366,
+        "matrix": 7.63327688347279
+      }
+    },
+    {
+      "layer": 14,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.14.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15572,
+        0,
+        2,
+        403,
+        386,
+        21
+      ],
+      "k_rows": 770,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.9988735377419515,
+        "affine": 2.840677727476574,
+        "rows": 2.800825899518077,
+        "matrix": 2.840677727476574
+      }
+    },
+    {
+      "layer": 14,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.14.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15675,
+        1,
+        0,
+        323,
+        357,
+        28
+      ],
+      "k_rows": 852,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.8839478199812887,
+        "affine": 2.6889915267975177,
+        "rows": 2.672976093279754,
+        "matrix": 2.6889915267975177
+      }
+    },
+    {
+      "layer": 14,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.14.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31574,
+        0,
+        1,
+        565,
+        587,
+        41
+      ],
+      "k_rows": 1021,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.33883638704853825,
+        "affine": 0.2508132384901754,
+        "rows": 0.25079590478834696,
+        "matrix": 0.2508132384901754
+      }
+    },
+    {
+      "layer": 14,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.14.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46829,
+        0,
+        1,
+        1116,
+        1130,
+        76
+      ],
+      "k_rows": 2891,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.226433105598784,
+        "affine": 4.665268703141698,
+        "rows": 4.65775759392406,
+        "matrix": 4.665268703141698
+      }
+    },
+    {
+      "layer": 14,
+      "key": "mlp.up_proj",
+      "name": "model.layers.14.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46881,
+        0,
+        1,
+        1114,
+        1097,
+        59
+      ],
+      "k_rows": 2906,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.155345428544322,
+        "affine": 3.715896605752621,
+        "rows": 3.7103603208048597,
+        "matrix": 3.715896605752621
+      }
+    },
+    {
+      "layer": 14,
+      "key": "mlp.down_proj",
+      "name": "model.layers.14.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48199,
+        0,
+        1,
+        469,
+        472,
+        11
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.5532874231039515,
+        "affine": 0.4045162974158997,
+        "rows": 0.4045162974158997,
+        "matrix": 0.4045162974158997
+      }
+    },
+    {
+      "layer": 15,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.15.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31357,
+        1,
+        0,
+        665,
+        709,
+        36
+      ],
+      "k_rows": 1509,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 14.278383941204016,
+        "affine": 13.55818069914063,
+        "rows": 13.376580881965033,
+        "matrix": 13.55818069914063
+      }
+    },
+    {
+      "layer": 15,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.15.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15640,
+        0,
+        0,
+        361,
+        367,
+        16
+      ],
+      "k_rows": 722,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.734942105340185,
+        "affine": 4.439089912987427,
+        "rows": 4.381370710413052,
+        "matrix": 4.439089912987427
+      }
+    },
+    {
+      "layer": 15,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.15.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15691,
+        0,
+        0,
+        320,
+        355,
+        18
+      ],
+      "k_rows": 723,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.316466314940065,
+        "affine": 5.0900000390009446,
+        "rows": 5.0113119310137115,
+        "matrix": 5.0900000390009446
+      }
+    },
+    {
+      "layer": 15,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.15.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        32118,
+        1,
+        0,
+        383,
+        247,
+        19
+      ],
+      "k_rows": 1022,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.3660508522119309,
+        "affine": 0.2962781295835337,
+        "rows": 0.2962569450266128,
+        "matrix": 0.2962781295835337
+      }
+    },
+    {
+      "layer": 15,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.15.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46674,
+        1,
+        1,
+        1200,
+        1193,
+        83
+      ],
+      "k_rows": 2429,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 6.011591112585325,
+        "affine": 5.56486980919525,
+        "rows": 5.520543600197919,
+        "matrix": 5.56486980919525
+      }
+    },
+    {
+      "layer": 15,
+      "key": "mlp.up_proj",
+      "name": "model.layers.15.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46602,
+        1,
+        0,
+        1238,
+        1235,
+        76
+      ],
+      "k_rows": 2532,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.841059952436582,
+        "affine": 4.487754431679092,
+        "rows": 4.459015681925881,
+        "matrix": 4.487754431679092
+      }
+    },
+    {
+      "layer": 15,
+      "key": "mlp.down_proj",
+      "name": "model.layers.15.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48438,
+        0,
+        0,
+        379,
+        330,
+        5
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.7677515799407089,
+        "affine": 0.5524483862147049,
+        "rows": 0.5524483862147049,
+        "matrix": 0.5524483862147049
+      }
+    },
+    {
+      "layer": 16,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.16.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31311,
+        0,
+        0,
+        706,
+        706,
+        45
+      ],
+      "k_rows": 1174,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 19.197229092276636,
+        "affine": 18.690301249847824,
+        "rows": 18.22550431272583,
+        "matrix": 18.690301249847824
+      }
+    },
+    {
+      "layer": 16,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.16.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15657,
+        1,
+        1,
+        351,
+        347,
+        27
+      ],
+      "k_rows": 624,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 6.384279888610021,
+        "affine": 5.9284864118349265,
+        "rows": 5.808305723924169,
+        "matrix": 5.9284864118349265
+      }
+    },
+    {
+      "layer": 16,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.16.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15689,
+        0,
+        1,
+        360,
+        321,
+        13
+      ],
+      "k_rows": 499,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.990730895036603,
+        "affine": 5.96421344376116,
+        "rows": 5.76746836794706,
+        "matrix": 5.96421344376116
+      }
+    },
+    {
+      "layer": 16,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.16.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31412,
+        1,
+        2,
+        638,
+        661,
+        54
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.4322388112288066,
+        "affine": 0.3365200882719478,
+        "rows": 0.3365200882719478,
+        "matrix": 0.3365200882719478
+      }
+    },
+    {
+      "layer": 16,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.16.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46136,
+        1,
+        3,
+        1388,
+        1481,
+        143
+      ],
+      "k_rows": 2256,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 6.575327384244284,
+        "affine": 6.09718157006099,
+        "rows": 6.023909476827812,
+        "matrix": 6.09718157006099
+      }
+    },
+    {
+      "layer": 16,
+      "key": "mlp.up_proj",
+      "name": "model.layers.16.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46067,
+        1,
+        8,
+        1506,
+        1420,
+        150
+      ],
+      "k_rows": 2273,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 5.6532702137516075,
+        "affine": 5.308492138322441,
+        "rows": 5.245742419895216,
+        "matrix": 5.308492138322441
+      }
+    },
+    {
+      "layer": 16,
+      "key": "mlp.down_proj",
+      "name": "model.layers.16.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        47739,
+        0,
+        2,
+        630,
+        740,
+        41
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.1789045303062577,
+        "affine": 1.5230294883770057,
+        "rows": 1.5230294883770057,
+        "matrix": 1.5230294883770057
+      }
+    },
+    {
+      "layer": 17,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.17.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31388,
+        0,
+        0,
+        643,
+        700,
+        37
+      ],
+      "k_rows": 1580,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 42.76305197437193,
+        "affine": 40.23200140164364,
+        "rows": 39.814443573010635,
+        "matrix": 40.23200140164364
+      }
+    },
+    {
+      "layer": 17,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.17.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15605,
+        0,
+        0,
+        373,
+        381,
+        25
+      ],
+      "k_rows": 707,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 15.364659818693761,
+        "affine": 14.339482104431259,
+        "rows": 14.086042431154546,
+        "matrix": 14.339482104431259
+      }
+    },
+    {
+      "layer": 17,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.17.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15587,
+        0,
+        0,
+        368,
+        399,
+        30
+      ],
+      "k_rows": 513,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 16.734436880508802,
+        "affine": 16.641020180941535,
+        "rows": 16.16071235589614,
+        "matrix": 16.641020180941535
+      }
+    },
+    {
+      "layer": 17,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.17.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        32388,
+        0,
+        0,
+        175,
+        197,
+        8
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.1293806929023777,
+        "affine": 0.8813532708522521,
+        "rows": 0.8813532708522521,
+        "matrix": 0.8813532708522521
+      }
+    },
+    {
+      "layer": 17,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.17.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46024,
+        0,
+        0,
+        1468,
+        1525,
+        135
+      ],
+      "k_rows": 2237,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 9.973815740330988,
+        "affine": 9.14796494386958,
+        "rows": 9.03651708911994,
+        "matrix": 9.14796494386958
+      }
+    },
+    {
+      "layer": 17,
+      "key": "mlp.up_proj",
+      "name": "model.layers.17.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46455,
+        1,
+        0,
+        1282,
+        1300,
+        114
+      ],
+      "k_rows": 2248,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 8.709233515266178,
+        "affine": 8.183961949487507,
+        "rows": 8.082960043440663,
+        "matrix": 8.183961949487507
+      }
+    },
+    {
+      "layer": 17,
+      "key": "mlp.down_proj",
+      "name": "model.layers.17.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48347,
+        0,
+        0,
+        377,
+        416,
+        12
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.4701714610738463,
+        "affine": 1.7726738697883515,
+        "rows": 1.7726738697883515,
+        "matrix": 1.7726738697883515
+      }
+    },
+    {
+      "layer": 18,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.18.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31408,
+        1,
+        0,
+        603,
+        716,
+        40
+      ],
+      "k_rows": 1302,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 46.19407081995404,
+        "affine": 44.58098189014153,
+        "rows": 43.57977690937228,
+        "matrix": 44.58098189014153
+      }
+    },
+    {
+      "layer": 18,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.18.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15640,
+        0,
+        0,
+        352,
+        375,
+        17
+      ],
+      "k_rows": 610,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 15.087689696035492,
+        "affine": 14.235180016863604,
+        "rows": 13.921083930490177,
+        "matrix": 14.235180016863604
+      }
+    },
+    {
+      "layer": 18,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.18.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15518,
+        0,
+        0,
+        400,
+        445,
+        21
+      ],
+      "k_rows": 525,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 16.825434522097282,
+        "affine": 16.555074989475546,
+        "rows": 16.061828199614567,
+        "matrix": 16.555074989475546
+      }
+    },
+    {
+      "layer": 18,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.18.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31905,
+        0,
+        0,
+        438,
+        393,
+        32
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 0.8757200582562149,
+        "affine": 0.6831614372487411,
+        "rows": 0.6831614372487411,
+        "matrix": 0.6831614372487411
+      }
+    },
+    {
+      "layer": 18,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.18.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46501,
+        1,
+        0,
+        1257,
+        1290,
+        103
+      ],
+      "k_rows": 2607,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 12.49710970110779,
+        "affine": 11.181905840197611,
+        "rows": 11.122979970840806,
+        "matrix": 11.181905840197611
+      }
+    },
+    {
+      "layer": 18,
+      "key": "mlp.up_proj",
+      "name": "model.layers.18.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46752,
+        1,
+        0,
+        1108,
+        1201,
+        90
+      ],
+      "k_rows": 2614,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 11.282193433864425,
+        "affine": 10.259037324401536,
+        "rows": 10.204053755467712,
+        "matrix": 10.259037324401536
+      }
+    },
+    {
+      "layer": 18,
+      "key": "mlp.down_proj",
+      "name": "model.layers.18.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        47651,
+        3,
+        1,
+        707,
+        753,
+        37
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.004370787726821,
+        "affine": 2.829880671258178,
+        "rows": 2.829880671258178,
+        "matrix": 2.829880671258178
+      }
+    },
+    {
+      "layer": 19,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.19.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31291,
+        0,
+        1,
+        678,
+        759,
+        39
+      ],
+      "k_rows": 1588,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 87.82266971329271,
+        "affine": 82.37195995206278,
+        "rows": 81.2879531349653,
+        "matrix": 82.37195995206278
+      }
+    },
+    {
+      "layer": 19,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.19.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15548,
+        0,
+        1,
+        379,
+        427,
+        29
+      ],
+      "k_rows": 772,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 27.913153907024856,
+        "affine": 25.074680479764332,
+        "rows": 24.791731880730964,
+        "matrix": 25.074680479764332
+      }
+    },
+    {
+      "layer": 19,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.19.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15488,
+        0,
+        0,
+        372,
+        485,
+        39
+      ],
+      "k_rows": 654,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 30.48350800384041,
+        "affine": 29.274199510353633,
+        "rows": 28.726193263543635,
+        "matrix": 29.274199510353633
+      }
+    },
+    {
+      "layer": 19,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.19.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        30872,
+        36,
+        19,
+        843,
+        697,
+        301
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.726513246622423,
+        "affine": 1.3593910395982154,
+        "rows": 1.3593910395982154,
+        "matrix": 1.3593910395982154
+      }
+    },
+    {
+      "layer": 19,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.19.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46584,
+        0,
+        1,
+        1202,
+        1252,
+        113
+      ],
+      "k_rows": 2963,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 14.04184519330264,
+        "affine": 12.029747955608073,
+        "rows": 12.018156074092545,
+        "matrix": 12.029747955608073
+      }
+    },
+    {
+      "layer": 19,
+      "key": "mlp.up_proj",
+      "name": "model.layers.19.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46794,
+        1,
+        3,
+        1122,
+        1131,
+        101
+      ],
+      "k_rows": 2973,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 14.595861423235103,
+        "affine": 12.642988388969698,
+        "rows": 12.630791435882756,
+        "matrix": 12.642988388969698
+      }
+    },
+    {
+      "layer": 19,
+      "key": "mlp.down_proj",
+      "name": "model.layers.19.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        47490,
+        9,
+        13,
+        780,
+        827,
+        33
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 7.822000916004692,
+        "affine": 5.469372249270634,
+        "rows": 5.469372249270634,
+        "matrix": 5.469372249270634
+      }
+    },
+    {
+      "layer": 20,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.20.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31046,
+        0,
+        0,
+        830,
+        831,
+        61
+      ],
+      "k_rows": 1893,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 122.73295461339382,
+        "affine": 106.34562721366689,
+        "rows": 106.08050271639856,
+        "matrix": 106.34562721366689
+      }
+    },
+    {
+      "layer": 20,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.20.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15356,
+        0,
+        0,
+        483,
+        506,
+        39
+      ],
+      "k_rows": 916,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 43.00363572868444,
+        "affine": 36.34324718226348,
+        "rows": 36.1868046051502,
+        "matrix": 36.34324718226348
+      }
+    },
+    {
+      "layer": 20,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.20.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15097,
+        0,
+        1,
+        640,
+        584,
+        62
+      ],
+      "k_rows": 869,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 47.4505329309344,
+        "affine": 42.738161722144696,
+        "rows": 42.41848545484043,
+        "matrix": 42.738161722144696
+      }
+    },
+    {
+      "layer": 20,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.20.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31325,
+        1,
+        0,
+        797,
+        591,
+        54
+      ],
+      "k_rows": 1023,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 1.9619853006605639,
+        "affine": 1.5125304062202098,
+        "rows": 1.512493997053687,
+        "matrix": 1.5125304062202098
+      }
+    },
+    {
+      "layer": 20,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.20.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46703,
+        2,
+        1,
+        1135,
+        1213,
+        98
+      ],
+      "k_rows": 3015,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 17.23516236036057,
+        "affine": 14.434661512433877,
+        "rows": 14.42800199503429,
+        "matrix": 14.434661512433877
+      }
+    },
+    {
+      "layer": 20,
+      "key": "mlp.up_proj",
+      "name": "model.layers.20.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46855,
+        1,
+        3,
+        1063,
+        1153,
+        77
+      ],
+      "k_rows": 3036,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 19.04802407779834,
+        "affine": 16.102821731237658,
+        "rows": 16.0984437486066,
+        "matrix": 16.102821731237658
+      }
+    },
+    {
+      "layer": 20,
+      "key": "mlp.down_proj",
+      "name": "model.layers.20.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        47789,
+        2,
+        4,
+        680,
+        641,
+        36
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 10.324386497095647,
+        "affine": 7.240576760425984,
+        "rows": 7.240576760425984,
+        "matrix": 7.240576760425984
+      }
+    },
+    {
+      "layer": 21,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.21.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30805,
+        0,
+        0,
+        833,
+        1054,
+        76
+      ],
+      "k_rows": 2017,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 226.95334441916165,
+        "affine": 188.07576534771815,
+        "rows": 187.96588783931975,
+        "matrix": 188.07576534771815
+      }
+    },
+    {
+      "layer": 21,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.21.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15272,
+        0,
+        1,
+        519,
+        543,
+        49
+      ],
+      "k_rows": 1004,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 74.24755460502676,
+        "affine": 60.58362412150562,
+        "rows": 60.562092804275125,
+        "matrix": 60.58362412150562
+      }
+    },
+    {
+      "layer": 21,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.21.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15192,
+        0,
+        0,
+        535,
+        599,
+        58
+      ],
+      "k_rows": 997,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 86.40170694440441,
+        "affine": 73.56439284379417,
+        "rows": 73.50702963301323,
+        "matrix": 73.56439284379417
+      }
+    },
+    {
+      "layer": 21,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.21.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31801,
+        0,
+        0,
+        519,
+        431,
+        17
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 2.47329901492925,
+        "affine": 1.9687047540880966,
+        "rows": 1.9687047540880966,
+        "matrix": 1.9687047540880966
+      }
+    },
+    {
+      "layer": 21,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.21.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        46948,
+        1,
+        1,
+        1033,
+        1072,
+        97
+      ],
+      "k_rows": 3025,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 18.901603211676633,
+        "affine": 15.941204068592407,
+        "rows": 15.936423554319385,
+        "matrix": 15.941204068592407
+      }
+    },
+    {
+      "layer": 21,
+      "key": "mlp.up_proj",
+      "name": "model.layers.21.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47085,
+        2,
+        1,
+        971,
+        1023,
+        70
+      ],
+      "k_rows": 3047,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 23.335133945871007,
+        "affine": 19.791581751341642,
+        "rows": 19.78751053234857,
+        "matrix": 19.791581751341642
+      }
+    },
+    {
+      "layer": 21,
+      "key": "mlp.down_proj",
+      "name": "model.layers.21.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        47902,
+        2,
+        1,
+        558,
+        666,
+        23
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 14.86129147805317,
+        "affine": 10.633107567450276,
+        "rows": 10.633107567450276,
+        "matrix": 10.633107567450276
+      }
+    },
+    {
+      "layer": 22,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.22.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31034,
+        0,
+        0,
+        772,
+        910,
+        52
+      ],
+      "k_rows": 1993,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 233.54474007547157,
+        "affine": 197.07676881005818,
+        "rows": 196.97209950700886,
+        "matrix": 197.07676881005818
+      }
+    },
+    {
+      "layer": 22,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.22.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15293,
+        0,
+        0,
+        476,
+        558,
+        57
+      ],
+      "k_rows": 988,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 86.58214501731582,
+        "affine": 71.9907417768037,
+        "rows": 71.92645465311153,
+        "matrix": 71.9907417768037
+      }
+    },
+    {
+      "layer": 22,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.22.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15229,
+        0,
+        3,
+        525,
+        579,
+        48
+      ],
+      "k_rows": 969,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 103.33256331496415,
+        "affine": 89.04643049571318,
+        "rows": 88.91566354303808,
+        "matrix": 89.04643049571318
+      }
+    },
+    {
+      "layer": 22,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.22.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31236,
+        3,
+        0,
+        709,
+        766,
+        54
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 3.518415177080672,
+        "affine": 2.842390292874579,
+        "rows": 2.842390292874579,
+        "matrix": 2.842390292874579
+      }
+    },
+    {
+      "layer": 22,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.22.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47381,
+        0,
+        0,
+        808,
+        910,
+        53
+      ],
+      "k_rows": 3038,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 21.373535208207123,
+        "affine": 17.987844896193863,
+        "rows": 17.984649265340074,
+        "matrix": 17.987844896193863
+      }
+    },
+    {
+      "layer": 22,
+      "key": "mlp.up_proj",
+      "name": "model.layers.22.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47538,
+        0,
+        0,
+        760,
+        804,
+        50
+      ],
+      "k_rows": 3054,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 27.172101404033942,
+        "affine": 22.91372510536603,
+        "rows": 22.910629452461386,
+        "matrix": 22.91372510536603
+      }
+    },
+    {
+      "layer": 22,
+      "key": "mlp.down_proj",
+      "name": "model.layers.22.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48432,
+        0,
+        1,
+        376,
+        335,
+        8
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 15.848562211357088,
+        "affine": 11.237559738347574,
+        "rows": 11.237559738347574,
+        "matrix": 11.237559738347574
+      }
+    },
+    {
+      "layer": 23,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.23.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30719,
+        1,
+        0,
+        917,
+        1059,
+        72
+      ],
+      "k_rows": 1984,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 269.998338121294,
+        "affine": 224.0256774610308,
+        "rows": 223.8685855098229,
+        "matrix": 224.0256774610308
+      }
+    },
+    {
+      "layer": 23,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.23.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15153,
+        0,
+        0,
+        582,
+        595,
+        54
+      ],
+      "k_rows": 971,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 114.39349445486593,
+        "affine": 94.80881359726641,
+        "rows": 94.60229954358269,
+        "matrix": 94.80881359726641
+      }
+    },
+    {
+      "layer": 23,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.23.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15191,
+        0,
+        1,
+        563,
+        577,
+        52
+      ],
+      "k_rows": 987,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 119.91365804205256,
+        "affine": 101.81978197102642,
+        "rows": 101.6433043381846,
+        "matrix": 101.81978197102642
+      }
+    },
+    {
+      "layer": 23,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.23.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31350,
+        0,
+        0,
+        713,
+        666,
+        39
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 3.7887353854967354,
+        "affine": 3.0120748985173353,
+        "rows": 3.0120748985173353,
+        "matrix": 3.0120748985173353
+      }
+    },
+    {
+      "layer": 23,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.23.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47436,
+        0,
+        0,
+        797,
+        868,
+        51
+      ],
+      "k_rows": 3041,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 24.17231537280955,
+        "affine": 20.508387487912223,
+        "rows": 20.50326833262145,
+        "matrix": 20.508387487912223
+      }
+    },
+    {
+      "layer": 23,
+      "key": "mlp.up_proj",
+      "name": "model.layers.23.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47559,
+        0,
+        0,
+        758,
+        784,
+        51
+      ],
+      "k_rows": 3057,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 31.448768143142537,
+        "affine": 26.629324390830043,
+        "rows": 26.624857249260355,
+        "matrix": 26.629324390830043
+      }
+    },
+    {
+      "layer": 23,
+      "key": "mlp.down_proj",
+      "name": "model.layers.23.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48816,
+        0,
+        0,
+        161,
+        173,
+        2
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 17.67737624260047,
+        "affine": 12.788562226265341,
+        "rows": 12.788562226265341,
+        "matrix": 12.788562226265341
+      }
+    },
+    {
+      "layer": 24,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.24.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        30107,
+        0,
+        4,
+        1189,
+        1320,
+        148
+      ],
+      "k_rows": 2032,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 554.1679431268166,
+        "affine": 441.33649016444065,
+        "rows": 441.25564940515454,
+        "matrix": 441.33649016444065
+      }
+    },
+    {
+      "layer": 24,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.24.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        14986,
+        0,
+        0,
+        591,
+        729,
+        78
+      ],
+      "k_rows": 1001,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 198.22294379554177,
+        "affine": 157.64331786421857,
+        "rows": 157.53620492940516,
+        "matrix": 157.64331786421857
+      }
+    },
+    {
+      "layer": 24,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.24.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15082,
+        0,
+        2,
+        591,
+        646,
+        63
+      ],
+      "k_rows": 1004,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 201.32601967634062,
+        "affine": 164.47298457707888,
+        "rows": 164.38432802854632,
+        "matrix": 164.47298457707888
+      }
+    },
+    {
+      "layer": 24,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.24.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31699,
+        0,
+        0,
+        580,
+        459,
+        30
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 4.288879950042431,
+        "affine": 3.5228039171744747,
+        "rows": 3.5228039171744747,
+        "matrix": 3.5228039171744747
+      }
+    },
+    {
+      "layer": 24,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.24.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47515,
+        0,
+        0,
+        771,
+        827,
+        39
+      ],
+      "k_rows": 3044,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 22.244938233750815,
+        "affine": 18.94700437101755,
+        "rows": 18.944347901683418,
+        "matrix": 18.94700437101755
+      }
+    },
+    {
+      "layer": 24,
+      "key": "mlp.up_proj",
+      "name": "model.layers.24.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47626,
+        3,
+        0,
+        717,
+        772,
+        34
+      ],
+      "k_rows": 3052,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 30.414692652845687,
+        "affine": 25.922572195253768,
+        "rows": 25.91982969206782,
+        "matrix": 25.922572195253768
+      }
+    },
+    {
+      "layer": 24,
+      "key": "mlp.down_proj",
+      "name": "model.layers.24.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        48988,
+        0,
+        0,
+        95,
+        69,
+        0
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 19.619253217480935,
+        "affine": 14.68373301448009,
+        "rows": 14.68373301448009,
+        "matrix": 14.68373301448009
+      }
+    },
+    {
+      "layer": 25,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.25.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        29675,
+        2,
+        6,
+        1376,
+        1539,
+        170
+      ],
+      "k_rows": 2043,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 731.0033632031491,
+        "affine": 556.364665683976,
+        "rows": 556.3412284819449,
+        "matrix": 556.364665683976
+      }
+    },
+    {
+      "layer": 25,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.25.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        14733,
+        1,
+        1,
+        762,
+        799,
+        88
+      ],
+      "k_rows": 1014,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 231.67195402328585,
+        "affine": 177.9315909258488,
+        "rows": 177.78294696922313,
+        "matrix": 177.9315909258488
+      }
+    },
+    {
+      "layer": 25,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.25.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        14855,
+        1,
+        6,
+        713,
+        728,
+        81
+      ],
+      "k_rows": 1022,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 322.98185619745715,
+        "affine": 252.73901507548334,
+        "rows": 252.73104678557115,
+        "matrix": 252.73901507548334
+      }
+    },
+    {
+      "layer": 25,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.25.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        32296,
+        0,
+        0,
+        215,
+        249,
+        8
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 6.318888730950961,
+        "affine": 5.091671757260196,
+        "rows": 5.091671757260196,
+        "matrix": 5.091671757260196
+      }
+    },
+    {
+      "layer": 25,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.25.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47384,
+        0,
+        1,
+        813,
+        897,
+        57
+      ],
+      "k_rows": 3010,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 20.875970440787306,
+        "affine": 18.110025784788093,
+        "rows": 18.101223546962657,
+        "matrix": 18.110025784788093
+      }
+    },
+    {
+      "layer": 25,
+      "key": "mlp.up_proj",
+      "name": "model.layers.25.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47443,
+        0,
+        1,
+        878,
+        793,
+        37
+      ],
+      "k_rows": 3020,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 30.220889431568615,
+        "affine": 26.181675114724595,
+        "rows": 26.17276189860479,
+        "matrix": 26.181675114724595
+      }
+    },
+    {
+      "layer": 25,
+      "key": "mlp.down_proj",
+      "name": "model.layers.25.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        49020,
+        0,
+        0,
+        61,
+        71,
+        0
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 24.71149160536116,
+        "affine": 18.005712868027853,
+        "rows": 18.005712868027853,
+        "matrix": 18.005712868027853
+      }
+    },
+    {
+      "layer": 26,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.26.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        29295,
+        0,
+        10,
+        1539,
+        1732,
+        192
+      ],
+      "k_rows": 2040,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 876.546956125221,
+        "affine": 657.5099882923461,
+        "rows": 657.4865180449899,
+        "matrix": 657.5099882923461
+      }
+    },
+    {
+      "layer": 26,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.26.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        14732,
+        1,
+        7,
+        749,
+        799,
+        96
+      ],
+      "k_rows": 1019,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 235.10358845855637,
+        "affine": 182.18674488920533,
+        "rows": 182.1802402954549,
+        "matrix": 182.18674488920533
+      }
+    },
+    {
+      "layer": 26,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.26.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        14893,
+        0,
+        6,
+        655,
+        738,
+        92
+      ],
+      "k_rows": 1014,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 325.116471319655,
+        "affine": 258.9316247750931,
+        "rows": 258.8485240373748,
+        "matrix": 258.9316247750931
+      }
+    },
+    {
+      "layer": 26,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.26.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        31288,
+        2,
+        0,
+        720,
+        689,
+        69
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 24.320513174250152,
+        "affine": 18.30498442939428,
+        "rows": 18.30498442939428,
+        "matrix": 18.30498442939428
+      }
+    },
+    {
+      "layer": 26,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.26.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47216,
+        0,
+        1,
+        922,
+        958,
+        55
+      ],
+      "k_rows": 2112,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 22.331066350033865,
+        "affine": 21.09358253550788,
+        "rows": 20.793894107508827,
+        "matrix": 21.09358253550788
+      }
+    },
+    {
+      "layer": 26,
+      "key": "mlp.up_proj",
+      "name": "model.layers.26.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        47321,
+        0,
+        0,
+        881,
+        894,
+        56
+      ],
+      "k_rows": 2245,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 32.27338546269913,
+        "affine": 30.397478435099167,
+        "rows": 30.047209992986108,
+        "matrix": 30.397478435099167
+      }
+    },
+    {
+      "layer": 26,
+      "key": "mlp.down_proj",
+      "name": "model.layers.26.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        47767,
+        35,
+        2,
+        693,
+        627,
+        28
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 46.098043485160275,
+        "affine": 24.28773543247545,
+        "rows": 24.28773543247545,
+        "matrix": 24.28773543247545
+      }
+    },
+    {
+      "layer": 27,
+      "key": "self_attn.q_proj",
+      "name": "model.layers.27.self_attn.q_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        2048,
+        1024
+      ],
+      "modes": [
+        31407,
+        0,
+        0,
+        637,
+        676,
+        48
+      ],
+      "k_rows": 1956,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 462.1204298757151,
+        "affine": 403.8556480443382,
+        "rows": 403.27117389948717,
+        "matrix": 403.8556480443382
+      }
+    },
+    {
+      "layer": 27,
+      "key": "self_attn.k_proj",
+      "name": "model.layers.27.self_attn.k_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15675,
+        0,
+        0,
+        324,
+        362,
+        23
+      ],
+      "k_rows": 962,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 203.97084184932905,
+        "affine": 175.4099890660158,
+        "rows": 174.96999604133268,
+        "matrix": 175.4099890660158
+      }
+    },
+    {
+      "layer": 27,
+      "key": "self_attn.v_proj",
+      "name": "model.layers.27.self_attn.v_proj.weight",
+      "record_bytes": 589952,
+      "shape": [
+        1024,
+        1024
+      ],
+      "modes": [
+        15758,
+        0,
+        0,
+        280,
+        333,
+        13
+      ],
+      "k_rows": 995,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 241.6959960870678,
+        "affine": 207.9648867595845,
+        "rows": 207.76889499513584,
+        "matrix": 207.9648867595845
+      }
+    },
+    {
+      "layer": 27,
+      "key": "self_attn.o_proj",
+      "name": "model.layers.27.self_attn.o_proj.weight",
+      "record_bytes": 1179776,
+      "shape": [
+        1024,
+        2048
+      ],
+      "modes": [
+        30263,
+        9,
+        18,
+        979,
+        1239,
+        260
+      ],
+      "k_rows": 1024,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 14.861651630667177,
+        "affine": 12.131574374101445,
+        "rows": 12.131574374101445,
+        "matrix": 12.131574374101445
+      }
+    },
+    {
+      "layer": 27,
+      "key": "mlp.gate_proj",
+      "name": "model.layers.27.mlp.gate_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        41194,
+        57,
+        66,
+        4282,
+        3064,
+        489
+      ],
+      "k_rows": 2458,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 92.77985545985841,
+        "affine": 56.81682090252213,
+        "rows": 54.817557175005675,
+        "matrix": 56.81682090252213
+      }
+    },
+    {
+      "layer": 27,
+      "key": "mlp.up_proj",
+      "name": "model.layers.27.mlp.up_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        3072,
+        1024
+      ],
+      "modes": [
+        41394,
+        56,
+        74,
+        4127,
+        2992,
+        509
+      ],
+      "k_rows": 2313,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 95.32850188039825,
+        "affine": 65.46420686416248,
+        "rows": 60.27075008046249,
+        "matrix": 65.46420686416248
+      }
+    },
+    {
+      "layer": 27,
+      "key": "mlp.down_proj",
+      "name": "model.layers.27.mlp.down_proj.weight",
+      "record_bytes": 1769600,
+      "shape": [
+        1024,
+        3072
+      ],
+      "modes": [
+        40072,
+        272,
+        344,
+        4095,
+        3941,
+        428
+      ],
+      "k_rows": 1022,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix": 14,
+      "objective": {
+        "six": 116.56967595478625,
+        "affine": 46.45652854095085,
+        "rows": 46.28645928189214,
+        "matrix": 46.45652854095085
+      }
+    }
+  ],
+  "reference_max_error": 0.0,
+  "training_threads": 1,
+  "eval_threads": 4,
+  "torch": "2.8.0+cpu",
+  "seed": 7204,
+  "test": [
+    2200,
+    2328
+  ]
+}

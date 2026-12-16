@@ -1,0 +1,66 @@
+Prospective follow-up on C4 shard 00001, PrecisionGPT v1.1
+
+Why this exists
+The earlier WikiText-2 and first C4 tests gave mixed results against tuned
+controls. On the 128-window Qwen3 study the point difference against
+tuned affine was favorable and the adjusted confidence interval crossed
+one. The same issue arose for GPT-2 on the first C4 sample. Neither model
+gets to change. This test uses the existing reconstruction-only row rule
+on BOTH architectures. The separate four-matrix GPT-2 policy is secondary.
+This is a new experiment planned after those results. It cannot change
+the decision on any earlier test. The thresholds and analysis are fixed
+before predictions on this shard. The input list is public as hashes.
+
+Question
+With real packed inference and matched complete model weight bytes,
+does the row rule give lower mean teacher-forward KL than (i) the fitted
+Q4_K affine parent, (ii) the six-mode parent, and (iii) the matrix selector
+on each of GPT-2 small and Qwen3-0.6B? The last comparison isolates the
+granularity of the selector. There are six primary comparisons. Require
+all six two-sided Bonferroni-adjusted upper ratio limits below one for
+the joint claim. Report the result of every comparison. Also report a
+separate perplexity warning if any row-vs-primary-control ordinary
+two-sided 95% upper PPL ratio exceeds 1.01. This is a warning screen,
+not a test of a joint PPL guarantee. Do not pool models or samples.
+The measured advantage over stock Q4_0 and the four-matrix policy's
+comparisons on GPT-2 are descriptive. No task, speed, record or joule
+conclusion follows from this endpoint.
+
+Sampling
+Use the pinned English C4 validation shard 00001 of 00008. Permute record
+numbers with NumPy default_rng(914001). Keep the first 3072 distinct texts
+with at least 65 tokens under both tokenizers and which also pass the
+following exclusions. Exclude any of the 1024 C4 texts measured previously
+on shard 00000. Sample one start position uniformly within the inclusive
+valid range per document per tokenizer (seeds 914002 for GPT-2 and 914003
+for Qwen3). Skip a record if the drawn 65-token window duplicates a prior
+window in the corresponding new tokenizer panel, or a GPT-2 window from
+the two previous C4 panels. Advance both start generators in that case.
+Use all 3072 accepted documents for GPT-2 and the first 1024 for Qwen3.
+The subset shares documents, not necessarily text spans. No comparison
+crosses tokenizers. Calibration used WikiText-2 validation only. C4 can
+overlap model pretraining, and text hashes cannot exclude near-duplicates.
+
+Protocol
+Freeze input hashes, model file hashes, source and analysis scripts before
+running inference. No fitting on these texts. One context per document,
+batch one, 64 next-token distributions, four CPU threads, eager FP32
+teacher and matching packed model. Compute stable log-softmax in FP64.
+Use the existing model architectures and unchanged CPU kernels. Include
+all 64 predictions in the mean. Each model pair within an architecture
+gets identical token IDs. Check equal complete serialized weights for
+each compressed comparison, including any stored headers and auxiliary
+parameters. Implementations share configuration and tokenizer. If any
+integrity check fails, investigate and document the cause. Keep all valid
+observations. A partial run may be resumed only with the same digest.
+
+Analysis
+Use the ratio of the two mean KLs, nats per token. Resample complete
+documents as pairs 50000 times with percentile limits, seed 914004 for
+GPT-2 and 914005 for Qwen3. Family tail probability 0.025/6 for each of
+the six contrasts. Document bootstrap intervals are approximate. Output
+ordinary intervals separately, PPL from mean NLL, token accuracy and
+agreement. No interim decision, extension of the sample, replacement of
+a control, or choice of policy based on these observations. The full
+sample may show a regression. We will publish it either way.
+
