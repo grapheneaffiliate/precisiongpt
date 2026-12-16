@@ -1,0 +1,11 @@
+{
+  "log_test": 2540,
+  "exhaustive": [
+    144,
+    23520
+  ],
+  "phase": 256,
+  "dynamic": 11,
+  "oracle_test": 95,
+  "packet_tests": 70
+}

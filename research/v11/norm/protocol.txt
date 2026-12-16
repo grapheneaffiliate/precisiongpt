@@ -1,0 +1,92 @@
+Full-support probability records at one byte per outcome
+
+This experiment stores a completed next-token distribution for later use.
+It addresses prediction caches. It is separate from quantizing transformer
+weights, from an autoregressive speed test and from power consumption.
+
+Target
+Test the exact-length radix packet against a class of competitors. A competitor
+may choose any normalized vector that has at most 256 distinct probabilities
+for the given context. Its single lookup table may be refitted to each target
+for free. The 256 labels can be assigned arbitrarily. This includes a common
+normalization after a shared scalar alphabet. It excludes group tables, side
+predictions, vector codes and other caches that can use more distinct values.
+Our method is outside that class. Its costs include all membership information.
+
+Use a 16-byte header plus exactly one byte per possible token, per independent
+record. There is no learned dictionary or extra scale. Keep every vocabulary
+entry, including very small probabilities. No token dropping. Compare in the
+original vocabulary order. Archive joint relabelings by descending teacher
+probability for numerical review without token identities. Check that the
+permuted record decodes to the identical relabeling and has the original length.
+
+Development
+The only real inputs used to inspect this design were four WikiText-2 raw
+validation contexts per architecture starting at shuffled offset 2188.
+Other engineering tests used simulated numbers. The two teachers and this
+benchmark have been used in earlier research. No claims about pretraining
+overlap. These two new panels are frozen before caching any test predictions.
+No method may change after seeing their measurements.
+
+Test inputs
+One final next-token distribution per disjoint 64-token window. Use the
+existing raw test split, concatenate rows with a newline, tokenize separately,
+take whole chunks of 65, shuffle once within each tokenizer and use 64 inputs
+to predict the 65th. Use GPT-2 small with the 64 chunks at shuffled offsets
+[3650,3714), seed 72. Use Qwen3-0.6B with 32 chunks at [2600,2632), seed 7204.
+Use CPU FP32, batch one, four inference threads, no KV reuse across prompts,
+the complete tied output head, and FP64 softmax. Treat the returned positive
+binary64 vector divided by its exact real sum as the source. Likewise the
+decoded vector is normalized to its real sum. The two tokenizers predict
+different events. Avoid pooling their samples or scores.
+
+Primary method
+Sort by decreasing probability and use the fixed rank sizes and Huffman table
+in rank.py. Use the measured conditional KL cost with the shift sweep and
+the finite radix menu in radix.py. Pay 17 bytes per group, the full label
+stream and the exact mixed-radix digit lengths. Count final padding. Optimize
+a single record without using its true next token. Fail on a missing entry,
+an incorrect length, a failed parse or an unverified certificate.
+
+Primary metric and decision
+Compute forward KL in nats, teacher to decoded. For each record compare an
+upper bound for the candidate with a lower bound for the best 256-value
+palette. K=256 is primary. Also report K=512 and K=1024 descriptively.
+Report all individual certificates. A claim of universal strict separation
+on a panel requires every upper bound below its corresponding lower bound.
+Require an independent integer verification of the primary comparison in
+audit.py using the saved original and decoded distributions, jointly
+relabeled. A missed bound is inconclusive unless a better candidate is exhibited.
+
+The aggregate target is at least 50 percent lower mean KL on each panel than
+the best shared 256-value palette. Require the upper 97.5th percentile of the
+paired ratio of mean candidate upper to mean palette lower below 0.5 for
+both panels, with 50,000 resamples, seeds 197014 and 197015. This uses a
+one-sided family error allocation of 0.025 per architecture. Approximate
+bootstrap intervals reflect the selected contexts. Adjacent chunks and
+pretraining overlap can limit external validity. A zero denominator fails.
+There is no per-record statistical test of a deterministic inequality.
+
+Additional controls
+1. Keep the packet and change only the allocation costs. Fit the cubic law
+   using the realized 16-level cost in each group. Keep the separately
+   measured one-level cost. Reoptimize the identical discrete budget.
+2. Fix the rounding phase to nearest and reoptimize the same rate budget.
+3. Restrict the menu to powers of two but still tune phases and allocation.
+4. Use actual one-byte scalar records with E4M4, E5M3 and log tables at
+   8, 10, 12, 14, 16, 18, 20 and 24 steps per octave. Report the best of
+   those ten per record. Include the same one-byte budget for a separate
+   bitmap codec with fixed top-quarter selection or optimized selection.
+   Use the integer optimizer with tolerance 2^-26 and endpoint cap 16384.
+   Save any unresolved gaps. Those controls are distinct from the unrestricted
+   palette bound. None has access to the actual next token during fitting.
+5. Record teacher and decoded top-1 agreement and empirical top-1 next-token
+   hits as descriptive checks. Report ordinary paired ratio intervals for
+   secondary contrasts. No family claim for those secondary comparisons.
+
+Verification and failure handling
+Use the committed code, inputs and analysis hashes in frozen.json. Finalize
+both panels before drawing conclusions. Retain all valid results, including
+misses. A repeat after interruption must have the same freeze digest. Report
+technical problems and corrections. No extrapolation to general task
+accuracy, faster inference, reduced energy or an external compression record.

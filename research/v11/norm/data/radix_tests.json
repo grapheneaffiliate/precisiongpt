@@ -1,0 +1,6 @@
+{
+  "radix_cases": 1008,
+  "exhaustive_log_grids": 220,
+  "dp_comparisons": 25,
+  "packets": 20
+}
