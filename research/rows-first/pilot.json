@@ -1,0 +1,83 @@
+{
+  "Q": {
+    "selected_rows": [
+      18,
+      19,
+      25,
+      27,
+      29,
+      30
+    ],
+    "certified_floor_vs_witness": 0.19611603087895835,
+    "fit": {
+      "uniform_baseline": 0.14460681605462433,
+      "free_witness": 0.012918740080077248,
+      "protected": 0.06051842186390266,
+      "refined": 0.04872342519053346,
+      "fraction_vs_witness": 0.6385422033728736,
+      "refined_fraction_vs_witness": 0.7281098926726167
+    },
+    "heldout": {
+      "uniform_baseline": 0.14226102971339605,
+      "free_witness": 0.03203228255454096,
+      "protected": 0.08397011254797532,
+      "refined": 0.0801931379744073,
+      "fraction_vs_witness": 0.52881774190371,
+      "refined_fraction_vs_witness": 0.5630826199044084
+    }
+  },
+  "K": {
+    "selected_rows": [
+      0,
+      3,
+      6,
+      7,
+      8,
+      10
+    ],
+    "certified_floor_vs_witness": 0.2013899377522051,
+    "fit": {
+      "uniform_baseline": 0.1734190467339456,
+      "free_witness": 0.01251819855177123,
+      "protected": 0.062329188047178144,
+      "refined": 0.048217337422429965,
+      "fraction_vs_witness": 0.6904243199575296,
+      "refined_fraction_vs_witness": 0.7781295793404418
+    },
+    "heldout": {
+      "uniform_baseline": 0.17167620627019733,
+      "free_witness": 0.030530019923970697,
+      "protected": 0.08375516939592201,
+      "refined": 0.07487224473461306,
+      "fraction_vs_witness": 0.6229076332151696,
+      "refined_fraction_vs_witness": 0.6858418497976811
+    }
+  },
+  "V": {
+    "selected_rows": [
+      0,
+      2,
+      4,
+      5,
+      13,
+      14
+    ],
+    "certified_floor_vs_witness": 0.2009288107847148,
+    "fit": {
+      "uniform_baseline": 0.011236349873385988,
+      "free_witness": 0.0009357433231728508,
+      "protected": 0.004531780848510152,
+      "refined": 0.003638161379019271,
+      "fraction_vs_witness": 0.65089070164874,
+      "refined_fraction_vs_witness": 0.7376447646385929
+    },
+    "heldout": {
+      "uniform_baseline": 0.011167771396976785,
+      "free_witness": 0.002365681645690423,
+      "protected": 0.006366241798258771,
+      "refined": 0.005974603263702772,
+      "fraction_vs_witness": 0.5454988229376218,
+      "refined_fraction_vs_witness": 0.5899926358413999
+    }
+  }
+}

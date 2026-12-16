@@ -1,0 +1,11 @@
+# Output-head pilot plan
+
+Test whether the six-row construction can be used with actual softmax normalization. Freeze GPT-2 small, including its tied input embedding, and evaluate an auxiliary output-only matrix. A deployed tied GPT-2 normally has no extra head. This pilot adds a separate head and cannot count as whole-model compression.
+
+Take the final position from each of 128 64-token WikiText-2 validation contexts for fitting and 512 test contexts for evaluation. Use disjoint split files, shuffle nonoverlapping 65-token windows with NumPy seed 812, and keep the 65th token as the label. All other inputs follow the public reproduction kit. This is exploratory. Both public splits have been used in earlier work. No held-out guarantee or benchmark record is sought.
+
+In every group of 32 output rows by one hidden dimension, choose the smallest positive value in the byte scale grid that covers the group maximum with 31 steps. Pad the last 15 vocabulary slots with zeros and ignore them in softmax. Fix the nearest nibble for each sign at each weight. Do not tune scale, fit a bias or update the transformer. The free witness takes the nearer of those two options independently. The signs in compressed heads have exactly 256 allowed patterns per group.
+
+Compare (1) the free witness, (2) an exact per-column optimizer of diagonal teacher-probability-weighted squared logit error, (3) the six-row protected construction, (4) a single reverse pass of unrestricted mask coordinate minimization on the same exponential tangent starting from the protected code, and (5) that same pass starting from the diagonal code. Using the same initialization order and scale grid isolates the mask criterion. Compare (4) against both (2) and (5), even on a loss. Evaluate teacher-to-student KL over the whole vocabulary in nats at the final position. Report next-token hits separately. Compute the exact softmax bound for the calibration contexts and check it on (3) and (4). The bound applies only to that objective. Check packing by reconstructing the full heads from 18-byte records.
+
+The practical test is whether (3) or (4) improves on both fitted controls in held-out KL. An approach that loses to simple coordinate descent cannot establish superiority from the theorem alone. There is no claimed energy, speed, storage or quality record.

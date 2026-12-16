@@ -21,6 +21,12 @@ We compared six compressed GPT-2 small models on 256 new English C4 documents. A
 
 The adjusted 95% intervals for the last two reductions were 10.57–17.46% and 4.59–10.91%. All five prespecified comparisons passed. On the 16,384 positions the new model got 5,166 next tokens right, seven fewer than the previous four-matrix fit. The improvement concerns distribution fidelity. There is no claim of better task accuracy, lower energy or a world record.
 
+## Follow-up on correlated rounding
+
+[Read the sharp 3/16 proof and the new experiments](research/rows-first/README.md) · [Normalized KL for tree outputs](research/rows-first/TREE.md) · [Run the group selector](research/rows-first/selector.py)
+
+With one shared byte per column, the code recovers at least **3/16 of the possible gain over fair random bits** for arbitrary losses that add across 32 rows. A separate flat-softmax experiment reduced held-out KL by **3.39%** against the best single fit at the same output-head size. The selector used ordinary candidates. A matched test did not establish an advantage from protecting six rows. Next-token hits fell from 335 to 333 on 1,024 contexts. The experiment retains the original input table and adds a separate output head. Whole-model savings remain untested.
+
 ## Try the software
 
 For the models in this graphic, extract the [Field kit](https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Field.zip). Use Python 3.11+ to run **python recover.py --download field** from that folder. It verifies the pinned GPT-2 source and restores the shared vocabulary. Use the executables in that kit for the new format. The [instructions](research/v11/field/START-HERE.txt) include an offline option and the one-basis control. The published scores use the CPU research engine. The desktop programs passed a short generation check on Linux and under Wine.
