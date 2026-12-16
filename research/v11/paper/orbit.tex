@@ -1,0 +1,358 @@
+\input{style.tex}
+\newcommand{\paperid}{07}
+\newcommand{\headname}{A storage bound for random assignments}
+\newcommand{\E}{\mathbb E}
+\newcommand{\perm}{\operatorname{per}}
+\newcommand{\cdf}{\mathcal F}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\D}{\mathcal D}
+\linespread{1.095}
+\beginpaper
+\artitle{What does it cost to put the probabilities back?}{INFORMATION THEORY \quad / \quad A FINITE SOURCE}{What does it cost to put\\the probabilities back?}
+Suppose a teacher model has produced a list of 50,257 probabilities. Give the decoder the sorted list for free. Randomly shuffle which token gets which probability. How many bits must the encoder send to put them back, to within the error of an actual compressed record?
+
+\panel{\key{One inequality for all codes.} Write $L$ for the realized forward KL in nats and $\ell$ for the message length in bits. For a target $D$, a price $\lambda>0$ and the computable rate floor $R$ below,
+\[
+   \boxed{\displaystyle \E\!\left[\,2^{R-\ell}\exp\{\lambda(D-L)\}\right]\le1 .}
+\]
+If $\E L\le D$ then $\E\ell\ge R$. The probability of matching $D$ with at least $s$ bits less than $R$ is at most $2^{-s}$. This includes arbitrary prefix-free codes for the entire vector.}
+
+Let $p=(p_1,\ldots,p_n)>0$ sum to one. Put $d(x,y)=x\ln(x/y)-x+y$. Choose $0<v_j<1$ so that $\sum_j v_j\exp[-\lambda d(p_j,y)]\le1$ for every $y>0$. In bits per \emph{record}, take
+\[
+ R=\frac{\ln(n!)-\lambda D+\sum_{j=1}^n\big(1+\ln v_j/(1-v_j)\big)}{\ln 2}.
+\]
+\input{orbitlead.tex}
+\panel[peach]{\textbf{Scope.} Uniform relabeling defines a controlled source. Real token IDs can be predictable. A decoder that already knows this prompt's label assignment can reproduce it without a message. No bound on general language compression or processor energy follows.}
+
+\topic{01}{The experiment behind the bound}{SOURCE AND CODE}
+\textbf{Source.} Keep $p$ fixed. Choose a permutation $\Pi$ uniformly from all $n!$ assignments. Put $p^\pi_i=p_{\pi(i)}$. Repeated probabilities are allowed. We can give each copy its own label when counting, even if the encoder observes only the realized probabilities.
+
+\textbf{Communication.} An encoder sends a binary message. Its code is fixed-length or prefix-free. A decoder returns any distribution $Q$. The list $p$ can be known in advance and every possible message can have a different reconstruction. Private randomness is allowed. Independent shared randomness may choose the whole code. A free hint correlated with $\Pi$ changes the problem.
+
+\textbf{Distortion.} Use $L=\KL(p^\Pi\Vert Q)$. At a zero output coordinate take $L=\infty$. Elsewhere $\sum_i d(p^\Pi_i,Q_i)=L$ since both vectors sum to one. All logarithms are natural unless marked otherwise.
+
+\sub{Why this question is harder than a table comparison}
+A single shared scalar table has a maximum number of distinct entries. Note 05 excludes such tables on specific examples. That restriction disappears here. A competitor can code blocks jointly, use variable-length labels, fit its own dictionary to the list and choose any reproduction alphabet. Instead we specify the source of uncertainty. The labels have been hidden by a uniform permutation.
+
+\sub{An achievable point}
+Suppose a stored record reproduces $q$ and its labels and within-group digits can be reordered at no additional cost. It can then reproduce $q^\pi$ for any $p^\pi$, with the same $L$ and $\ell$. When $p_i=p_j$, choose either assignment of the tied indices. Swapping equal source masses leaves the loss unchanged. This supplies a constructive upper bound on the optimal expected length.
+
+\panel{\key{What a small gap means.} If the constructed record uses $B$ bits and has error at most $D$, the optimum lies in $[R,B]$ at that error. The certificate measures the width of this interval. The comparison grants the decoder the full sorted source. The packet decoder used in the test does not need it.}
+
+\topic{02}{An exact dual before bounding anything}{INFORMATION RELAXATION}
+Write $I_*(D)$ for the minimum mutual information $I(\Pi;Q)$ in nats over all conditional reconstruction laws with $\E L\le D$. This relaxation drops the requirement of an actual bit string. For $\lambda>0$, define
+\[
+ Z_\lambda(q)=\frac{1}{n!}\sum_\pi \ee^{-\lambda\KL(p^\pi\Vert q)}.
+\]
+\panel{\key{Finite symmetry identity.} The exact priced information cost is
+\[
+ \inf_{Q\mid\Pi}\big[I(\Pi;Q)+\lambda\E L\big]
+       =-\ln\max_q Z_\lambda(q).
+\]}
+For any fixed $q$, a posterior $r$ over assignments satisfies
+\[
+ D(r\Vert\mathrm{Unif})+\lambda\E_r L(\Pi,q)
+ =-\ln Z_\lambda(q)+D(r\Vert r_q),\quad
+ r_q(\pi)=\frac{\ee^{-\lambda L(\pi,q)}}{n! Z_\lambda(q)} .
+\]
+Averaging yields one direction. For the other, take a maximizer $q_*$ and choose its coordinate permutation uniformly, then sample $\Pi$ from the displayed posterior at that output. Symmetry makes the marginal of $\Pi$ uniform. This joint law can be run in the forward direction by conditioning on $\Pi$. The maximum exists by continuity on the compact simplex, with the partition sum set to zero on its boundary.
+
+\sub{The constrained form}
+For $D>0$, convexity of the achievable information curve gives
+\[
+ I_*(D)=\sup_{\lambda\ge0}\{-\ln\max_q Z_\lambda(q)-\lambda D\}.
+\]
+Indeed mix two channels independently of the input and drop the mixing flag. Information can only decrease. The finite, convex, nonincreasing curve has a supporting slope at $D$, and the priced identity evaluates its intercept. At $\lambda=0$ use value zero. Exact reconstruction costs at most $\ln n!$ nats of information.
+
+\note{This is a direct use of the classical variational identity and symmetry. It also explains the obstacle. Even one evaluation of $Z_\lambda(q)$ involves a sum over $n!$ permutations.}
+
+\topic{03}{Removing the factorial sum}{PERMANENT INEQUALITY}
+For any nonnegative square matrix $W$ define
+$\perm W=\sum_\pi\prod_i W_{i,\pi(i)}$.
+Suppose each row sum is at most one and column $j$ has entries bounded by $v_j\in(0,1)$. Then
+\[
+  \boxed{\displaystyle \ln\perm W\ \le\
+  \sum_j\left(-1-\frac{v_j\ln v_j}{1-v_j}\right).}
+\]
+
+\sub{Proof by random exposure}
+When the permanent vanishes the claim is automatic. Otherwise give a permutation probability proportional to $\prod_i W_{i,\pi(i)}$, calling this law $\mu$. Its entropy obeys
+\[
+ \ln\perm W=H(\mu)+\E_\mu\sum_i \ln W_{i,\Pi(i)}.
+\]
+Attach independent uniform priorities in $[0,1]$ to the rows and reveal the assignment in decreasing priority. Conditional on the order and on all previously revealed choices, let $U$ denote the unused columns. The entropy of the next choice plus its expected log weight is at most $\ln\sum_{k\in U}W_{ik}$. This follows by comparison with the normalized unused weights. Sum these conditional inequalities by the entropy chain rule.
+
+Now fix the full permutation and the priority $t$ of row $i$. Its own column $j=\Pi(i)$ is available. Each other column is available with probability $t$. Jensen's inequality applied to the upper bound just obtained gives
+\[
+ \E\ln\sum_{k\in U} W_{ik}\le
+ \ln\!\big(W_{ij}+t\sum_{k\ne j} W_{ik}\big)
+ \le\ln\!\big(v_j+t(1-v_j)\big).
+\]
+The integral over $t$ is $-1-v_j\ln v_j/(1-v_j)$. Each column is charged exactly once. This proves the assertion.
+
+\panel{\key{Why the columns matter.} A single large weight in a rare column need not relax the bound for all the other columns. The argument keeps a separate cap for each source value, even when the decoder chooses its output positions jointly.}
+
+\topic{04}{One inequality for the whole codebook}{EXPONENTIAL FORM}
+For any one reconstruction $q$, set
+\[
+ W_{ij}=v_j\,\ee^{-\lambda d(p_j,q_i)},\qquad
+ A=\ln(n!)+\sum_j\left(1+\frac{\ln v_j}{1-v_j}\right).
+\]
+The scalar kernel constraint gives the row condition. Nonnegativity of $d$ gives the column caps. Each product uses all $v_j$ once. Consequently the permanent bound implies
+\[
+ Z_\lambda(q)=\frac{\perm W}{n!\prod_jv_j}\le\ee^{-A}.
+\]
+For a code, condition first on any common random seed. Let $m$ denote its messages, $\ell_m$ their lengths and $Q_m$ the distribution returned by the decoder. Dropping each encoding probability $\Pr(m\mid\Pi)$ in a sum of nonnegative terms gives
+\[
+\begin{aligned}
+ \E[2^{-\ell}\ee^{-\lambda L}]
+ &\le \sum_m2^{-\ell_m}\,\E_{Q_m}Z_\lambda(Q_m)\\
+ &\le\ee^{-A}\sum_m 2^{-\ell_m}\le \ee^{-A}.
+\end{aligned}
+\]
+The final inequality is Kraft's. Averaging over the common seed and using $R\ln2=A-\lambda D$ proves page 1. An output with a zero component contributes zero to the exponential sum.
+
+\sub{Two consequences}
+\key{Mean.} Apply Jensen to the exponential to get
+$\E\ell\ln 2+\lambda\E L\ge A$. This was the form used for the locked test. It is also immediate from the priced information identity and the entropy bound for prefix codes.
+
+\key{Exceptional assignments.} On $\{L\le D,\ \ell\le R-s\}$, the exponential in the box on page 1 is at least $2^s$. Markov's inequality bounds that event by $2^{-s}$. For example, saving another 20 bits relative to this floor while matching its distortion has probability at most one in $1,048,576$.
+
+\note{The exponential consequence and the priced identity were developed after the protocol. They use the same row constraint and change none of the tests. The probability statement is over random assignments and any random choices made by the code.}
+
+\topic{05}{What if the decoder has a hint?}{SCOPE OF THE LOWER BOUND}
+The natural vocabulary of a language model is highly structured. A reader might know a previous position, a cluster of related words or some of the prompt. How much can this matter for the experiment?
+
+\sub{Account for side information explicitly}
+Let $S$ be any correlated information already at the decoder. Allow the code to depend on it, and require a prefix-free code conditionally on that information. For the original uniform prior on assignments,
+\[
+ A-\lambda \E L
+ \le I(\Pi;Q)
+ \le I(\Pi;S)+H(M\mid S)
+ \le I(\Pi;S)+(\ln2)\E\ell .
+\]
+Here $M$ is the message and $Q$ uses $M,S$ and independent decoder randomness. Include independent common randomness in $S$ if needed. In particular, giving the decoder at most $b$ extra bits can lower the expected-length floor by at most $b$ bits. An uncharged prompt from which every probability can be recomputed can make the bound vacuous.
+
+\sub{A collection of records}
+With an \emph{independent} uniform permutation of each list, the partition sums on page 3 multiply. For a shared codebook, replace the price times the loss by $\sum_h\lambda_h L_h$ and add the $A_h$. The exponential inequality still holds. Each $L_h$ may depend on every decoded record. The encoder could compress the records jointly.
+
+This extension fails in general for a single shared permutation. As an example, take many copies of the same vector with the same hidden assignment. Once one copy is conveyed, it can simply be repeated. Charging each position a separate lower bound would overcount information.
+
+\panel[peach]{\textbf{Why we report individual sources.} There is no random remapping in the actual model. Its weights stay fixed and each prediction has an ordinary vocabulary order. We measure an attainable storage error at that order and prove a converse for a source family containing all relabelings. The probability of needing a particular number of bits in production depends on the actual source law.}
+
+\topic{06}{A square root makes the check finite}{CONTINUUM CERTIFICATE}
+Set $x_j=\sqrt{\lambda p_j}$ and $t=\sqrt{\lambda y}$. Then $\lambda d(p_j,y)=d(x_j^2,t^2)$. Write
+\[
+   F(t)=\sum_j v_j \exp[-d(x_j^2,t^2)] .
+\]
+The function is positive on $(0,\infty)$ and tends to zero at both ends. At a maximizer $t_*$, give $x_j$ weight proportional to its summand. Logarithmic differentiation gives $\E_* x_j^2=t_*^2$. Thus
+\[
+\begin{aligned}
+ \frac{F(s)}{F(t_*)}
+ &=\E_*\exp\{2x_j^2\ln(s/t_*)+t_*^2-s^2\}\\
+ &\ge \exp[-d(t_*^2,s^2)].
+\end{aligned}
+\]
+It suffices to inspect nodes $s=kh$, $k=1,2,\ldots$, $h=1/16$.
+
+\sub{A nearby node cannot be much smaller}
+If $t_*<h$, take $s=h$ and use $d(t_*^2,h^2)\le h^2$. Otherwise take a nearest node with $|t_*-s|\le h/2$. To see the relevant scale, use
+\[
+ d(x^2,s^2)=(x-s)^2+2x\,d(x,s),\qquad
+ d(x,s)=(x-s)^2\int_0^1\frac{1-u}{s+u(x-s)}\,du .
+\]
+The second expression is at most $(x-s)^2/(2\min(x,s))$. With $x=t_*$ the ratio $x/s\le 3/2$. Thus the original divergence is at most $(5/2)(h/2)^2\le h^2$. It follows that
+\[
+  \max_{k\ge1} F(kh)\le 1-h^2\quad\Longrightarrow\quad
+  \sup_{t>0} F(t)\le\ee^{h^2}(1-h^2)\le1.
+\]
+
+\panel{\key{Why the same coordinate helps the encoder.} For $x/s$ near one the first identity gives $d(x^2,s^2)\sim 2(x-s)^2$. A small absolute change in square root has essentially the same cost across probability scales. The exact check never replaces $d$ with this approximation.}
+
+\topic{07}{All grid rows with integer arithmetic}{ROUNDING AND TAILS}
+We use $G=1024$ bins per unit of $x$. Bin $a$ contains $a/G\le x<(a+1)/G$. For a target node $s=b/G$ with $b=64k>0$, put $g=\max(0,a-b,b-a-1)$. Jensen in the integral on page 7 gives $d(x,s)\ge3(x-s)^2/[2(x+2s)]$. Hence
+\[
+ d(x^2,s^2)\ \ge\ (g/G)^2\left(1+\frac{3a}{a+2b}\right).
+\]
+Round down to a multiple of $1/4096$ and cap the lower bound at 49. Form an upper table for the exponentials. With $u=1/4096$ use $\ee^{-u}\le1-u+u^2/2$ and repeated multiplication rounded upward at scale $2^{80}$. Then round up at scale $2^{27}$. All kernel entries used in the proof are upper bounds.
+
+\sub{Only 225 target nodes per occupied bin}
+Check every positive node with $|k-\lfloor a/64\rfloor|\le112$. An omitted distance is at least 7, so the total omitted sum is at most $2^{20}\ee^{-49}<2^{-50}$ since $\ln 2<.7$. The implementation deletes only gaps between disjoint node ranges. It never identifies different nodes inside the retained ranges.
+
+For a bin with $c_a$ entries, assign each weight $v_j=T_a/(2^{28}c_a)$ with $0<T_a\le 2^{28}$. Verify $v_j<1$. Multiply its total weight by the kernel bound and round up in units of $2^{-40}$. Require the sum at each retained node to be at most $1-1/256-2^{-40}$. The last unit covers the omitted tail. Even entirely omitted nodes satisfy the same requirement after adding the tail.
+
+\sub{Integer ranges}
+The code checks $a\le2^{35}$. In a retained interval $g\le7168$. It splits $g^2$ into a quotient and remainder modulo 256 before multiplying. The largest numerator is below $5.30\cdot10^{18}$, within signed 64 bits. A grid sum has at most $2^{20}$ terms bounded by $2^{40}$ each. Large integer square roots and logarithm enclosures use Python integers.
+
+\topic{08}{How a record supplies its own error target}{EXACT PACKET LOSS}
+Represent the input binary64 values by positive integer weights $w_i$ after clearing powers of two. Write $W=\sum_i w_i$ so that $p_i=w_i/W$. The test uses the actual stored fields to define exact probabilities. All stored masses are binary32, hence they too have positive integer representatives $A_g$. Set $A=\sum_g A_g$.
+
+\sub{Inside one group}
+Store a ratio $a=a_n/a_d$ in binary32, an index selecting a radix $C$, and one digit $z_i\in\{0,\ldots,C-1\}$ per member. For $C>1$, let
+\[
+ b_i=\big(a_n(C-1)+(a_d-a_n)z_i\big)^2,\qquad
+ B_g=\sum_{i\in g} b_i,\qquad q_i=\frac{A_g b_i}{A B_g}.
+\]
+For $C=1$ use $b_i=1$. Define $W_g=\sum_{i\in g} w_i$. Exactly,
+\[
+\begin{aligned}
+ W\KL(p\Vert q)
+ &=\sum_i w_i(\ln w_i-\ln b_i)\\
+ &\quad+\sum_g W_g(\ln B_g-\ln A_g)+W(\ln A-\ln W).
+\end{aligned}
+\]
+Use the lower logarithm routine on page 19 of note 05 with scale $2^{88}$ and guard 512. Adding and subtracting $3W$ times the guard encloses the scaled sum. Thus even the choice of price can avoid a floating-point acceptance decision.
+
+\sub{The price and the reported number}
+Use $D$ equal to the resulting KL upper bound. Choose $\lambda=(15/32)n/D$, so $\lambda D=(15/32)n$. Exact integer square roots place each $\sqrt{\lambda p_i}$ into its bin. Compute the factorial log and each $\ln v_j$ downward. Divide each negative log by the exact positive $1-v_j$ rounding down. Finally divide the positive result by an \emph{upper} bound on $\ln 2$, reporting the rate per entry rounded down to eight decimals. Zero is always a safe fallback for a negative information floor.
+
+\note{The weight proposal uses floating-point optimization with SciPy. Its numerical optimality has no role in this proof. \file{orbit/converse.py}{converse.py} checks the supplied weights with integers.}
+
+\topic{09}{What survives without a random vocabulary?}{TWO TRANSFERS}
+Fix a source vector and a single code for its entire orbit. No randomness of real token identifiers is needed in the following two applications.
+
+\sub{A worst-case guarantee and an individual guarantee}
+\key{Worst case.} Suppose every assignment is to have mean loss at most $D$ and mean length at most $B$, with means over any random choices of the code. The same guarantees hold for a uniform assignment, so $B\ge R$. Conversely, with independent public randomness, any code feasible on average can be used at every assignment. Uniformly relabel before encoding, then undo the relabeling on the decoder output. Each input now has exactly the old mean length and loss. Thus the optimal average and minimax expected lengths coincide with a free shared seed.
+
+\key{An individual vector.} Suppose just the expected \emph{length and loss} of a particular competitor are invariant to simultaneously relabeling its input positions. Applying that competitor on the observed ordering then has the same expectations as on a shuffled ordering. The inequality applies on this one input as well. Equivariance of the reconstruction together with length invariance suffices. We do not assume every useful codec has this property.
+
+\sub{A quantitative charge for predictability}
+More generally take any distribution of $(\Pi,S)$ on the assignments and available hints. Set $i=\ln(n!\Pr(\Pi\mid S))$ on the realized support. Conditionally on $S$, multiplying by $\exp(-i)$ turns the law into uniform weights on its support. Add the omitted nonnegative terms, then use page 5 on the resulting uniform law. This gives
+\[
+  \E\!\left[2^{R-\ell}\exp\{\lambda(D-L)-i\}\right]\le1 .
+\]
+Hence a pointwise discount of $i/\ln2$ bits is possible in the tail statement. In the mean the discount is exactly the entropy deficit \emph{in the bound}, $(\ln(n!)-H(\Pi\mid S))/\ln2$. It can be much larger than $R$.
+
+\panel{\key{An engineering use.} At $\lambda D=15n/32$, if the rate is at most $b$ bits per entry in expectation under uniform relabeling and $r=R/n$, then
+\[
+ \frac{\E L}{D}\ge 1+\frac{32\ln2}{15}(r-b).
+\]
+This lower line is useful on the low-rate side of a certified point. It need not be sharp far from that point.}
+
+\topic{10}{A code that spends the bits where they help}{WIRE FORMAT}
+Sort the probabilities from large to small, breaking ties stably. Consider a binary tree that halves each interval of ranks, putting the extra item, if any, on the right. Splitting a node writes an extra bit of the path for each member. The decoder reads those paths in \emph{token order}. It never receives the sorting permutation.
+
+\sub{What goes into a PGR4 record}
+There is a 16-byte header. Its fields encode the format, entry count, version, number of leaves, a reserved zero field and the total path length. Each leaf $g$ stores a binary32 mass, a binary32 lower endpoint ratio and a byte choosing a radix $C_g$ from 247 possibilities between 1 and 65,536. The tree itself is a preorder string of one flag per node. After the token paths come the digits, in ascending token order within each leaf. They form one base-$C_g$ integer per leaf.
+
+For $k$ leaves, with sizes $m_g$ and depths $h_g$, the unpadded payload in bits is
+\[
+  \boxed{\quad 72k+(2k-1)+\sum_g m_g h_g+
+                   \sum_g\left\lceil m_g\log_2 C_g\right\rceil .\quad}
+\]
+Require this to be at most $8n$ and pad with zeros to exactly $8n$. The header adds 128 bits. Length is independent of the specific digits and of any permutation of the labels with the same group sizes.
+
+\sub{A useful separation}
+Let $P_g$ and $Q_g$ be the total probability of a leaf before and after encoding. Its conditional distributions are $p^g,q^g$. The chain rule gives
+\[
+ \KL(p\Vert q)=\KL(P\Vert Q)+\sum_g P_g\KL(p^g\Vert q^g).
+\]
+At fixed tree the first term depends on the stored masses and is independent of the chosen radices. Inside a leaf, use a uniform grid in $\sqrt{p_i/p_{\max}}$ with its two ends adjusted by the rule in \file{orbit/rootgrid.py}{point()}. Square and normalize the reconstructed values. Page 9 accounts for both terms exactly, including the rounding of every mass and endpoint.
+
+\note{PGR2 is the grouped log-grid encoder from note 05. It uses the same total bytes but different groups, codebooks and optimization. This comparison changes the whole encoder.}
+
+\topic{11}{A single price compares a split and a grid}{CONSTRUCTION}
+For node $u$, size $m_u$ and candidate $C$, let $e_{uC}$ be the fitted conditional KL times the group mass. At a price $\eta$ in nats per bit use the recursion
+\[
+ V_u=\min\left\{
+ \min_C\left[e_{uC}+\eta(73+\lceil m_u\log_2 C\rceil)\right],
+ \ V_{\rm left}+V_{\rm right}+\eta(m_u+1)\right\}.
+\]
+Omit the second option at a terminal node. The 73 bits are one flag and nine bytes. A split costs one flag and one bit for each of its members. Induction gives the minimum priced sum for this finite menu in exact arithmetic. Subtracting $8n\eta$ lower-bounds the least feasible sum. It need not equal it.
+
+\sub{How the implementation uses this recursion}
+The tree is deeper for the most probable tokens. Initially approximate $e_{uC}$ by $m_u(\sqrt{p_{\max}}-\sqrt{p_{\min}})^2/(6C^2)$. The local quadratic approximation on page 7 and the variance of uniform rounding suggest the coefficient. The encoder uses it only to select a neighborhood of candidate radices. In that neighborhood it measures conditional error directly. It always includes radix one, and includes two on nonconstant nodes.
+
+Two price searches of 90 steps each choose the menus and one feasible tree. For this fixed tree, solve a smaller integer budget problem. At any one price set
+\[
+ M_g=\min_C(e_{gC}+\eta b_{gC}),\qquad
+ H=\sum_g M_g-\eta B ,
+\]
+where $b_{gC}$ counts just digit bits and $B$ is the remaining digit budget. If a feasible allocation has cost $U$, an option with
+$e_{gC}+\eta b_{gC}-M_g>U-H$ cannot improve it. Indeed all other excesses and the value of any unused bits are nonnegative. A dynamic program over the retained options chooses the digits.
+
+\panel[peach]{\textbf{What is certified.} The encoder uses floating-point search, a restricted menu and a single selected tree. It ignores the mass term during tree selection. We make no exact optimization claim for that search. The converse instead takes the final packet and its exact loss, regardless of how it was found.}
+
+
+\topic{12}{One test on fresh documents}{PRECOMMITTED DECISION}
+\key{Development.} The 96 WikiText-2 predictions from notes 05 and 06 informed the new design and the margins. They cannot independently confirm them. We published the \href{https://github.com/grapheneaffiliate/precisiongpt/commit/ce6eab29afa0a90f41bbf83472d041feab006cfe}{protocol and implementation} for a fresh test before starting it. Page 14 documents an arithmetic range correction during the test.
+
+\sub{What was held fixed}
+Use 32 texts from \href{https://huggingface.co/datasets/allenai/c4/tree/1588ec454efa1a09f29cd18ddd04fe05fc8653a2/en}{English C4 validation shard 00002}, after excluding all 4,096 documents by digest from the previous C4 panels. Reject token windows matching earlier stored window digests. For each text and tokenizer independently select a 65-token window. Give 64 tokens to the unquantized GPT-2 small and Qwen3-0.6B teachers, batch one, FP32 CPU with four threads. Apply binary64 softmax to the final logits. The next token is used only for a descriptive hit count. Pretraining overlap is unknown.
+
+For every prediction make both a PGR2 and a PGR4 record, each of length $n+16$ bytes. Measure forward KL to each decoded binary64 array. Check the PGR4 KL against the rational interval to $10^{-12}$ nats. For the information proof use the rational loss enclosure only. Permute the archived predictions and packets into matching rank order to avoid distributing the original text or token mapping. Check the round trip to the original order.
+
+\sub{The full decision rule}
+On each teacher require \emph{every} gap $8+128/n-R/n$ to be below one bit per entry. Also require the mean gap below 0.65 and the ratio of mean measured KL, PGR4 divided by PGR2, below 0.80. Both means and their one-sided 98.75th bootstrap percentiles must clear the respective thresholds on both teachers.
+
+Resample the 32 whole documents in pairs of formats, with replacement, 50,000 times per teacher, seeds 410061 and 410062. The four mean tests allocate nominal tail area .0125 apiece. Percentile intervals on 32 documents are approximate. No confidence interval is required for the mathematical inequality on a single stored input.
+
+\note{The packet test and the weight tests are different experiments. Both formats reconstruct an entire predicted distribution. Neither changes how the teacher generated it.}
+
+\topic{13}{One interrupted run and one exact repair}{ARITHMETIC AUDIT}
+The original executable completed 31 GPT-2 records. On the 32nd it stopped at the upper limit on the bin index $a$ in \file{orbit/converse.py}{converse.py}. The stop occurred before Qwen3 evaluation. We inspected the failure and progress without reading the test results. The originally registered executable alone did not complete the panel.
+
+\sub{Extend the range without changing a rounded value}
+We published the \href{https://github.com/grapheneaffiliate/precisiongpt/commit/376506234231e5be2fe0c01bf668cbaebffec6ad}{arithmetic amendment} and the digest of the 31 retained archives before resuming. It adds \file{orbit/widen.py}{widen.py}. Everything in the original source lock remains intact. This entry point raises the largest supported bin to $2^{61}$. Up to $2^{35}$ it dispatches to the original integer arithmetic. Above that value it computes the same table index with arbitrary precision.
+\[
+  \min\left\{49\cdot4096,\
+   \left\lfloor\frac{g^2(4a+2b)}{256(a+2b)}\right\rfloor\right\}.
+\]
+To check the equivalence with the old expression, write $g^2=256q+r$, $0\le r<256$. Before capping, the same index is
+\[
+ q+\left\lfloor\frac{r(a+2b)+3ag^2}{256(a+2b)}\right\rfloor .
+\]
+The large products occur only inside arbitrary-precision arithmetic on the extended rows. Original bin locations fit signed 64 bits, and the center indices after division by 64 are at most $2^{55}$. Each compressed location is below $225\cdot2^{20}$.
+
+\sub{Checks before resuming}
+A direct formula agreed for 138,150 kernel entries in the old range and 228,150 in the extension, including the endpoint. The original self-check passed with this entry point. The saved digest permits a reader to check that the first 31 archives stayed unchanged.
+
+\panel[peach]{\textbf{Scope of the change.} The same 32nd document had to pass. Neither its price nor its encoder nor any limit on distortion or rate was adjusted. Results are from the original protocol with this disclosed arithmetic extension.}
+
+\input{orbitresults.tex}
+
+\topic{17}{The size of the exceptional set}{SHARPNESS AND TESTS}
+For distinct probabilities, consider the zero-loss event. With a fixed message length of $b$ bits and $2^b\le n!$, a codebook listing $2^b$ different assignments achieves zero loss with probability exactly $2^b/n!$. The exponential bound approaches this value as the price tends to infinity.
+
+Indeed take $x_j=\sqrt{\lambda p_j}$ and
+\[
+  v_j=\left(\max_i\sum_k\exp[-(x_i-x_k)^2/4]\right)^{-1}
+\]
+for every $j$ and $n\ge2$. For any $t$ choose a nearest $x_i$. Then $|t-x_k|\ge|x_i-x_k|/2$. Page 7 shows the kernel constraint holds. As $\lambda\to\infty$, distinct masses make $v_j\to1$, so $A\to\ln(n!)$. Applying page 5 with $D=0$ and fixed $b$ gives exactly the desired limiting ceiling. This sharpness example concerns partial success. No claim of exactness at every positive loss is needed.
+
+\sub{Small checks independent of the two teachers}
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Check & Count\\\midrule
+Matrices with directly enumerated permanents &448\\
+Permutations summed &378,432\\
+High-precision kernel comparisons &4,068\\
+Products checked against a direct accumulation &1,291,950\\
+Prefix code examples with stochastic decoders &84\\
+Length and loss outcomes in those examples &827,680\\
+Finite posterior identities &840\\
+Re-encodings under permutations, including ties &36\\\bottomrule
+\end{tabular}
+\end{center}
+The small prefix examples also evaluate the tilted inequality with missing support and nonuniform priors. Their exact finite sums are calculated in floating point. The 36 packet checks compare integer loss enclosures on fresh encodings, including inputs on which all values coincide.
+
+\note{The additional prefix-code and relabeling checks followed the original lock. The randomized and deterministic programs differ in scope. PGR4 stores one deterministic representation. The bound on competitors allows randomization.}
+
+\topic{18}{What to reproduce and what to challenge}{PRIOR WORK AND USE}
+\sub{Start with one file or verify all 64}
+The \file{orbit/README.md}{guide} explains the inputs, the standalone checker and the fresh inference path. From the complete evidence directory with Python and NumPy run
+\begin{verbatim}
+python orbit/widen.py check
+python orbit/widen.py results.py --verify
+\end{verbatim}
+The second command decodes and hashes the archived records, checks the continuum bounds from the stored weights and recomputes the aggregate decisions. It does not call the weight optimizer, SciPy or either model. Validating the origin of the predictions requires the separate inference reproduction path.
+
+\sub{Related work}
+The tilted-posterior argument is classical rate-distortion theory. The exponential proof also uses Kraft's inequality. \arx{1406.7435}{Wang, Mazumdar and Wornell} and \arx{1401.3093}{Farnoud, Schwartz and Bruck} give results on permutation compression and ranking. \arx{0909.0704}{Nguyen, Varshney and Goyal} study concentric permutation source codes. Our distortion is the direct KL of the normalized vector and the reproduction need not itself be a permutation.
+
+\href{https://doi.org/10.1006/jcta.1996.2727}{Radhakrishnan} developed the entropy proof for Bregman's permanent theorem. \href{https://doi.org/10.1080/0308108031000098450}{Soules} studied bounds for general nonnegative matrices. \arx{2408.09341}{Han and Niles-Weed} and \arx{2509.12584}{Liang and Han} analyze permutation mixtures and their independent counterparts. Note 08 gives matching order bounds on the difference of the two optimized information costs under generalized KL.
+
+\panel{\key{Candidate contribution.} The precise combination to check is the column-dependent finite rate bound, its integer verification for all positive decoder coordinates and a real packet whose excess length it bounds. Ordered exposures, square-root stabilization and priced tree searches are established techniques. We do not claim priority.}
+
+\note{Saved bytes, data transferred during decoding, energy consumed while generating the prediction and Landauer erasure costs have different meanings. No conversion among them is made. A faster or more energy-efficient cache would require an end-to-end comparison.}
+\end{document}

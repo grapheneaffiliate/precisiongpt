@@ -1,0 +1,51 @@
+{
+  "gpt2": {
+    "n": 64,
+    "bytes": 50273,
+    "seed": 73199,
+    "mean_forward": 6.007086328238775e-07,
+    "mean_reverse": 6.002406278338423e-07,
+    "palette_floor": 1.3146759830107158e-05,
+    "every_draw_ceiling": 8.630190992953146e-07,
+    "simple_ceiling": 1.8096799418443332e-06,
+    "worst_ratio": 0.13761492622747815,
+    "min_margin": 3.83578964147091e-08,
+    "ratio": 0.06564500382207715,
+    "interval": [
+      0.05616649580792245,
+      0.0749497248920021
+    ],
+    "aggregate_pass": true,
+    "certified": 64,
+    "strict": true,
+    "range_only": 64,
+    "misses": [],
+    "probes": 46675365,
+    "thresholds": 3214582
+  },
+  "qwen3": {
+    "n": 32,
+    "bytes": 151952,
+    "seed": 73200,
+    "mean_forward": 5.7227564300241967e-08,
+    "mean_reverse": 5.7207652807257564e-08,
+    "palette_floor": 7.005414004446209e-06,
+    "every_draw_ceiling": 7.535266599578705e-08,
+    "simple_ceiling": 1.7205399660547016e-07,
+    "worst_ratio": 0.029368393320051932,
+    "min_margin": 5.989769036318648e-08,
+    "ratio": 0.010756347297670357,
+    "interval": [
+      0.007674911579508807,
+      0.014524417848677406
+    ],
+    "aggregate_pass": true,
+    "certified": 32,
+    "strict": true,
+    "range_only": 32,
+    "misses": [],
+    "probes": 79970801,
+    "thresholds": 4860960
+  },
+  "pass": true
+}

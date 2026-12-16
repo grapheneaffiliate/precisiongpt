@@ -1,0 +1,22 @@
+Timing protocol. Four threads, x86-64 Linux AVX2 CPU native CLI, batch one,
+64 input IDs and exactly 32 generated IDs, greedy, including EOS as a normal
+token. Exclude file loading, process startup and tokenization. Start with
+three warmups per arm on validation 1560..1562. Verify text round trips.
+The internal monotonic timer measures prefill through selection of the first
+token, then 31 cached steps. No RAPL or power counter. No energy conversion.
+
+For equaltotal plus levels, 24 prompts from test offset 4260. Use the updated
+native executable with [stock, two, mixed, Koperand, affine, six, matrix, rows].
+For each group of eight prompts randomize two permutations, one for model order
+and one for cyclic shifts of that order. Across the run, every arm appears in
+every position three times. Main total p95 threshold 1.05 times stock, plus
+direct controls in each family as secondary screens. Confirm stock parity
+against the original CLI separately.
+
+For calibrated, the archived native executable runs three arms [projected,
+runtime_codes, slim87] at offset 3350. Randomly permute all 6 orderings in
+each group of 6 prompts. The benchmark covers one loaded request per process.
+Use ratio of total tokens to summed times per arm. Report raw times, p95 via
+linear interpolation and whole-prompt paired bootstrap percentile 95%
+intervals with 50000 draws. Keep all requests. Starvation, VM contention and
+cache state limit inference about other systems. No live latency promise.

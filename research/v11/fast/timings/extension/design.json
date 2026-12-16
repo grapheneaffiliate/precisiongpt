@@ -1,0 +1,632 @@
+{
+  "locks": [
+    "432634a6c405704bf0c4d7291e43bd667866e76ae2972ea05c8f8945fc4e0a04",
+    "605b3514007d7e4964698493d02533fcd454c29a45210609c11a1c518ad4860b",
+    "a6c238dae1fa4a226bb4ffdac440d14fc114cea2ba4c51ca9f6b350f753fd45c",
+    "a2832f3758410011bb64f74dc9996215f820660cfb835de7eb2766ae24719655"
+  ],
+  "protocol": "d0e7ea7ec848c691b69a56280577bca78798ac31741b5cf61659dcaf5c826776",
+  "code": {
+    "native/bpe.hpp": "3714c57812ebaab149f9eb28a135b44ac05f0415e7a33a686a1502aed3353748",
+    "multiline.cpp": "e82179cbc32dc12c710beaf284c4d0cfaaa9fa6bfdb81a30922aae043ca2697f",
+    "runtime_extension.py": "d70e65033e5ff1b1ce7ff485beb25cf670e6f16f69e2dbb4cf9a672007dc2154",
+    "extension_stats.py": "5d110081eb6333546fba2d2401284c9dd31e6029e6c216de29727e2794e427c8"
+  },
+  "exe": "b3c4282d812bfa1751564c54c2469b840d11abac05d7ca3a5258354c6b53d072",
+  "tokens": "26d5410b9b4220bee935a1264c7d92228cf852e79bb88a37a27e3721c01dd785",
+  "inputs": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "arms": {
+    "stock": {
+      "bytes": 205805888,
+      "sha256": "972872627db7e412bd4f258cd4ddfaee01ae4e144bdabc933853e5d0aa58c4f7"
+    },
+    "affine": {
+      "sha256": "e7bbb0e949d638ed8ff467ad3ee767780d340dd81bb99f238ebc165a15f7d9a2",
+      "bytes": 205805888
+    },
+    "six": {
+      "sha256": "269f177b16fa1f122c121b33106cc57fa890562f8b49506c51544d78f626398e",
+      "bytes": 205805888
+    },
+    "matrix": {
+      "sha256": "d5c16c06b55e75e755d61da997a206a4dd2b5148e72156f1cee10baa93f7e314",
+      "bytes": 205805888
+    },
+    "rows": {
+      "sha256": "8cc62e51b3426ee6a41028ab526807721364b32c894963e80da4b1c8fd3ec50e",
+      "bytes": 205805888
+    },
+    "signed": {
+      "bytes": 205805888,
+      "sha256": "257bf1151e89735b57fbd6fbde70122e345fe14d5847c8b3f6d84cab6e6d637a"
+    },
+    "projected": {
+      "sha256": "ed92fd72b9d101df91667bd22bbdbec4c752528b7d349346b24f851e2f120d98",
+      "bytes": 92422912
+    },
+    "runtime_codes": {
+      "sha256": "3271df5ea410b6423599a0a4e6d681adb41b89e81d8abbe3b4429f109a4caac2",
+      "bytes": 92422912
+    }
+  },
+  "order": [
+    [
+      "six",
+      "affine",
+      "runtime_codes",
+      "rows",
+      "signed",
+      "projected",
+      "stock",
+      "matrix"
+    ],
+    [
+      "stock",
+      "matrix",
+      "six",
+      "affine",
+      "runtime_codes",
+      "rows",
+      "signed",
+      "projected"
+    ],
+    [
+      "affine",
+      "runtime_codes",
+      "rows",
+      "signed",
+      "projected",
+      "stock",
+      "matrix",
+      "six"
+    ],
+    [
+      "runtime_codes",
+      "rows",
+      "signed",
+      "projected",
+      "stock",
+      "matrix",
+      "six",
+      "affine"
+    ],
+    [
+      "rows",
+      "signed",
+      "projected",
+      "stock",
+      "matrix",
+      "six",
+      "affine",
+      "runtime_codes"
+    ],
+    [
+      "matrix",
+      "six",
+      "affine",
+      "runtime_codes",
+      "rows",
+      "signed",
+      "projected",
+      "stock"
+    ],
+    [
+      "projected",
+      "stock",
+      "matrix",
+      "six",
+      "affine",
+      "runtime_codes",
+      "rows",
+      "signed"
+    ],
+    [
+      "signed",
+      "projected",
+      "stock",
+      "matrix",
+      "six",
+      "affine",
+      "runtime_codes",
+      "rows"
+    ],
+    [
+      "runtime_codes",
+      "signed",
+      "stock",
+      "matrix",
+      "rows",
+      "affine",
+      "projected",
+      "six"
+    ],
+    [
+      "stock",
+      "matrix",
+      "rows",
+      "affine",
+      "projected",
+      "six",
+      "runtime_codes",
+      "signed"
+    ],
+    [
+      "rows",
+      "affine",
+      "projected",
+      "six",
+      "runtime_codes",
+      "signed",
+      "stock",
+      "matrix"
+    ],
+    [
+      "six",
+      "runtime_codes",
+      "signed",
+      "stock",
+      "matrix",
+      "rows",
+      "affine",
+      "projected"
+    ],
+    [
+      "signed",
+      "stock",
+      "matrix",
+      "rows",
+      "affine",
+      "projected",
+      "six",
+      "runtime_codes"
+    ],
+    [
+      "matrix",
+      "rows",
+      "affine",
+      "projected",
+      "six",
+      "runtime_codes",
+      "signed",
+      "stock"
+    ],
+    [
+      "affine",
+      "projected",
+      "six",
+      "runtime_codes",
+      "signed",
+      "stock",
+      "matrix",
+      "rows"
+    ],
+    [
+      "projected",
+      "six",
+      "runtime_codes",
+      "signed",
+      "stock",
+      "matrix",
+      "rows",
+      "affine"
+    ],
+    [
+      "six",
+      "stock",
+      "signed",
+      "projected",
+      "rows",
+      "runtime_codes",
+      "matrix",
+      "affine"
+    ],
+    [
+      "stock",
+      "signed",
+      "projected",
+      "rows",
+      "runtime_codes",
+      "matrix",
+      "affine",
+      "six"
+    ],
+    [
+      "signed",
+      "projected",
+      "rows",
+      "runtime_codes",
+      "matrix",
+      "affine",
+      "six",
+      "stock"
+    ],
+    [
+      "projected",
+      "rows",
+      "runtime_codes",
+      "matrix",
+      "affine",
+      "six",
+      "stock",
+      "signed"
+    ],
+    [
+      "affine",
+      "six",
+      "stock",
+      "signed",
+      "projected",
+      "rows",
+      "runtime_codes",
+      "matrix"
+    ],
+    [
+      "runtime_codes",
+      "matrix",
+      "affine",
+      "six",
+      "stock",
+      "signed",
+      "projected",
+      "rows"
+    ],
+    [
+      "matrix",
+      "affine",
+      "six",
+      "stock",
+      "signed",
+      "projected",
+      "rows",
+      "runtime_codes"
+    ],
+    [
+      "rows",
+      "runtime_codes",
+      "matrix",
+      "affine",
+      "six",
+      "stock",
+      "signed",
+      "projected"
+    ],
+    [
+      "runtime_codes",
+      "matrix",
+      "six",
+      "rows",
+      "stock",
+      "projected",
+      "signed",
+      "affine"
+    ],
+    [
+      "matrix",
+      "six",
+      "rows",
+      "stock",
+      "projected",
+      "signed",
+      "affine",
+      "runtime_codes"
+    ],
+    [
+      "rows",
+      "stock",
+      "projected",
+      "signed",
+      "affine",
+      "runtime_codes",
+      "matrix",
+      "six"
+    ],
+    [
+      "signed",
+      "affine",
+      "runtime_codes",
+      "matrix",
+      "six",
+      "rows",
+      "stock",
+      "projected"
+    ],
+    [
+      "projected",
+      "signed",
+      "affine",
+      "runtime_codes",
+      "matrix",
+      "six",
+      "rows",
+      "stock"
+    ],
+    [
+      "stock",
+      "projected",
+      "signed",
+      "affine",
+      "runtime_codes",
+      "matrix",
+      "six",
+      "rows"
+    ],
+    [
+      "six",
+      "rows",
+      "stock",
+      "projected",
+      "signed",
+      "affine",
+      "runtime_codes",
+      "matrix"
+    ],
+    [
+      "affine",
+      "runtime_codes",
+      "matrix",
+      "six",
+      "rows",
+      "stock",
+      "projected",
+      "signed"
+    ],
+    [
+      "matrix",
+      "runtime_codes",
+      "signed",
+      "rows",
+      "six",
+      "projected",
+      "stock",
+      "affine"
+    ],
+    [
+      "runtime_codes",
+      "signed",
+      "rows",
+      "six",
+      "projected",
+      "stock",
+      "affine",
+      "matrix"
+    ],
+    [
+      "signed",
+      "rows",
+      "six",
+      "projected",
+      "stock",
+      "affine",
+      "matrix",
+      "runtime_codes"
+    ],
+    [
+      "stock",
+      "affine",
+      "matrix",
+      "runtime_codes",
+      "signed",
+      "rows",
+      "six",
+      "projected"
+    ],
+    [
+      "projected",
+      "stock",
+      "affine",
+      "matrix",
+      "runtime_codes",
+      "signed",
+      "rows",
+      "six"
+    ],
+    [
+      "rows",
+      "six",
+      "projected",
+      "stock",
+      "affine",
+      "matrix",
+      "runtime_codes",
+      "signed"
+    ],
+    [
+      "six",
+      "projected",
+      "stock",
+      "affine",
+      "matrix",
+      "runtime_codes",
+      "signed",
+      "rows"
+    ],
+    [
+      "affine",
+      "matrix",
+      "runtime_codes",
+      "signed",
+      "rows",
+      "six",
+      "projected",
+      "stock"
+    ],
+    [
+      "projected",
+      "signed",
+      "affine",
+      "rows",
+      "matrix",
+      "six",
+      "stock",
+      "runtime_codes"
+    ],
+    [
+      "runtime_codes",
+      "projected",
+      "signed",
+      "affine",
+      "rows",
+      "matrix",
+      "six",
+      "stock"
+    ],
+    [
+      "affine",
+      "rows",
+      "matrix",
+      "six",
+      "stock",
+      "runtime_codes",
+      "projected",
+      "signed"
+    ],
+    [
+      "stock",
+      "runtime_codes",
+      "projected",
+      "signed",
+      "affine",
+      "rows",
+      "matrix",
+      "six"
+    ],
+    [
+      "rows",
+      "matrix",
+      "six",
+      "stock",
+      "runtime_codes",
+      "projected",
+      "signed",
+      "affine"
+    ],
+    [
+      "matrix",
+      "six",
+      "stock",
+      "runtime_codes",
+      "projected",
+      "signed",
+      "affine",
+      "rows"
+    ],
+    [
+      "six",
+      "stock",
+      "runtime_codes",
+      "projected",
+      "signed",
+      "affine",
+      "rows",
+      "matrix"
+    ],
+    [
+      "signed",
+      "affine",
+      "rows",
+      "matrix",
+      "six",
+      "stock",
+      "runtime_codes",
+      "projected"
+    ]
+  ],
+  "ids": [
+    1527,
+    25,
+    5,
+    3876,
+    4391,
+    1428,
+    564,
+    3539,
+    3996,
+    792,
+    2559,
+    1673,
+    943,
+    1076,
+    4109,
+    622,
+    4213,
+    1045,
+    4299,
+    1408,
+    3948,
+    3489,
+    166,
+    383,
+    1529,
+    2662,
+    2249,
+    3401,
+    263,
+    3322,
+    2510,
+    3924,
+    168,
+    2339,
+    3084,
+    1256,
+    781,
+    3393,
+    279,
+    4005,
+    1368,
+    1404,
+    3690,
+    2891,
+    1244,
+    1833,
+    2242,
+    436
+  ],
+  "warmups": [
+    138,
+    1341,
+    3023
+  ],
+  "parity": {
+    "compact": {
+      "total": 24,
+      "passed": 24,
+      "excluded": []
+    },
+    "full": {
+      "total": 24,
+      "passed": 24,
+      "excluded": []
+    },
+    "warm": {
+      "total": 3,
+      "passed": 3,
+      "excluded": []
+    },
+    "fresh": {
+      "total": 96,
+      "passed": 96,
+      "excluded": []
+    }
+  },
+  "resampling_seed": 53603,
+  "environment": {
+    "os": "Linux 6.18.64",
+    "arch": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "allowed": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "quota": "400000 100000",
+    "python": "3.12.14",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.5.5",
+    "omp_wait_policy": null,
+    "threads": 4,
+    "clock": "clock_gettime(CLOCK_MONOTONIC)"
+  }
+}

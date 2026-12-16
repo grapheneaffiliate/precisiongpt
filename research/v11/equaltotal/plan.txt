@@ -1,0 +1,34 @@
+GPT-2 small. Same-size challenge against the original four-bit protocol.
+Before reading any outcomes at indices 4000..4255, fix that the primary goal is
+lower mean teacher-forward logit KL at the *same complete model file length* as
+the stock GGML Q4_0 baseline. Use the previously hashed historical.bin. The
+reference has all 48 projection matrices Q4_0 and every other tensor including the
+tied FP32 vocabulary. No padding to reach a budget. Exact payload per 32 weights is
+16 code bytes plus one half scale. Identical container, GPT-2 teacher, static
+tokenizer, residual path, 64-token context, batch one, seed 72, four threads.
+No live energy measurement nor claim of an external world record.
+
+Calibration uses only validation text. Use 128 shuffled windows at offset 512
+for features. A coordinate step may use actual CPU Q8_0 or Q8_K operands.
+Reusing an FP32 bias is allowed, with a separate control for its effect.
+All unchanged auxiliary tensors must be byte-identical to the baseline, and every
+arm keeps all 48 matrices and the vocabulary. A menu may change width only if
+the unpadded total and actual length agree with the reference. Every development
+variant will be reported. Choose candidates using a development panel of 32
+validation windows starting at offset 2000, all positions. Freeze the complete
+list of finalists, scores and hashes before using test data. No test-time reselection.
+
+Test 256 shuffled WikiText-2 raw test windows at offsets [4000,4256), all 64
+predictions per window. Reserve the last 545 unseen shuffled LAMBADA examples
+at [4608,5153) for task screening. Measure mean forward KL in nats per token,
+actual-token NLL and perplexity, teacher top-1 agreement, last-word exact match.
+Resample paired windows and tasks separately, 50000 draws, percentile intervals,
+seeds 920051 and 920052 respectively. Gate the main comparison by the 95% upper
+two-sided ratio endpoint below one. Any assertion that this also dominates
+the strongest same-size controls must additionally pass a family-adjusted
+comparison, defined in the model freeze. Any broader deployment claim must
+also retain last-word accuracy within 2 percentage points at a one-sided 95%
+lower limit, a perplexity ratio with upper 95% two-sided endpoint <= 1.01,
+and p95 total latency <= 1.05 times the baseline in matched executions.
+A failure in any gate stays in the data. No tuning or selection on these tests.
+

@@ -1,0 +1,84 @@
+\topic{05}{The price of avoiding a scalar solve}{A MINIMAX QUESTION}
+The logarithmic mean is explicit. Is it the best probability vector for carrying a finite loss change? To pose the question precisely fix two positive probability vectors $a,b$, with $a\ne b$, put $r=\ln(b/a)$, and let $w$ range over probability vectors satisfying $w\T r=0$. This is exactly the condition that $(w-p)\T(z_B-z_A)$ give the correct change in teacher KL for all $p$. We call such a vector admissible. Both $\ell$ and many other choices qualify.
+
+\sub{A third model exposes the difference}
+Write $D_p(c)=\KL(p\Vert c)$ for a third model $c=\mathrm{softmax}(z_C)$. For any $w$,
+\[
+ (w-p)\T(z_C-z_A)-[D_p(c)-D_p(a)]
+     =\KL(w\Vert a)-\KL(w\Vert c).
+\]
+Thus the largest \emph{overstatement} of the loss change, over all $c$, is $\KL(w\Vert a)$. It occurs at $c=w$ with a limiting interpretation at zero entries. The worst understatement can be unbounded. This is a one-sided problem in output space. The third model need not be realizable by a specified quantizer.
+
+Define $g_t=a\exp(tr)/Z_t$ with $Z_t=\sum_i a_i e^{tr_i}$. Then $\partial_t\ln Z_t=\mathbb E_{g_t}r$ increases strictly, since its derivative is the variance of $r$. It starts at $-\KL(a\Vert b)$ and ends at $\KL(b\Vert a)$. Let $t_*$ be its unique zero, $g_*=g_{t_*}$ and $C=-\ln Z_{t_*}$, the classical Chernoff information.
+
+\panel{\key{Minimax value and the exact excess.} For every admissible $w$,
+\[
+ \KL(w\Vert a)=\KL(w\Vert b)=C+\KL(w\Vert g_*).
+\]
+Subtract the divergences and use $w\T r=0$. The best choice for this criterion is $g_*$. The extra worst-case overstatement paid by the explicit logarithmic mean is exactly $E=\KL(\ell\Vert g_*)$.}
+
+\sub{When does the explicit choice cost nothing?}
+The logarithm of $L_i/a_i$ is $\ln\int_0^1e^{tr_i}\,dt$, a strictly convex function of $r_i$ since its second derivative is a positive tilted variance. Equality $\ell=g_*$ requires this function to be affine on the observed log ratios. A line meets a strictly convex function at most twice. Conversely, for two distinct ratios the chord gives the required exponential tilt and the zero-mean condition fixes the tilt. Thus $E=0$ exactly for at most two distinct log ratios, including the trivial case $a=b$.
+
+\topic{06}{An exact two-constraint upper envelope}{A SHARP BOUND}
+How much can the explicit formula cost when the endpoints are close? Put $R\geq \|\ln(b/a)\|_\infty$ and $B\geq C(a,b)$ in nats. Define
+\[
+ x=R/2,\qquad H=\ln\frac{\sinh x}{x},\qquad
+ A=x\coth x-1,\qquad V=1-e^{-H}.
+\]
+For $R>0$ and $0<B\le\infty$ set
+\[
+ \theta=\min\left\{\frac1V-\frac1H,\,
+       \frac{1-e^{-B}}{Ae^{-B}+V}\right\}.
+\]
+
+\panel{\key{Theorem.} Over all finite positive categorical distributions subject to these two bounds, with natural logs,
+\[
+ \boxed{\quad
+ \sup_{\|r\|_\infty\le R,\ C\le B}\big[\KL(\ell\Vert a)-C\big]
+       = H\theta+\ln(1-V\theta).\quad}
+\]
+Three outcomes suffice for equality. The answer is zero if either bound is zero. It is also zero in the strictly binary problem.}
+
+\sub{Without a bound on Chernoff information}
+For $B=\infty$, put $u=H/(1-e^{-H})$. The maximum is
+\[
+ u-1-\ln u=\ln S(e^H)\ \le\ H^2/8\ \le\ R^4/4608 ,
+\]
+where $S$ is the classical Specht ratio. The first inequality is Hoeffding's lemma on an interval of length $H$. For the second, $\sinh x/x\le e^{x^2/6}$ follows termwise from $(2n+1)!\geq6^nn!$. The small-$R$ expansion $H=R^2/24+O(R^4)$ and $u-1-\ln u=H^2/8+O(H^4)$ proves the coefficient $1/4608$ cannot be reduced.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$R$ & Sharp at $B=0.001$ & Sharp at $B=\infty$ & Quartic upper bound\\\midrule
+0.5 & $1.677\cdot10^{-6}$ & $1.351\cdot10^{-5}$ & $1.356\cdot10^{-5}$\\
+1 & $6.824\cdot10^{-6}$ & $2.135\cdot10^{-4}$ & $2.170\cdot10^{-4}$\\
+2 & $2.669\cdot10^{-5}$ & $3.257\cdot10^{-3}$ & $3.472\cdot10^{-3}$\\
+4 & $9.626\cdot10^{-5}$ & $4.407\cdot10^{-2}$ & $5.556\cdot10^{-2}$\\\bottomrule
+\end{tabular}
+\end{center}
+\note{All entries bound extra one-sided loss overstatement for a given pair of output distributions. They do not bound the network's KL itself. $B=\KL(\ell\Vert a)$ is a usable upper bound requiring no root solve.}
+
+\topic{07}{Why three outcomes are enough}{PROOF OF THE ENVELOPE}
+Define $h(y)=\ln(\sinh y/y)$ and $k(y)=y\coth y$, using $h(0)=0$ and $k(0)=1$. In expectations below evaluate both at $y_i=|r_i|/2$ under $\ell$. Then $L_i=\sqrt{a_i b_i}\,e^{h_i}$ and $(a_i+b_i)/2=L_i k_i$. It follows that $\sum_i L_i=1/\mathbb E k$. Using $\mathbb E r=0$ gives
+\[
+ \KL(\ell\Vert a)=\ln\mathbb E k+\mathbb E h,\quad
+ C\geq-\ln Z_{1/2}=\ln\mathbb E k-\ln\mathbb E e^{-h}.
+\]
+Consequently $E\leq\mathbb E h+\ln\mathbb E e^{-h}$. This last expression is the KL from $\ell$ to the normalized geometric mean. The tight two-constraint bound needs \emph{both} expectations in the lower bound on $C$.
+
+\sub{Two chords with the same endpoints}
+As a function of $h$, $k$ is concave. Indeed $h$ increases and
+\[
+ \frac{dk}{dh}
+  =\frac{y\sinh(2y)-2y^2}{y\sinh(2y)-\cosh(2y)+1}.
+\]
+Both series start at $y^4$ with positive coefficients. Their coefficient ratios at $y^{2n}$ are $n/(n-1)$ for $n\geq2$. This weighted average decreases with $y$, since its derivative in $\ln y$ is the covariance of $n/(n-1)$ and $2n$ under the normalized denominator terms. The first sequence decreases and the second increases, so the covariance is nonpositive.
+
+Set $p_0=\mathbb E h/H$. Concavity of $k$ and convexity of $e^{-h}$ give $\mathbb E k\ge1+Ap_0$ and $\mathbb E e^{-h}\le1-Vp_0$. Thus
+\[
+ B\ge C\ge \ln\frac{1+Ap_0}{1-Vp_0},\qquad
+ E\le Hp_0+\ln(1-Vp_0).
+\]
+The left inequality bounds $p_0$ by the second term defining $\theta$. The right side is strictly concave and maximized without that restriction at the first term. This proves the upper bound.
+
+\panel{\key{Attainment.} Use $r=(-R,0,R)$ and prescribe $\ell=(\theta/2,1-\theta,\theta/2)$. Take $a_i$ proportional to $\ell_i e^{-h_i-r_i/2}$ and $b_i$ proportional to $\ell_i e^{-h_i+r_i/2}$. Symmetry gives equal normalizers, the required ratios and $t_*=1/2$. Both chord inequalities are equalities because $h$ takes just $0,H$. The pair is feasible and attains the claimed maximum. Splitting identical atoms preserves it in higher dimensions.}

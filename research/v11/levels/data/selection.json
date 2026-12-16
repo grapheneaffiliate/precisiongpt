@@ -1,0 +1,932 @@
+{
+  "projection": {
+    "h.0.attn.c_attn.weight": {
+      "k_rows": 2304,
+      "level_rows": 0,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 4.234175766374076,
+        "affine": 3.1949877899589567,
+        "rows": 3.1949877899589567,
+        "matrix": 3.1949877899589567
+      },
+      "residual": {
+        "six": 3.1990470912097693,
+        "affine": 2.4646396973791296,
+        "rows": 2.4646396973791296
+      },
+      "parent_bytes_equal": true
+    },
+    "h.0.attn.c_proj.weight": {
+      "k_rows": 722,
+      "level_rows": 46,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 0.6705589600492894,
+        "affine": 0.5598722904969882,
+        "rows": 0.5585008226966707,
+        "matrix": 0.5598722904969882
+      },
+      "residual": {
+        "six": 0.43714683995399484,
+        "affine": 0.39694746849549867,
+        "rows": 0.3945123218725609
+      },
+      "parent_bytes_equal": true
+    },
+    "h.0.mlp.c_fc.weight": {
+      "k_rows": 3053,
+      "level_rows": 19,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 3.4741284385358133,
+        "affine": 2.798379154072869,
+        "rows": 2.797751844686794,
+        "matrix": 2.798379154072869
+      },
+      "residual": {
+        "six": 2.4010670466606197,
+        "affine": 2.0621891518814115,
+        "rows": 2.061536482422238
+      },
+      "parent_bytes_equal": true
+    },
+    "h.0.mlp.c_proj.weight": {
+      "k_rows": 766,
+      "level_rows": 2,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 2.2801304057962484,
+        "affine": 1.796904750646073,
+        "rows": 1.7926002696410572,
+        "matrix": 1.796904750646073
+      },
+      "residual": {
+        "six": 1.2225337879320528,
+        "affine": 1.1532255515259693,
+        "rows": 1.1470804951322076
+      },
+      "parent_bytes_equal": true
+    },
+    "h.1.attn.c_attn.weight": {
+      "k_rows": 2177,
+      "level_rows": 127,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 2.154662637143361,
+        "affine": 1.8331803500840724,
+        "rows": 1.829257875836471,
+        "matrix": 1.8331803500840724
+      },
+      "residual": {
+        "six": 1.3619087301038855,
+        "affine": 1.3449735368590765,
+        "rows": 1.3353484167369938
+      },
+      "parent_bytes_equal": true
+    },
+    "h.1.attn.c_proj.weight": {
+      "k_rows": 470,
+      "level_rows": 298,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 0.5167867060450491,
+        "affine": 0.5149276802646744,
+        "rows": 0.4907207170577048,
+        "matrix": 0.5149276802646744
+      },
+      "residual": {
+        "six": 0.3082169388102795,
+        "affine": 0.3502273132697453,
+        "rows": 0.3164170923211313
+      },
+      "parent_bytes_equal": true
+    },
+    "h.1.mlp.c_fc.weight": {
+      "k_rows": 2874,
+      "level_rows": 198,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 3.151128145210882,
+        "affine": 2.74983508685638,
+        "rows": 2.742447039346642,
+        "matrix": 2.74983508685638
+      },
+      "residual": {
+        "six": 2.0734867331638354,
+        "affine": 2.1112985792753682,
+        "rows": 2.0900793634096453
+      },
+      "parent_bytes_equal": true
+    },
+    "h.1.mlp.c_proj.weight": {
+      "k_rows": 761,
+      "level_rows": 7,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 1.6239979626854169,
+        "affine": 1.274520927578405,
+        "rows": 1.2714836354724557,
+        "matrix": 1.274520927578405
+      },
+      "residual": {
+        "six": 0.9104576961840871,
+        "affine": 0.8205918315426268,
+        "rows": 0.8165790360188783
+      },
+      "parent_bytes_equal": true
+    },
+    "h.2.attn.c_attn.weight": {
+      "k_rows": 272,
+      "level_rows": 2032,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "six",
+      "total": {
+        "six": 3.9961989068803785,
+        "affine": 4.7932651056310025,
+        "rows": 3.9082394302183276,
+        "matrix": 3.9961989068803785
+      },
+      "residual": {
+        "six": 2.4576580324271284,
+        "affine": 3.9441848562522215,
+        "rows": 2.5210532656423665
+      },
+      "parent_bytes_equal": true
+    },
+    "h.2.attn.c_proj.weight": {
+      "k_rows": 593,
+      "level_rows": 175,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 0.44349118398379717,
+        "affine": 0.4176424915195181,
+        "rows": 0.41189627644655713,
+        "matrix": 0.4176424915195181
+      },
+      "residual": {
+        "six": 0.29366520469888807,
+        "affine": 0.3086493789060131,
+        "rows": 0.2991154703002783
+      },
+      "parent_bytes_equal": true
+    },
+    "h.2.mlp.c_fc.weight": {
+      "k_rows": 3016,
+      "level_rows": 56,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 5.841141402739314,
+        "affine": 4.744835753263768,
+        "rows": 4.742589539273644,
+        "matrix": 4.744835753263768
+      },
+      "residual": {
+        "six": 3.8922377554840293,
+        "affine": 3.621759750803425,
+        "rows": 3.6155257631034714
+      },
+      "parent_bytes_equal": true
+    },
+    "h.2.mlp.c_proj.weight": {
+      "k_rows": 760,
+      "level_rows": 8,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 2.7984853613527836,
+        "affine": 1.7261943584482944,
+        "rows": 1.7239408907943108,
+        "matrix": 1.7261943584482944
+      },
+      "residual": {
+        "six": 1.3964503500082124,
+        "affine": 1.1469828198663157,
+        "rows": 1.1471421395359975
+      },
+      "parent_bytes_equal": true
+    },
+    "h.3.attn.c_attn.weight": {
+      "k_rows": 138,
+      "level_rows": 2166,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "six",
+      "total": {
+        "six": 5.827529404675283,
+        "affine": 7.192784591727205,
+        "rows": 5.7356995980897825,
+        "matrix": 5.827529404675283
+      },
+      "residual": {
+        "six": 3.977878749662128,
+        "affine": 6.107799648146785,
+        "rows": 4.005093528580596
+      },
+      "parent_bytes_equal": true
+    },
+    "h.3.attn.c_proj.weight": {
+      "k_rows": 688,
+      "level_rows": 80,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 0.49283240008684837,
+        "affine": 0.4522237259841234,
+        "rows": 0.4505961003893725,
+        "matrix": 0.4522237259841234
+      },
+      "residual": {
+        "six": 0.36085496087670427,
+        "affine": 0.34983655331791874,
+        "rows": 0.34703371901264884
+      },
+      "parent_bytes_equal": true
+    },
+    "h.3.mlp.c_fc.weight": {
+      "k_rows": 3042,
+      "level_rows": 30,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 6.398527504895926,
+        "affine": 5.370886845215607,
+        "rows": 5.369419040031282,
+        "matrix": 5.370886845215607
+      },
+      "residual": {
+        "six": 4.545234278399735,
+        "affine": 4.1633933008216495,
+        "rows": 4.159748541055051
+      },
+      "parent_bytes_equal": true
+    },
+    "h.3.mlp.c_proj.weight": {
+      "k_rows": 765,
+      "level_rows": 3,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 1.9961037626623144,
+        "affine": 1.4609188904989363,
+        "rows": 1.4606262705547022,
+        "matrix": 1.4609188904989363
+      },
+      "residual": {
+        "six": 1.3149932710495262,
+        "affine": 1.042285592924507,
+        "rows": 1.0419796243433304
+      },
+      "parent_bytes_equal": true
+    },
+    "h.4.attn.c_attn.weight": {
+      "k_rows": 466,
+      "level_rows": 1838,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "six",
+      "total": {
+        "six": 7.804346277120421,
+        "affine": 8.09030744407808,
+        "rows": 7.5464637267885895,
+        "matrix": 7.804346277120421
+      },
+      "residual": {
+        "six": 5.5635841218754845,
+        "affine": 6.6800648164233385,
+        "rows": 5.638482071976588
+      },
+      "parent_bytes_equal": true
+    },
+    "h.4.attn.c_proj.weight": {
+      "k_rows": 727,
+      "level_rows": 41,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 0.6535050087464442,
+        "affine": 0.5657432430979338,
+        "rows": 0.5643358953371138,
+        "matrix": 0.5657432430979338
+      },
+      "residual": {
+        "six": 0.4655492289313242,
+        "affine": 0.4258092149439495,
+        "rows": 0.4239088813154591
+      },
+      "parent_bytes_equal": true
+    },
+    "h.4.mlp.c_fc.weight": {
+      "k_rows": 3037,
+      "level_rows": 35,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 5.940037107737445,
+        "affine": 5.003431610748676,
+        "rows": 5.001995589253311,
+        "matrix": 5.003431610748676
+      },
+      "residual": {
+        "six": 4.304400122662609,
+        "affine": 3.934916228598401,
+        "rows": 3.931661859463331
+      },
+      "parent_bytes_equal": true
+    },
+    "h.4.mlp.c_proj.weight": {
+      "k_rows": 764,
+      "level_rows": 4,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 2.0416642460755967,
+        "affine": 1.5429343997174072,
+        "rows": 1.5423579085209624,
+        "matrix": 1.5429343997174072
+      },
+      "residual": {
+        "six": 1.3665026107586664,
+        "affine": 1.101643667074591,
+        "rows": 1.1012277059927695
+      },
+      "parent_bytes_equal": true
+    },
+    "h.5.attn.c_attn.weight": {
+      "k_rows": 703,
+      "level_rows": 1601,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "six",
+      "total": {
+        "six": 8.635971788213723,
+        "affine": 8.88559605985445,
+        "rows": 8.44887006916812,
+        "matrix": 8.635971788213723
+      },
+      "residual": {
+        "six": 6.278844388628254,
+        "affine": 7.313407487715695,
+        "rows": 6.423477820955837
+      },
+      "parent_bytes_equal": true
+    },
+    "h.5.attn.c_proj.weight": {
+      "k_rows": 685,
+      "level_rows": 83,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 0.6822680763461936,
+        "affine": 0.6219512533631071,
+        "rows": 0.6193407792595077,
+        "matrix": 0.6219512533631071
+      },
+      "residual": {
+        "six": 0.5013545040058004,
+        "affine": 0.48005843476305166,
+        "rows": 0.47644111048586996
+      },
+      "parent_bytes_equal": true
+    },
+    "h.5.mlp.c_fc.weight": {
+      "k_rows": 3052,
+      "level_rows": 20,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 6.525192747396582,
+        "affine": 5.369043003947755,
+        "rows": 5.368029689144924,
+        "matrix": 5.369043003947755
+      },
+      "residual": {
+        "six": 4.760561737267319,
+        "affine": 4.228819458488495,
+        "rows": 4.226626679422504
+      },
+      "parent_bytes_equal": true
+    },
+    "h.5.mlp.c_proj.weight": {
+      "k_rows": 765,
+      "level_rows": 3,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 2.642478971153714,
+        "affine": 2.035254479988757,
+        "rows": 2.035179528982823,
+        "matrix": 2.035254479988757
+      },
+      "residual": {
+        "six": 1.7853571535894615,
+        "affine": 1.4640960296012118,
+        "rows": 1.4640278304985688
+      },
+      "parent_bytes_equal": true
+    },
+    "h.6.attn.c_attn.weight": {
+      "k_rows": 786,
+      "level_rows": 1518,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "six",
+      "total": {
+        "six": 7.851014580910027,
+        "affine": 7.999032424482573,
+        "rows": 7.642720298607335,
+        "matrix": 7.851014580910027
+      },
+      "residual": {
+        "six": 5.80113643773851,
+        "affine": 6.615038711606264,
+        "rows": 5.904367135394727
+      },
+      "parent_bytes_equal": true
+    },
+    "h.6.attn.c_proj.weight": {
+      "k_rows": 756,
+      "level_rows": 12,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 0.8480195455760822,
+        "affine": 0.7010106695115987,
+        "rows": 0.700646597159506,
+        "matrix": 0.7010106695115987
+      },
+      "residual": {
+        "six": 0.6098125078437311,
+        "affine": 0.5236043106836301,
+        "rows": 0.5230424957342966
+      },
+      "parent_bytes_equal": true
+    },
+    "h.6.mlp.c_fc.weight": {
+      "k_rows": 3064,
+      "level_rows": 8,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 5.978485665181347,
+        "affine": 4.899191544294377,
+        "rows": 4.898854495800697,
+        "matrix": 4.899191544294377
+      },
+      "residual": {
+        "six": 4.4038732053050245,
+        "affine": 3.8698393009199084,
+        "rows": 3.8691724867914994
+      },
+      "parent_bytes_equal": true
+    },
+    "h.6.mlp.c_proj.weight": {
+      "k_rows": 768,
+      "level_rows": 0,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 3.4783176383008403,
+        "affine": 2.6651593617435494,
+        "rows": 2.6651593617435494,
+        "matrix": 2.6651593617435494
+      },
+      "residual": {
+        "six": 2.310486710606922,
+        "affine": 1.8881787136760226,
+        "rows": 1.8881787136760226
+      },
+      "parent_bytes_equal": true
+    },
+    "h.7.attn.c_attn.weight": {
+      "k_rows": 1313,
+      "level_rows": 991,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 8.989180450240061,
+        "affine": 8.786962180876655,
+        "rows": 8.596991848919583,
+        "matrix": 8.786962180876655
+      },
+      "residual": {
+        "six": 6.70355778812716,
+        "affine": 7.2348050221836475,
+        "rows": 6.816851546637237
+      },
+      "parent_bytes_equal": true
+    },
+    "h.7.attn.c_proj.weight": {
+      "k_rows": 765,
+      "level_rows": 3,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 0.9799370965690493,
+        "affine": 0.8144011405774114,
+        "rows": 0.8143555941526379,
+        "matrix": 0.8144011405774114
+      },
+      "residual": {
+        "six": 0.7232802350043979,
+        "affine": 0.6230222791585234,
+        "rows": 0.6228865040872529
+      },
+      "parent_bytes_equal": true
+    },
+    "h.7.mlp.c_fc.weight": {
+      "k_rows": 3067,
+      "level_rows": 5,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 5.871037565313909,
+        "affine": 4.754518610702488,
+        "rows": 4.754348111417151,
+        "matrix": 4.754518610702488
+      },
+      "residual": {
+        "six": 4.363886451994935,
+        "affine": 3.7547788802300452,
+        "rows": 3.7545196408318176
+      },
+      "parent_bytes_equal": true
+    },
+    "h.7.mlp.c_proj.weight": {
+      "k_rows": 768,
+      "level_rows": 0,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 4.548001104695306,
+        "affine": 3.519031881542101,
+        "rows": 3.519031881542101,
+        "matrix": 3.519031881542101
+      },
+      "residual": {
+        "six": 3.0736186633824456,
+        "affine": 2.5326776766214047,
+        "rows": 2.5326776766214047
+      },
+      "parent_bytes_equal": true
+    },
+    "h.8.attn.c_attn.weight": {
+      "k_rows": 1317,
+      "level_rows": 987,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 7.805694634502046,
+        "affine": 7.642888912908433,
+        "rows": 7.480917586823319,
+        "matrix": 7.642888912908433
+      },
+      "residual": {
+        "six": 5.881331585817948,
+        "affine": 6.328145726068738,
+        "rows": 5.972367350162026
+      },
+      "parent_bytes_equal": true
+    },
+    "h.8.attn.c_proj.weight": {
+      "k_rows": 762,
+      "level_rows": 6,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 1.4718889550030716,
+        "affine": 1.2057556594434526,
+        "rows": 1.2055434287453688,
+        "matrix": 1.2057556594434526
+      },
+      "residual": {
+        "six": 1.0232559474320448,
+        "affine": 0.8709136214993085,
+        "rows": 0.870652379075509
+      },
+      "parent_bytes_equal": true
+    },
+    "h.8.mlp.c_fc.weight": {
+      "k_rows": 3067,
+      "level_rows": 5,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 5.877249717785358,
+        "affine": 4.723416085846786,
+        "rows": 4.723225600383252,
+        "matrix": 4.723416085846786
+      },
+      "residual": {
+        "six": 4.409536276196427,
+        "affine": 3.7311552984714087,
+        "rows": 3.7309330140251347
+      },
+      "parent_bytes_equal": true
+    },
+    "h.8.mlp.c_proj.weight": {
+      "k_rows": 768,
+      "level_rows": 0,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 6.212148243397434,
+        "affine": 4.845731476380256,
+        "rows": 4.845731476380256,
+        "matrix": 4.845731476380256
+      },
+      "residual": {
+        "six": 4.175455555596477,
+        "affine": 3.503740469513975,
+        "rows": 3.503740469513975
+      },
+      "parent_bytes_equal": true
+    },
+    "h.9.attn.c_attn.weight": {
+      "k_rows": 2112,
+      "level_rows": 192,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 8.567148701833839,
+        "affine": 7.717624768694031,
+        "rows": 7.6984396160236965,
+        "matrix": 7.717624768694031
+      },
+      "residual": {
+        "six": 6.474727193947151,
+        "affine": 6.2699623596195995,
+        "rows": 6.222547761713157
+      },
+      "parent_bytes_equal": true
+    },
+    "h.9.attn.c_proj.weight": {
+      "k_rows": 759,
+      "level_rows": 9,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 1.6822952644408335,
+        "affine": 1.4075370129497407,
+        "rows": 1.406819119737997,
+        "matrix": 1.4075370129497407
+      },
+      "residual": {
+        "six": 1.2032093513931983,
+        "affine": 1.0405258705944442,
+        "rows": 1.0398750376448003
+      },
+      "parent_bytes_equal": true
+    },
+    "h.9.mlp.c_fc.weight": {
+      "k_rows": 3069,
+      "level_rows": 3,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 6.0125631948206255,
+        "affine": 4.823814132217597,
+        "rows": 4.8236443945316,
+        "matrix": 4.823814132217597
+      },
+      "residual": {
+        "six": 4.525035588747737,
+        "affine": 3.8073177766977704,
+        "rows": 3.807094083527687
+      },
+      "parent_bytes_equal": true
+    },
+    "h.9.mlp.c_proj.weight": {
+      "k_rows": 768,
+      "level_rows": 0,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 9.043612924482508,
+        "affine": 6.991904582895825,
+        "rows": 6.991904582895825,
+        "matrix": 6.991904582895825
+      },
+      "residual": {
+        "six": 6.019341463528123,
+        "affine": 5.0474092164801405,
+        "rows": 5.0474092164801405
+      },
+      "parent_bytes_equal": true
+    },
+    "h.10.attn.c_attn.weight": {
+      "k_rows": 2282,
+      "level_rows": 22,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 8.90700037203548,
+        "affine": 7.535641915268443,
+        "rows": 7.533574970908253,
+        "matrix": 7.535641915268443
+      },
+      "residual": {
+        "six": 6.745802102563458,
+        "affine": 6.035107704300201,
+        "rows": 6.030779276445996
+      },
+      "parent_bytes_equal": true
+    },
+    "h.10.attn.c_proj.weight": {
+      "k_rows": 751,
+      "level_rows": 17,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 2.6216128079888374,
+        "affine": 2.2166005337555954,
+        "rows": 2.215147242152598,
+        "matrix": 2.2166005337555954
+      },
+      "residual": {
+        "six": 1.8491502653710903,
+        "affine": 1.6360397423206603,
+        "rows": 1.6339083916503276
+      },
+      "parent_bytes_equal": true
+    },
+    "h.10.mlp.c_fc.weight": {
+      "k_rows": 3071,
+      "level_rows": 1,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 6.211725862335463,
+        "affine": 4.891810378949719,
+        "rows": 4.891782121211154,
+        "matrix": 4.891810378949719
+      },
+      "residual": {
+        "six": 4.667682609387108,
+        "affine": 3.842276886128208,
+        "rows": 3.842229900529091
+      },
+      "parent_bytes_equal": true
+    },
+    "h.10.mlp.c_proj.weight": {
+      "k_rows": 768,
+      "level_rows": 0,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 15.66293873402173,
+        "affine": 11.818126590465411,
+        "rows": 11.818126590465411,
+        "matrix": 11.818126590465411
+      },
+      "residual": {
+        "six": 10.086079821718213,
+        "affine": 8.3181716359579,
+        "rows": 8.3181716359579
+      },
+      "parent_bytes_equal": true
+    },
+    "h.11.attn.c_attn.weight": {
+      "k_rows": 2302,
+      "level_rows": 2,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 10.045207062990066,
+        "affine": 8.017281924515919,
+        "rows": 8.016650306818008,
+        "matrix": 8.017281924515919
+      },
+      "residual": {
+        "six": 7.574458546058796,
+        "affine": 6.269791518752745,
+        "rows": 6.269310224440572
+      },
+      "parent_bytes_equal": true
+    },
+    "h.11.attn.c_proj.weight": {
+      "k_rows": 541,
+      "level_rows": 227,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 7.173282314145698,
+        "affine": 6.611982936259805,
+        "rows": 6.482839121739369,
+        "matrix": 6.611982936259805
+      },
+      "residual": {
+        "six": 3.7693748714253874,
+        "affine": 3.5268340608587043,
+        "rows": 3.4733507205066725
+      },
+      "parent_bytes_equal": true
+    },
+    "h.11.mlp.c_fc.weight": {
+      "k_rows": 3071,
+      "level_rows": 1,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 6.141238122885665,
+        "affine": 4.818546613343862,
+        "rows": 4.81854573739229,
+        "matrix": 4.818546613343862
+      },
+      "residual": {
+        "six": 4.6161599640276485,
+        "affine": 3.7593309562708193,
+        "rows": 3.7593468980620077
+      },
+      "parent_bytes_equal": true
+    },
+    "h.11.mlp.c_proj.weight": {
+      "k_rows": 768,
+      "level_rows": 0,
+      "unencodable": 0,
+      "blocked": 0,
+      "matrix_codec": "K",
+      "total": {
+        "six": 27.02167247015486,
+        "affine": 19.21795644883545,
+        "rows": 19.21795644883545,
+        "matrix": 19.21795644883545
+      },
+      "residual": {
+        "six": 15.425633014253437,
+        "affine": 13.022534203580204,
+        "rows": 13.022534203580204
+      },
+      "parent_bytes_equal": true
+    }
+  },
+  "arms": {
+    "rows": {
+      "sha256": "8cc62e51b3426ee6a41028ab526807721364b32c894963e80da4b1c8fd3ec50e",
+      "bytes": 205805888
+    },
+    "matrix": {
+      "sha256": "d5c16c06b55e75e755d61da997a206a4dd2b5148e72156f1cee10baa93f7e314",
+      "bytes": 205805888
+    }
+  },
+  "threads": 4,
+  "source": {
+    "choose_rows.py": "86032a1365fc551a6588fbb1ca9e2f656823004da7bf34b29b218462944a0913",
+    "rowcodec.py": "0e9ebdef3eb278fe06e944b2982e354c86df9aaaef45e7aa2b34c875bd1aec1c",
+    "row_plan.txt": "1e70a6628554e148cd3b173ee689c7631e757b72705916b5eafb33df87b04188"
+  }
+}

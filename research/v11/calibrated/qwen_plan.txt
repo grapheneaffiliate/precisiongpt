@@ -1,0 +1,33 @@
+Transfer experiment. Frozen independently of any new Qwen3 result.
+Use Qwen3-0.6B revision c1899de289a04d12100db370d81485cdf75e47ca in eager
+FP32 on CPU. Replace all seven dense projections at each of 28 layers.
+All 196 weights use real GGML Q5_K by Q8_K operators; leave tied vocabulary,
+normalization, RoPE and the rest of the network unchanged. These are packed
+matrix payload sizes including their metadata. This study does not serialize
+a whole Qwen model or project a size or speed for a serving engine.
+
+Collect teacher features, 64 windows of 64 tokens at shuffled offset 640,
+WikiText-2 raw validation, Qwen tokenizer, seed 7204 as in the previous study.
+Fix format, per-block scales, offsets and order of stored rows. Four arms:
+  initial  GGML quantization with normalized input second moment importance
+  float    4 passes of coordinate updates fitted to ideal FP32 inputs
+  operand  same 4 passes fitted to the actual Q8_K-rounded inputs
+  chol     GPTQ-style sequential second-order error feedback targeting ideal
+           inputs on the identical grid, decreasing-diagonal order, 1% mean
+           diagonal damping, 128-column blocks, no recalibration of scales
+The last arm is a fixed-grid control, not a claim about the official GPTQ package.
+There is no projection bias, no vocabulary change and no refit of the exponents.
+Use .12 times the input variance per coordinate as ridge for both coordinate arms.
+Re-use the identical calibration features for all arms. Timing is out of scope.
+
+Evaluate 128 new 64-position windows of WikiText-2 raw test starting at offset
+1800 using Qwen-token shuffling seed 7204. Each arm starts from its own
+previous outputs during full evaluation. No cached FP32 intermediates across
+intervened blocks. Evaluate teacher-forward output KL over every position and
+report perplexity on actual next tokens. Use paired whole-window bootstrap,
+50,000 draws, seed 847107. Call transfer established for this sample only if
+all three simultaneous Bonferroni-adjusted two-sided 95% upper KL ratio bounds
+for operand relative to each challenger are below one. Report results even if
+the gate fails. Other metrics and analyses are exploratory. This is an independent
+checkpoint and tokenizer on the same corpus. It is not an independent corpus.
+

@@ -1,0 +1,35 @@
+A prospective decision test motivated by the logarithmic mean.
+
+Keep both frozen same-length GPT-2 parents, A=affine Q4_K, B=six. Retain WTE
+and every other fixed tensor, use the corresponding projection output bias.
+Every candidate must have the exact original 205805888-byte length, and a
+packed dot on the unchanged input. Test whether finite differences can also
+rank replacements. The accounting identity itself is independent of this
+experimental hypothesis. Primary evaluation uses the eager measurement path.
+
+Derive per-row signed costs from a symmetric discrete gradient between the
+two actual packed computation graphs and the full FP32 teacher. Each changed
+operator's direct difference averages its effect at the teacher-independent
+A and B inputs. Use the discrete logarithmic mean at the head, midpoint
+products, analytic secants for layer normalization and attention and a
+least-Frobenius action correction for finite packed operations. Token batches
+remain separate by prompt. Permit summed attributions over a whole block
+or projection. Check the reconstruction against the separately computed
+teacher KL difference, including score sign. Check that interchanging
+the endpoints negates scores. Report numerical failures.
+
+Calibration uses shuffled WikiText-2 validation windows offset 768, initially
+64 x 64 tokens, identical for all scoring methods. Record the size. As a
+mechanistic test, take a single switch per transformer block, always A
+except the tested block which uses B. Compare the true end-to-end change
+vs the signed estimator and vs the additive distortion of the isolated
+projection outputs, with sign hits, Spearman and the best actual single
+change selected by each. No causal interpretation is valid by identity alone.
+
+Allow further hypotheses on validation data. Keep the direct signed policy,
+its tied alternatives and all reported development comparisons visible.
+Choose a candidate on development data or reject. No C4 observations beyond
+the earlier 512 documents until writing a separate, locked protocol with
+the policy, hash and simultaneous comparisons. Never replace the original
+mixed vs stock or row vs parents tests. Do not use new model weights
+from external agents. No energy claims.

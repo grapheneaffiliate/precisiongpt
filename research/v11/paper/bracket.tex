@@ -1,0 +1,22 @@
+\topic{18}{An exact answer at every interruption}{ALGORITHM}
+The Chernoff tilt solves one scalar equation. Stopping ordinary bisection early generally breaks the exact finite-loss identity. A signed test tells us which side of the root the current tilt lies on. We can use the \emph{values} of those two signed tests as well.
+
+Start with $s=0$, $t=1$, $m_v=g_v\T r$. Maintain $m_s\leq0\leq m_t$. If an endpoint has zero mean, take that endpoint. Otherwise set
+\[
+ \boxed{\begin{gathered}
+ w=\frac{m_tg_s-m_sg_t}{m_t-m_s},\\[3pt]
+ 0\le \KL(w\Vert a)-C\le
+ \min\left\{\KL(w\Vert g_s),\KL(w\Vert g_t),
+       \mathcal S\big(\ln\cosh((t-s)W/4)\big)\right\}.
+ \end{gathered}}
+\]
+The vector is a probability vector with zero mean log ratio. It is exact for the observed loss change. The first two upper bounds follow from the projection identity, and the third from page 15. Given a tolerance $\eta>0$ in nats, stop when the minimum is at most $\eta$. Otherwise evaluate the midpoint tilt and keep the half with opposite endpoint signs. In exact arithmetic no more than
+\[
+       \max\left\{0,\left\lceil\log_2\frac{W}{(8192\eta)^{1/4}}\right\rceil\right\}
+\]
+halvings are required for $W>0$. This formula uses just the quartic bound. A span-only implementation can defer building $w$ until the last round.
+
+\input{spanresults.tex}
+
+\note{Use \file{secant/anytime.py}{anytime.py} for the solver and \file{secant/spanstudy.py}{spanstudy.py} for the model check. The double-precision implementation checks the mean explicitly. The bounds are mathematical results in real arithmetic. A proof with outward rounding for every software output would require interval arithmetic.}
+

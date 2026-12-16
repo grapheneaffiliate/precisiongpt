@@ -1,0 +1,54 @@
+\topic{12}{The packet beats every shared 256-value table}{RESULTS}
+\textbf{All 96 strict inequalities held.} For each saved source let $U$ be the upper bound for the decoded packet and $L_K$ the lower bound for all tables of size at most $K$. We report means in \textbf{millionths of a nat}. The ratio $r=\sum U/\sum L_K$ bounds the ratio of mean losses from above.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Panel & $K$ & Mean $U$ & Mean $L_K$ & $r$ & $U<L_K$\\ \midrule
+GPT-2 & \textbf{256} & .529113 & 13.14676 & \textbf{.04025} & 64/64\\
+&512 & .529113 & 2.16210 & .24472 & 64/64\\
+&1,024 & .529113 & .32986 & 1.60407 & 13/64\\\midrule
+Qwen3 & \textbf{256} & .052306 & 7.00542 & \textbf{.00747} & 32/32\\
+&512 & .052306 & 1.05455 & .04960 & 32/32\\
+&1,024 & .052306 & .15101 & .34638 & 30/32\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{Values displayed to limited precision. All decisions use unrounded integer bounds at scale $2^{48}$. The solver returned exactly $K$ runs at its chosen fee for all 288 searches. The upward interpolation still makes $L_K$ a lower bound.}
+
+\sub{How close was the hardest case?}
+The narrowest primary margin $L_{256}-U$ was $3.88\cdot10^{-8}$ nats for GPT-2 and $5.98\cdot10^{-8}$ for Qwen3. The second verifier rechecked every primary comparison by canceling the source entropy. Its margin covered the reported difference on each source.
+
+\sub{What changes under resampling?}
+For $K=256$ the central 95\% bootstrap ranges for $r$ were $[.03411,.04641]$ and $[.00512,.01039]$. Both upper endpoints cleared the prespecified $0.50$ threshold. On these fixed panels the actual mean loss was at least 95.97\% and 99.25\% below the respective best single-table means, rounding savings down.
+
+\panel[peach]{\textbf{The larger comparison has limits.} The same code separated all 96 records at 512 levels. At 1,024 levels, 53 of 96 comparisons lacked a strict certificate by this test. An overlapping pair of bounds alone proves neither a win nor a loss.}
+
+\topic{13}{Where does the gain come from?}{CONTROLS}
+The largest improvement comes from allowing different alphabets after paying the cost of membership. We tested the allocation law and the choice of phase separately. All rows below use the same number of bytes on a given panel. The entries are mean \emph{measured} KL in millionths of a nat.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Reconstruction & GPT-2 & Qwen3\\\midrule
+Grouped, measured costs & \textbf{.529019} & \textbf{.052024}\\
+Grouped, cost scaled from 16 levels & .530867 & .052138\\
+Grouped, fixed half-step phase & .540924 & .053126\\
+Grouped, only powers of two & .597907 & .066091\\
+Bitmap, optimized selection & 18.49392 & 11.76675\\
+Bitmap, fixed top quarter & 25.70579 & 12.35785\\
+Best of ten scalar formats per source & 131.41373 & 128.02534\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The original scaling law came close}
+The measured-cost packet had smaller loss than each of the three grouped controls on all 96 contexts. Its ratios to the fitted cubic control were $.99652$ and $.99780$, with ordinary paired 95\% intervals $[.99566,.99725]$ and $[.99681,.99856]$. The reductions from optimizing phase alone were 2.20\% and 2.07\%. Allowing non-power-of-two alphabets reduced loss by 11.52\% and 21.28\%. All these comparisons are secondary.
+
+\sub{Checks on the alternatives}
+All $96\times12$ scalar and bitmap problems met the $2^{-26}$-nat solver tolerance. The winners among E5M3 and log tables with 8, 10 and 12 steps per octave occurred $(21,6,35,2)$ times on GPT-2 and $(25,5,2,0)$ on Qwen3. No other scalar choice won.
+
+\panel{\key{Top token.} The grouped packet preserved all 96 teacher argmaxes. Teacher and packet were correct on 23 of 64 GPT-2 and 11 of 32 Qwen3 next tokens. Each of the six comparison rows above also preserved the argmax. This check cannot distinguish the methods on task performance.}
+
+\note{The grouped record decoded to 1,084--2,753 distinct values for GPT-2 and 2,064--4,003 for Qwen3. See \file{norm/data/report.json}{report.json} for the full results, including all scalar choices and comparison intervals.}

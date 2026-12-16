@@ -1,0 +1,167 @@
+\topic{20}{The commuting maximum is exactly binary near zero}{RIGIDITY\quad / \quad THEOREM 3}
+The commuting case also permits a stronger statement. Keep $[Y,\rho]=0$ for almost every field, $\EE Y=0$ and $\nm Y\le1$. Fields at different outcomes need not commute with each other. Write $t=\tanh h$.
+
+\panel{\key{Theorem 3.} For all sufficiently small $h>0$, uniformly in dimension, the commuting supremum is exactly
+\[
+ \boxed{\ \max_{0\le m\le1}
+ \kl\left(\frac{1+r}{2}\,\bigg\Vert\,\frac{1+m}{2}\right),
+       \qquad r=\frac{m(1-t^2)}{1-m^2t^2}.\ }
+\]
+The endpoint $m=1$ has value zero by continuity. The maximizing $m$ is unique for small $h$. Every maximizing law consists of two opposite, equally probable copies of a single self-adjoint involution with the indicated population imbalance, up to relabeling the signs.}
+
+\sub{Why this is more than a Taylor expansion}
+The candidate takes a fixed $Z$ with $Z^2=I$, $[Z,\rho]=0$, and $\tr\rho Z=m$. Choose $Y=\pm Z$ with equal probabilities. The two normalized imbalances $(m\pm t)/(1\pm mt)$ average to $r$. Two dimensions suffice. To prove optimality, the higher order terms must be bounded by the \emph{actual loss} in the fourth-order comparison, which can be arbitrarily small.
+
+Use $\langle X\rangle=\tr\rho X$ and $\|X\|_{p,\rho}=\langle |X|^p\rangle^{1/p}$. The functional is tracial on the algebra of matrices commuting with $\rho$. Put
+\[
+ B_h(Y)=\frac{e^{hY}/\langle e^{hY}\rangle-I-h(Y-\langle Y\rangle I)}{h^2},
+ \quad T_h=\EE B_h(Y),\quad U=B_0(Y)
+\]
+with the removable value at zero from page 2. For $f_h(x)=[(1+h^2x)\ln(1+h^2x)-h^2x]/h^4$, with $f_0(x)=x^2/2$, set
+\[
+       F_h=\frac{D(w\Vert\rho)}{h^4}=\langle f_h(T_h)\rangle .
+\]
+Let $F_h^{\rm bin}(m)$ denote the same normalized objective for the displayed binary law. The power series converge uniformly on the bounded ranges used here for sufficiently small $|h|$. In particular $F_h-F_0=O(|h|)$ with an absolute constant.
+
+\topic{21}{Quantifying the loss at fourth order}{RIGIDITY\quad / \quad STEP 1}
+For each field write $s=\operatorname{sign}\langle Y\rangle$ (choose $+1$ at zero), $Z=sY$, $a=\langle Z\rangle\ge0$, $m=\EE a$, $d=1-\langle Z^2\rangle$, $v=1-d-a^2$. Thus $v$ is the variance. Let $\xi,\xi'$ be independent draws from the eigenvalues of this $Z$ under $\rho$ conditional on the field. Define
+\[
+ \chi=\tfrac18 \mathbb E_{\xi,\xi'}
+       [(\xi-\xi')^2(4-(\xi-\xi')^2)]\ge vd/2 .
+\]
+The inequality follows from $4-(x-y)^2=2(1-x^2)+2(1-y^2)+(x+y)^2$ and conditioning on one draw. The moment identity on page 2 gives exactly
+\[
+ \tfrac14-2F_0=\EE[(v-\tfrac12)^2+\chi]+N,\qquad
+ N=\EE\nm{U-T_0}_{2,\rho}^2 .
+\]
+
+\sub{It suffices to consider $m$ near its optimum}
+Any contender at least as good as the binary law with $m=1/\sqrt2$ has $F_0\to1/8$ as $h\to0$, uniformly by page 20. Hence $v\to1/2$ in mean square. Since $\chi\ge vd/2$ and $0\le d\le1$, $\EE d\to0$ as well. Thus $a\to1/\sqrt2$ in mean square and we may assume $|1/2-m^2|\le 1/1000$.
+
+Put $\delta=N+\EE d+\Var(a)$, $\beta=1/2-m^2$, and
+$Q=\EE[(a^2+d-m^2)^2+\chi]$. Subtract the binary fourth-order value at \emph{the same} $m$, using $2F_0^{\rm bin}(m)=1/4-\beta^2$. This gives
+\[
+    2(F_0^{\rm bin}(m)-F_0)=N+Q-2\beta(\EE d+\Var(a)).
+\]
+If $v\ge1/4$ then $\chi\ge d/8$. Otherwise $a^2+d>3/4$ so that the square in $Q$ is at least $1/20\ge d/20$. Thus $\EE d\le20Q$. Also $\Var(a)\le 2(Q+\EE d)/m^2\le105Q$ by factoring $a^2-m^2$ and using $d^2\le d$.
+
+\panel{\key{Uniform comparison.} Since $2|\beta|\le 1/500$, the right side is at least $N+3Q/4$. Consequently $F_0^{\rm bin}(m)-F_0\ge\delta/400$. The loss is zero only if the variance of $a$, the defect of $Z^2=I$ and the variation of $U$ all vanish.}
+
+\topic{22}{Why averaging cannot hide a change of sign}{RIGIDITY\quad / \quad STEP 2}
+Let $\bar Z=\EE Z$. From
+\[
+ U=\tfrac12(Z^2-\langle Z^2\rangle I)-a(Z-aI)
+\]
+we obtain $\EE\nm{U+m(Z-mI)}_{2,\rho}^2=O(\delta)$. Indeed the squared norm of the first parenthesis is at most $d$ since $(I-Z^2)^2\le I-Z^2$, and the other differences are bounded by a constant times $|a-m|$. Subtract means and use $N\le\delta$ with $m$ bounded away from zero. This yields
+\[
+  \EE\nm{Z-\bar Z}_{2,\rho}^2=O(\delta),\qquad
+  1-\langle\bar Z^2\rangle=O(\delta).
+\]
+We require a first absolute moment of order $\delta$ rather than its square root. For independent copies $Z,Z'$ with means $a,a'$, traciality gives
+\[
+        |a-a'|\le1-\langle ZZ'\rangle.
+\]
+Indeed within each eigenspace of $\rho$ expand in the two eigenbases, with nonnegative squared overlaps as weights. Use $|x-y|\le1-xy$ on $[-1,1]^2$. Averaging gives
+\[
+  \EE|a-m|\le\EE|a-a'|\le1-\langle\bar Z^2\rangle=O(\delta).
+\]
+Centering implies $\EE sZ=0$ and $\EE sa=0$. Hence $|\EE s|\le\EE|a-m|/m=O(\delta)$.
+
+\sub{Replace the field by its endpoint interpolation}
+Define the scalar
+\[
+ b_h(s,a)=\frac{\tanh(sh)/(1+a\tanh(sh))-sh}{h^2}.
+\]
+The following estimates hold also after one derivative in $h$:
+\[
+       \nm{B_h(sZ)-b_h(s,a)(Z-aI)}_{1,\rho}\le C d .
+\]
+For the proof, interpolate $e^{shx}$ by its chord $\cosh h+s x\sinh h$. The difference divided by $h^2$, and its first $h$ derivative, are bounded by $C(1-x^2)$ by scalar interpolation applied term by term in the exponential series. Taking the weighted trace gives an $O(d)$ error in this normalized difference. The true and chord normalizers are bounded below and have bounded derivatives. Subtracting the two quotients gives the asserted estimates, since the chord quotient minus $I$ equals $\tanh(sh)(Z-aI)/(1+a\tanh(sh))$.
+
+\topic{23}{Closing the exact comparison}{RIGIDITY\quad / \quad STEP 3}
+Replace $a$ by $m$ in the chord formula on page 22. The expected trace-norm cost is $O(\delta)$, including its first derivative, by uniform bounds on the $a$ derivatives. Write $\bar b_h(m)=[b_h(1,m)+b_h(-1,m)]/2$. The odd part in $s$ multiplies $\EE s(Z-mI)=-m(\EE s)I$. Consequently
+\[
+ T_h=\bar b_h(m)(\bar Z-mI)+E_h,\qquad
+      \nm{E_h}_{1,\rho}+\nm{\partial_h E_h}_{1,\rho}=O(\delta).
+\]
+All matrices and derivatives also have bounded operator norm uniformly for small $h$.
+
+\sub{Differentiate before comparing}
+The derivative of $\langle f_h(T_h)\rangle$ equals
+$\langle(\partial_h f_h)(T_h)+f_h'(T_h)\partial_h T_h\rangle$ by traciality. Dropping $E_h$ changes this derivative by $O(\delta)$. To see this, use the uniformly convergent power series on a larger norm ball and telescope each difference of powers in weighted trace norm. This argument does not require commutation of $T_h$ with its derivative.
+
+For the remaining scalar function $\partial_h[f_h(\bar b_h(m)(x-m))]$ on $[-1,1]$, the second derivative in $x$ is bounded. Its difference from its endpoint chord is $O(1-x^2)$. Average under the spectral law of $\bar Z$. The error is $O(\delta)$ and the chord has precisely the average under the binary law of mean $m$. We have shown
+\[
+ \left|\partial_h(F_h-F_h^{\rm bin}(m))\right|\le C\delta .
+\]
+Hold the field law fixed when integrating from zero. Page 21 now gives
+$F_h^{\rm bin}(m)-F_h\ge(1/400-C|h|)\delta$. This proves optimality for all sufficiently small $h$. At equality $\delta=0$ forces $Z=\bar Z$ almost surely, $Z^2=I$, and $\EE s=0$, proving the stated rigidity.
+
+\sub{The first nonzero correction}
+Set $x=m^2$. The binary expression has the local analytic expansion
+\[
+ F_h^{\rm bin}(\sqrt x)
+   =\tfrac12 x(1-x)-\tfrac23 x(1-x)^2 h^2 + O(h^4).
+\]
+It is strictly concave near $1/2$ for small $h$ and every maximizing $x$ lies there by uniform convergence. The unique maximum has $x=1/2+h^2/6+O(h^4)$. Thus the commuting supremum is $h^4/8-h^6/12+O(h^8)$.
+
+\note{This is an exact reduction for an unspecified neighborhood of zero. Our proof does not assert a particular numerical endpoint of that neighborhood or binary optimality at every strength.}
+
+\topic{24}{For sign fields the formula holds at every strength}{A SHORT PROOF\quad / \quad ALL $h$}
+\panel{\key{Theorem 4.} Suppose in addition to the commuting assumptions that $Y^2=I$ almost surely. For every $h>0$ the binary formula on page 20 is sharp. In fact every such mixture is dominated by a \emph{single} symmetric binary example for \emph{all} convex functions of its likelihood ratio.}
+
+Keep $t=\tanh h$. Define $v=1/(1+t\langle Y\rangle)$, $z=\EE v$ and $B=\EE vY$. Since $e^{hY}=(\cosh h)(I+tY)$ and $[Y,\rho]=0$, we have
+\[
+       R=\rho^{-1}w=zI+tB,\qquad \EE(1/v)=1,\quad z\ge1.
+\]
+Centering gives $B=\EE(v-1)Y$. Apply Cauchy--Schwarz to its quadratic form on each unit vector and use $\nm Y=1$. Then
+\[
+ \nm B^2\le\EE[(v-1)^2/v]\cdot \EE v=z(z-1).
+\]
+Every eigenvalue of $R$ lies in $[z-b,z+b]$, where $b=t\sqrt{z(z-1)}<z$. If $z=1$, $R=I$. Otherwise $\langle R\rangle=1$ implies $m=(z-1)/b\in[0,1]$. Therefore
+\[
+          z=\frac{1}{1-t^2m^2},\qquad b=\frac{t^2m}{1-t^2 m^2}.
+\]
+For any convex $f$, interpolation by its chord gives
+\[
+ \langle f(R)\rangle\le\tfrac{1+m}{2} f(z-b)+\tfrac{1-m}{2} f(z+b).
+\]
+The right side is exactly the binary example from page 20. Its likelihood ratios are $z-b,z+b$ on the two populations. This proves the assertion, in particular for $f(x)=x\ln x$. A scalar endpoint with $m=1$ is interpreted as the identical-state limit.
+
+\sub{One equation for the binary maximizer}
+Put $u=t^2$. Differentiating the binary KL uses $\operatorname{atanh} r-\operatorname{atanh}m=-\operatorname{atanh}(mu)$. The interior stationarity condition is
+\[
+ \boxed{\ \frac{\operatorname{atanh}(mu)}{mu}
+        =\frac{1-m^2u}{(1-u)(1+m^2u)}.\ }
+\]
+The left side increases from one. The right side decreases from $1/(1-u)$ to $1/(1+u)$. Their unique crossing is the maximum since the KL vanishes at both endpoints. Bisection works for every finite positive strength. Fields with intermediate amplitudes fall outside this all-strength proof, since their exponentials need not equal the endpoint chord.
+
+\topic{25}{A fixed teacher needs only an opposite pair}{NORMALIZATION\quad / \quad EXACT IDENTITY}
+Let $A$ be a positive trace-one matrix and $\mathcal K$ a compact, centrally symmetric set of Hermitian perturbations with $A\pm X\ge0$ and $|\tr X|<1$. Write $N(B)=B/\tr B$ and $M_X=[N(A+X)+N(A-X)]/2$. Then
+\[
+ N(A+X)=(1-\tr X)\,M_X+X.
+\]
+To check it, move the first term on the right to the left and cancel the two denominators. No commutation is needed. For any random $X\in\mathcal K$ with $\EE X=0$, the weights $1-\tr X$ are positive and average to one. Conversely, each $M_X$ is realized by a centered opposite pair. Mixing these pairs proves the set equality
+\[
+ \boxed{\ \{\EE N(A+X):X\in\mathcal K,\ \EE X=0\}
+                 =\operatorname{conv}\{M_X:X\in\mathcal K\}.\ }
+\]
+Every continuous convex objective on the set attains its maximum at one pair. This elementary identity concerns centering \emph{before} division by the trace.
+
+\sub{An exact discrete consequence for softmax}
+Fix any positive teacher vector $p$. Let the logits change by $h s_i$, where each $s_i$ is a balanced random sign and arbitrary dependence is allowed. After canceling $\cosh h$, take $A=\ld(p)$ and $X=\ld(t p_i s_i)$. With $m=|\sum_i p_i s_i|$, an opposite pair has only two likelihood ratios, exactly those on page 24. For the forward direction write $w$ for the mean prediction. Then
+\[
+ \max_{\text{balanced laws}}\KL(p\Vert w)
+     =\max_{S\subseteq\{1,\ldots,n\}}\kl\!\left(\tfrac{1+m}{2}\,\middle\Vert\,\tfrac{1+r}{2}\right),
+ \qquad m=|1-2p(S)| .
+\]
+Here $r=m(1-u)/(1-u m^2)$, $u=t^2$. Reversing both KL arguments gives the other direction. This is a convex loss of the \emph{mean} distribution. A single perturbed prediction or the mean of individual losses is a different observable.
+
+\sub{Only the neighboring masses can win}
+For the forward direction the stationary equation in $x=mu$ is
+\[
+  (1-x^2)\frac{\operatorname{atanh}x}{x}
+      =(1-u)\frac{1+u m^2}{1-u m^2}.
+\]
+The left side decreases by its power series and the right side increases. Differentiating shows the derivative has the sign of their difference. For either direction one therefore needs only the attainable subset masses bracketing the continuous optimum on $[0,1/2]$, with endpoints included when necessary. Finding these masses can still require a combinatorial search.
+

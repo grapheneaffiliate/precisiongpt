@@ -1,0 +1,22 @@
+{
+  "low": {
+    "size": 205663040,
+    "sha256": "27e474d04935ff64f506c654ff320c4e95e771f4d69fab104e959964f4066701"
+  },
+  "high": {
+    "size": 205663040,
+    "sha256": "0774520b2602e5aad689bc01d85509b32bea6155f092bbae388a772e5c73c88a"
+  },
+  "center": {
+    "size": 205663040,
+    "sha256": "e43d9f3e0d1c36d41a04ac0b0daeb3290fda3c508edd51f48b6d8d3fa037b75e"
+  },
+  "grid": {
+    "size": 205663040,
+    "sha256": "93669c9057782818a8c3ac43c5d2700ada93a5326f74cf61e175a631475bb503"
+  },
+  "common": {
+    "size": 205663040,
+    "sha256": "e28393ff589797563528e3fd819fed4359de60ecc36297ad90ceb63edb97159f"
+  }
+}

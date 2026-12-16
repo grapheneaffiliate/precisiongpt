@@ -1,0 +1,23 @@
+# Frozen evaluation design for GPT-2 small
+
+Recorded before opening the new test outcomes. The development probes at shuffled validation windows 900–903 and 512–535 had already shown severe tied-head degradation and a possible remedy. This is an internal prospective comparison. The old experiments used other locations on the same public datasets. No new watts or joules are inferred from times.
+
+## Budget and interventions
+
+Use GPT-2 small at revision 607a30d7, 12 blocks, 48 projections and a single tied vocabulary matrix. The primary total serialized cap is 92,426,112 bytes, the size of uniform Q4_K projections plus an unprotected Q8_0 vocabulary. Include all file headers, padding, protected factors, embeddings and FP32 tensors. The secondary size target is 80,000,000 bytes. Single-request CPU inference uses four threads on this experimental VM. Weight rows sent to GGML use working packed kernels. FP32 tensors and the correction use PyTorch. The head correction changes both lookup and forward projection. The ordinary post correction represents the same factored real matrix before dot-operand quantization. The on-disk control has the same factor dimensions and byte count as the proposed pre correction.
+
+## Development
+
+- Fit activation second moments using 64 WikiText-2 raw validation windows starting at offset 512. For the body use pinned GGML activation importance on Q3_K, Q4_K, Q5_K and Q6_K. Include plain Q4_0 and Q8_0. The vocabulary has ordinary Q4_K, Q5_K, Q6_K and Q8_0 and optional subspaces of rank 1, 4, 8, 12, 16, 24, 32 or 48.
+- Score one change at a time against the FP32 teacher on 16 other validation windows at offset 704, positions 7, 15, ..., 63. Take mean forward KL in nats or add a penalty of 0.5 or 2 times the standard error across windows. Penalties are decision parameters only. Round the scores to multiples of 1e-12. Solve the hard-cap additive objective exactly.
+- Select by assembled mean KL on 24 other validation windows at offset 1152, all 64 positions. Within a family, select the smallest KL, then fewer bytes, then a deterministic label order. No task accuracy data are used in selection. Freeze maps and hashes before opening final outcomes.
+- Principal family uses an orthogonal activation subspace or an oblique residual subspace before activation quantization. Controls include unrestricted raw or centered tables, matched-budget protected coordinates, post corrections and a uniform-body protected search. Also swap only the execution order of the selected correction. Include the earlier Q4_0 plus FP32 table and its tuned discrete comparison for historical context. Distinguish isolated, jointly changed and budget-matched comparisons. Optional alternative maps or hardware results are exploratory.
+
+## Evaluation
+
+Use the seed-72 partitioning in model.py. Hold out 128 new WikiText-2 raw test windows at offset 1800. Use all 64 positions. Report teacher-forward KL, negative log-likelihood of the dataset tokens, perplexity and top-1. Use 1,024 LAMBADA test items at offset 3584 for exact last-word task accuracy on the principal, original uniform Q4_0, matched-size uniform Q4_K plus Q8_0, strongest validation challenger and compact maps. If a loadable model fails, record failure. No reselection on test. Reserve the rest of the corpus for future tests. Report paired percentile bootstrap intervals resampling whole windows or tasks, not individual tokens. These are conditional on this model, device and checkpoints. Multiple exploratory comparisons are descriptive.
+
+The primary test is whether the pre path beats its same-byte post swap on full-model teacher KL with the 95% paired upper ratio below 1. Also report how close it gets to the strongest same-budget non-proposed approach. An overall quality win versus a baseline requires the held-out KL upper ratio no greater than 1 and the corresponding one-sided 95% lower task gap at least -2 percentage points. A smaller value for the storage objective alone is insufficient. No deployment recommendation depends on a synthetic score alone.
+
+Time separate repeated runs at batch one with 64 inputs and 32 greedy outputs. Prefill selects the first token, then 31 cached steps. Randomize a balanced order of the available arms with 24 matched prompts at test offset 2100. Exclude tokenization and loading. Include token selection and use the same timer. Use three warm-ups at a minimum per arm. Report per-phase times, cache throughput, output throughput and p95 latency. Use paired prompt resampling. A CPU package energy test requires real phase energy counters on the same machine. No substitute data count for this test. 
+

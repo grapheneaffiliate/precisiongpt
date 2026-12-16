@@ -1,0 +1,59 @@
+{
+  "positions": 512,
+  "table": "4828f3a43ed38fd56bd7abea6b8568645f76f6a85911c36141714f088626296c",
+  "reference": "c49635ec83c3c7adc25f593fa2639f59b21e7f7eb60f47081e1e854200e37448",
+  "tests": [
+    {
+      "tol": 1e-05,
+      "logmean_midpoint_pass": 365,
+      "bisections": {
+        "mean": 1.1328125,
+        "median": 1.0,
+        "maximum": 4.0
+      },
+      "span_only": {
+        "mean": 2.736328125,
+        "median": 3.0,
+        "maximum": 5.0
+      },
+      "excess": {
+        "mean": 1.3090480713590994e-08,
+        "median": 1.6372991283077065e-09,
+        "maximum": 5.781108453715034e-07
+      },
+      "max_abs_moment": 1.1384517523197974e-15,
+      "ratio_of_sums": 1.7386036182939306e-06
+    },
+    {
+      "tol": 1e-07,
+      "logmean_midpoint_pass": 4,
+      "bisections": {
+        "mean": 3.171875,
+        "median": 4.0,
+        "maximum": 7.0
+      },
+      "span_only": {
+        "mean": 4.33984375,
+        "median": 4.0,
+        "maximum": 7.0
+      },
+      "excess": {
+        "mean": 1.6193633762451863e-10,
+        "median": 4.520910599006833e-11,
+        "maximum": 5.431648908427178e-09
+      },
+      "max_abs_moment": 8.929041101176766e-16,
+      "ratio_of_sums": 2.1507468571031757e-08
+    }
+  ],
+  "span": {
+    "mean": 2.627011882374063,
+    "median": 2.3779525756835938,
+    "maximum": 16.7659010887146
+  },
+  "ell_span_bound": {
+    "mean": 0.0023756145855255467,
+    "median": 0.0004237365543662847,
+    "maximum": 0.5041941222783256
+  }
+}

@@ -1,0 +1,30 @@
+Decision family fixed before evaluating any signed mixed policy.
+A=the tuned Q4_K parent. B=the six-mode parent. Compute signed per-row
+contributions on 64 validation windows starting at 768 (shuffled seed 72).
+Within-prompt means, one paired sample per 64-token window. The local
+switch term uses both endpoint inputs, with the actual quantized kernels.
+Verify the reversed graph on at least the first prompt, direct end-to-end
+agreement, and finite sum closure. Keep the maximum over all prompts.
+
+Check one B block into A at a time over the same calibration panel. Compare
+the signed estimator, and MSE plus the 0.12 ridge as in the original row
+assignment taken from its original 128 windows. Include a same-window MSE
+score without ridge. Record the exact rank, sign accuracy and best single
+block choice. Calibration noise is part of this screen.
+
+Robust allocation. Select B at row i if a_i+beta*s_i*(1-2r_i)<0, where
+a_i is the sample mean contribution for B minus A, s_i is its standard
+error and r_i is the original MSE row map (one for B). This minimizes
+worst-case cost relative to r_i under independent intervals around a_i.
+The intervals are tuning parameters, not coverage claims. With at most k
+matrices using both encodings, start with the best tied choice per matrix
+and split the k matrices with highest positive sum of conditional gains.
+Test beta in {0,0.5,1,2,3}, k in {0,4,48}. Include the unswitched parents,
+matrix, and rows. Also test the 4-split model by original reconstruction
+loss and by block-level signed ranking. No code changes to either parent.
+
+Rank on development validation offset 2080, 64 shuffled windows.
+Use all 64 next-token positions, mean teacher-forward KL. Choose the
+lowest-KL new policy for external evaluation regardless of whether any
+policy wins this test. Evaluate on new documents not used to design the
+method. No claims of guaranteed savings for intermediate assignments.

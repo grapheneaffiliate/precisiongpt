@@ -1,0 +1,66 @@
+\topic{16}{How many values does a table really need?}{FOLLOW-UP \quad / \quad INVERSE PROBLEM}
+The 1,024-level test on page 13 left some pairs undecided. After reading those results we asked a sharper question on the same sources. Given a saved probability vector $q$, what is the smallest number $k_*$ of distinct values a single table needs to match or improve on its forward KL? Set
+\[
+ T=\sum_i p_i\ln q_i,\qquad
+ B_k=\max_{|\mathcal P|=k}\sum_{I\in\mathcal P}p(I)\ln\frac{p(I)}{|I|}.
+\]
+The partition uses nonempty consecutive intervals of the sorted source. Thus $k_*=\min\{k:B_k\ge T\}$. Write $H(\pi)=\max_j(B_j-j\pi)$ for the priced optimum.
+
+\panel{\key{An exact inverse.}\enspace A single scalar fee suffices in the dual,
+\[
+  \boxed{\ k_*=\left\lceil\sup_{\pi>0}\frac{T-H(\pi)}{\pi}\right\rceil .\ }
+\]
+It may take multiple searches to find a fee. The final proof uses one fee, one table and one set of potentials.}
+
+\sub{Why no integer gap remains}
+Splitting cannot reduce the reward, since a table can repeat values. In fact $2B_k\ge B_{k-1}+B_{k+1}$. Let $u_0,\ldots,u_{k-1}$ and $v_0,\ldots,v_{k+1}$ be the endpoints of optimal partitions, each from 0 to $n$. Take the first $j$ with $u_j\ge v_{j+1}$. It exists and $u_{j-1}\le v_j<v_{j+1}\le u_j$. Replace the enclosing and enclosed edges by $(u_{j-1},v_{j+1}]$ and $(v_j,u_j]$ and exchange their remaining paths. Both new paths have $k$ edges. Page 4's anti-Monge inequality gives at least the old total reward.
+
+For any feasible $k$, $T-H(\pi)\le k\pi$. If $k_*>1$, take $\pi=B_{k_*}-B_{k_*-1}>0$. Concavity gives $H(\pi)=B_{k_*}-k_*\pi$, so the displayed fraction is strictly greater than $k_*-1$. For $k_*=1$ it tends to one as the fee tends to infinity.
+
+\note{Discrete concavity is classical. See \href{https://digital.library.unt.edu/ark:/67531/metadc1317498/}{Bein, Larmore and Park, 1992} and \arx{2611.37194}{Chi and Lian, Lemma 3.5}. Our interest is a verifiable inverse test on the recorded probabilities.}
+
+\topic{17}{A table that works and a proof one fewer fails}{TWO-SIDED CERTIFICATE}
+Use positive integer weights $w_i$ and $y_i$ obtained by clearing the binary denominators of the recorded source and candidate separately. Let $W=\sum w_i$ and $Y=\sum y_i$. Keep original pairings while sorting on $w$. With $s=\sum_{i<k\le j} w_k$ and $m=j-i$, the unnormalized quantities are
+\[
+  R(i,j)=s\ln(s/m),\qquad
+  T'=\sum_i w_i\ln(Wy_i/Y).
+\]
+This multiplies the comparison by $W$ and adds the same $W\ln W$ to each side. No source approximation or entropy continuity correction is needed.
+
+\sub{Verify proposals from any search}
+For each column $j$ the producer sends a predecessor $a_j<j$ and one common fee $\pi\ge0$. The verifier works with outward intervals. Starting at $P_0=0$, it computes
+\[
+ P_j=P_{a_j}+\underline R(a_j,j)-\pi,\qquad
+ e\ge\max_{i<j}\{0,P_i+R(i,j)-P_j-\pi\}.
+\]
+Following predecessors from $n$ to 0 gives a concrete $k$-run table worth at least $P_n+k\pi$. Every path of at most $k-1$ runs is worth at most $P_n+(k-1)(\pi+e)$, by telescoping. The exact sign test is
+\[
+ \boxed{\ P_n+(k-1)(\pi+e)<\underline T'\le\overline T'\le P_n+k\pi .\ }
+\]
+For one run there is no smaller positive table to exclude. If the candidate is uniform, a uniform witness verifies that equality directly.
+
+\sub{Bound every edge without listing them}
+The true scores $P_i+R(i,j)$ still satisfy the ordered maxima property. At a middle column compute enclosures over all eligible origins. Keep every origin whose upper endpoint reaches the largest lower endpoint. Left columns can safely exclude all origins past the last survivor. Right columns can exclude all origins before the first. This guards against false comparisons caused by rounded logarithms. The largest upper score minus $P_j+\pi$, maximized with zero and across columns, suffices for $e$.
+
+\note{With one surviving origin per column this uses $O(n\log n)$ comparisons. Ambiguities can make it slower. Even a poor proposal is safe since the verifier can decline to certify it.}
+
+\topic{18}{Rounding the verifier itself}{INTEGER IMPLEMENTATION}
+\textbf{Logarithms.} For $1\le a/b<2^{201}$ put $d=\lfloor\log_2(a/b)\rfloor$ and $x=a/(2^d b)$. With $M=2^{14}$ and $j=\lfloor Mx\rfloor$ set $z=(Mx-j)/(Mx+j)$. Then
+\[
+ \ln(a/b)=d\ln 2+\ln(j/M)
+     +2\left(z+\frac{z^3}3+\frac{z^5}5\right)+\eta ,
+\quad 0\le \eta\le\frac{2z^7}{7(1-z^2)} .
+\]
+Since $0\le z<2^{-15}$, the tail is less than one unit at scale $S=2^{88}$. Compute node logs and $\ln2$ by the 33-term procedure on page 6 at scale $2^{96}$ and discard eight bits. Each loses less than two units at scale $S$. Floor $z$, its square and subsequent odd powers at this latter scale. The square loses at most $1+2\cdot2^{-15}$ units. Subsequent powers lose less than two. Including both integer divisions and the factor two, 16 units cover the correction. A uniform guard of 512 units covers all terms including $d\ln 2$.
+
+\sub{How to check an entry}
+All arithmetic after loading the binary64 arrays and tree uses Python integers. Each edge loses at most $512s$ units. If $\widehat T'$ uses lower logs throughout, the subtraction of $\ln Y$ is the only term whose sign reverses. Use
+\[
+ \widehat T'-512W/S\le T'\le\widehat T'+1024W/S .
+\]
+The untrusted producer uses long double and a queue of active origins. The tree and fee are enough to audit the result without a compiler.
+
+\sub{A small truth test with no logarithms}
+On integer weights compare products $\prod_{I}(s_I/|I|)^{s_I}$ against $(W/Y)^W\prod_i y_i^{w_i}$ as exact fractions. We searched 132,960 partitions across 720 distinct-weight and 100 tied-weight problems. All 720 distinct-weight thresholds were certified. No returned threshold contradicted exact enumeration. There were also 4,824 direct checks on the logarithm enclosure.
+
+\note{See \file{inverse/exhaust.py}{exhaust.py} and \file{inverse/verify.py}{verify.py}. The small tests cover 2 to 10 entries. They exercise the verifier and the concavity argument separately from the floating-point producer.}

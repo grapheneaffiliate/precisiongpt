@@ -1,0 +1,29 @@
+\topic{16}{Two different ways to lose a comparison}{POST-PROTOCOL ANALYSIS}
+The 4,309-value synthetic example in note 05 was development data. A single 256-value palette can beat both preceding grouped encoders there. PGR4 reverses that comparison.
+
+\sub{A counterexample with distinct probabilities}
+Use the same 4,309 pseudorandom normal logits $z_i$ as in note 05 using generator seed 41771. Compare the softmax of these logits with the softmax after replacing the logits by $\operatorname{round}(20z_i)/20+z_i/2000$. This modification clusters the values while retaining 4,309 distinct probabilities. Both PGR4 records take 4,325 bytes.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Synthetic list & PGR4 decoded forward KL & Minimum palette size\\\midrule
+Original & $8.63189\cdot10^{-6}$ & 266\\
+Clustered & $4.00845\cdot10^{-6}$ & 105\\\bottomrule
+\end{tabular}
+\end{center}
+The table sizes use the inverse certificate from note 05 on the binary64 output. A single table may choose any centers for free. The lower bound rules out one fewer level and the upper witness supplies a feasible table. The test is deliberately adversarial. It neither replaces nor enters the 64 primary comparisons.
+
+
+\sub{The same test on all 64 held-out lists}
+For each list we found the \emph{least} number of free real centers needed to match the exact rational PGR4 loss. The normalized center table may be designed after seeing the complete vector. No cost is charged for storing or searching that table.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+& \multicolumn{3}{c}{Minimum number of centers} & Largest KL ratio\\
+\cmidrule(lr){2-4}Source & Low & Median & High & PGR4 / PGR2\\\midrule
+GPT-2, $32$ lists & 743 & 1,063 & 2,116 & $\le 0.716486$\\
+Qwen3, $32$ lists & 733 & 1,815.5 & 2,705 & $\le 0.774807$\\\bottomrule
+\end{tabular}
+\end{center}
+The inverse verifier first uses the source as its own target. If the packet loss multiplied by the common integer denominator lies in $[l,h]$, add $l$ to the lower feasibility margin for $K$ centers and subtract $h$ from the exclusion margin for $K-1$. All 64 adjusted feasibility margins are nonnegative and all 64 exclusion margins are positive. The saved candidates need no numerical optimizer to replay.
+
+\panel{The ratio column uses an upper log enclosure for the new packet divided by a positive lower enclosure for the previous packet. On \emph{every} list, both the rational law and the decoded binary64 values reduced KL by more than 20\% against the normalized binary64 PGR2 output. The control is a grouped packet here. A table-size threshold alone cannot rule out other structured codes.}
+

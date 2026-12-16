@@ -1,0 +1,93 @@
+{
+  "ledger": "2eca062037e61bbba7b901018b60cf5aec5aae5eb6994227c354ee5c1f7e5704",
+  "calibration_ids": [
+    2783,
+    871,
+    580,
+    3259,
+    2262,
+    1,
+    1444,
+    2158,
+    2384,
+    2392,
+    1696,
+    3071,
+    1611,
+    1941,
+    3442,
+    1268
+  ],
+  "examples": {
+    "Q3_K": {
+      "unit": "h.2.mlp.c_proj.weight",
+      "format": "Q3_K",
+      "bytes": 1013760,
+      "weight_sse": 507.6733975074774,
+      "weight_mse": 0.00021518003570025862,
+      "relative_sse": 0.02483232614125512,
+      "kl_mean": 0.0031098396487836233,
+      "kl_se": 0.0003549727745982166
+    },
+    "Q4_K": {
+      "unit": "h.2.mlp.c_proj.weight",
+      "format": "Q4_K",
+      "bytes": 1327104,
+      "weight_sse": 126.74303388433816,
+      "weight_mse": 5.372070053284461e-05,
+      "relative_sse": 0.006199506156911989,
+      "kl_mean": 0.0006369733225375159,
+      "kl_se": 6.598838717265675e-05
+    },
+    "Q5_K": {
+      "unit": "h.2.mlp.c_proj.weight",
+      "format": "Q5_K",
+      "bytes": 1622016,
+      "weight_sse": 31.43394595811867,
+      "weight_mse": 1.3323443077137701e-05,
+      "relative_sse": 0.0015375593871394335,
+      "kl_mean": 0.00024355339151935663,
+      "kl_se": 2.114485899069473e-05
+    },
+    "Q6_K": {
+      "unit": "h.2.mlp.c_proj.weight",
+      "format": "Q6_K",
+      "bytes": 1935360,
+      "weight_sse": 9.166958002374866,
+      "weight_mse": 3.885463291750957e-06,
+      "relative_sse": 0.000448392395496375,
+      "kl_mean": 0.00012978104751004032,
+      "kl_se": 1.3784793294988348e-05
+    },
+    "Q8_0": {
+      "unit": "h.2.mlp.c_proj.weight",
+      "format": "Q8_0",
+      "bytes": 2506752,
+      "weight_sse": 0.8260405536338762,
+      "weight_mse": 3.5012162680472316e-07,
+      "relative_sse": 4.040493067875835e-05,
+      "kl_mean": 2.2860439013535507e-05,
+      "kl_se": 2.727911911873201e-06
+    },
+    "Q4_0": {
+      "unit": "h.2.mlp.c_proj.weight",
+      "format": "Q4_0",
+      "bytes": 1327104,
+      "weight_sse": 190.8827371084583,
+      "weight_mse": 8.09066505891835e-05,
+      "relative_sse": 0.009336834283389613,
+      "kl_mean": 0.0014596611228223089,
+      "kl_se": 9.398671724804917e-05
+    }
+  },
+  "rises": {
+    "weight_mse": [],
+    "kl_mean": [
+      {
+        "name": "h.2.attn.c_attn.weight",
+        "step": "Q5_K to Q6_K",
+        "ratio": 1.164355626084047
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+PrecisionGPT 1.1.0   /   Optional paired CPU test   /   Windows and Linux x64
+
+FIRST RUN
+
+1. Extract this Meter ZIP and the matching CPU-x64 ZIP into writable
+   folders. Copy model.bin from CPU-x64 beside Meter.exe. Keep previous.xor
+   beside the program. The CPU-x64 ZIP is available at
+   https://github.com/grapheneaffiliate/precisiongpt/releases/tag/v1.1.0
+
+2. Use a quiet PC on AC with its power plan fixed. Save your work first.
+   Keep cooling unobstructed. If you see thermal throttling, stop with
+   Ctrl+C and investigate. No changes to drivers or permissions are needed
+   to run the timing test. Close other busy apps before a full comparison.
+
+3. On Windows open Meter.exe, type Q and press Enter. On Linux, open a
+   terminal in the extracted folder and run
+
+   chmod +x Meter-Linux
+   ./Meter-Linux --quick
+
+   A quick run tests two prompts. Each goes to both models. The program
+   verifies both byte counts and SHA-256 hashes. It reconstructs the older
+   compact model in memory. It never overwrites your model or older runs.
+
+4. Open Results.html in a recent browser. Choose runs.csv from the new
+   Results-... folder. Click Check results. No server, internet connection,
+   Python or account is needed. If there is no power reading, you will
+   see timing only. The two-pair check cannot support a performance claim.
+
+5. For the 24-pair timing test, open Meter.exe or ./Meter-Linux with no
+   arguments, type T and press Enter. Do not interact with the computer
+   during the run. X exits at the menu. Ctrl+C interrupts an active run.
+   The analyzer rejects a partial file. Use a new folder for each run.
+
+HARDWARE AND SAFETY
+
+Use a 64-bit Haswell-compatible CPU with AVX2, FMA, F16C, BMI, BMI2,
+POPCNT and LZCNT. No GPU is required. Linux needs compatible glibc,
+libstdc++ and libgcc. The desktop PC must have room for two resident
+models. A 64-bit i7-7700 supports the required instructions. These are
+unsigned research programs. Verify the ZIP hashes, follow local security
+policy and leave security warnings enabled. The Windows executable has
+been checked under Wine on Linux. Native Windows testing remains open.
+No utility in this folder installs a driver or starts a background service.
+
+OPTIONAL WINDOWS ENERGY ESTIMATE
+
+Use only if you already have a reliable CPU package power channel.
+Windows does not provide a direct energy reading to this program.
+
+* In HWiNFO Sensors locate CPU Package Power [W] under your processor.
+  Check that it varies with load and that thermal throttling is absent.
+  Use English headings. Set sensor polling and log sampling to 100 ms.
+  Log the readings to a fresh CSV. Avoid extra sensors if feasible.
+  The file must contain Date, Time and exactly one CPU Package Power [W].
+* Keep logging while you start Meter.exe, choose E and press Enter.
+  The 24-pair test repeats each phase eight times to improve coverage.
+  Stop logging a few seconds after the test finishes. Keep both files.
+* In Results.html select runs.csv, then the HWiNFO log. Choose the date
+  order used in the log and a defensible timing allowance in ms. The
+  initial 100 ms allowance is an assumption. Click Check results.
+* Use a single contiguous log under 64 MiB. Do not edit it in Excel.
+  Clocks, time zone and date format must agree. The analyzer rejects
+  excessive gaps, incomplete coverage and phases with fewer than three
+  complete intervals within the timing allowance. If windows are too
+  short use .\Meter.exe --pair compact --repeat 16 from PowerShell.
+* Interpret this only as a conditional estimate. Verify that the power
+  column is an interval average over the preceding interval and check
+  lag and polling yourself. The estimate prorates overlapping intervals.
+  The bounds count only wholly included intervals for the lower value
+  and every touched interval for the upper value. They assume nonnegative
+  power, exact interval energy and bounded timing error. They do not
+  include sensor bias. HWiNFO logs can include unrelated details about
+  your PC. Keep them private. The analyzer reads files locally.
+
+LINUX DIRECT PACKAGE COUNTER
+
+For a stronger measurement use a quiet, dedicated physical machine with
+an already readable Linux powercap package energy_uj counter. No software
+here grants access. Do not run the utility as root to bypass a restriction.
+Inspect the CPU and package layout with lscpu -e=CPU,CORE,SOCKET. Use
+four CPU numbers on different physical cores of the SAME socket. Check
+the sibling name and max_energy_range_uj files of the counter. The domain
+must be package-N for that socket. Set a conservative physical upper bound
+on package watts, covering turbo and transients. TDP alone will not do.
+If you have no trustworthy bound or counter, use timing only.
+
+Replace CPUS, PATH_TO_ENERGY_UJ and WATTS with the measured setup.
+
+taskset -c CPUS ./Meter-Linux --pair compact --energy-uj PATH_TO_ENERGY_UJ --max-watts WATTS
+
+Each phase must consume positive energy at or below the stated physical
+bound. The maximum possible increment must be under half the counter
+range. Counter resets or an incorrect power bound can invalidate a result.
+Verify independent background activity, core placement, frequency and
+cooling. Save the CPU model, kernel, affinity, power plan and conditions
+with your results. No sensor reading establishes process-only energy.
+
+COMPARISONS
+
+The default is compact. It compares the 1.0 fit to the 1.1 fit at exactly
+92,422,912 bytes each, using the same 1.1 implementation on both sides.
+The optional Models ZIP restores full files at 205,805,888 bytes each.
+Use its recovery instructions first. Pass their directory to --folder.
+For example, after recovering stock.bin and rows.bin run
+
+.\Meter.exe --pair row --folder "C:\path\to\restored-models"
+
+Use ./Meter-Linux on Linux. Add --out PATH for a new output directory
+whose parent exists. See --help for options. The denominator comes first.
+
+--pair compact       projected vs runtime_codes     CPU-x64 model.bin
+--pair row           stock vs rows                  full files
+--pair signed        stock vs signed                full files
+--pair allocation    stock vs mixed                 full files
+--pair granularity   matrix vs rows                 full files
+--pair switch        rows vs signed                 full files
+
+These are tests of quantized GPT-2 small. They cannot measure a BitNet
+optimization. No quality target follows from a timing or energy trace.
+
+WHAT COUNTS
+
+Four inference threads, batch one, both models resident, 64 input tokens,
+32 greedy output tokens even if an end marker appears. Three extra warmup
+prompts per model precede a full run. Prefill includes the first generated
+token. Cached decode generates the other 31. The rates divide all tokens
+by all seconds for the relevant phase. Direct energy is gross package
+energy. It includes other package activity and the measurement overhead.
+There is no idle subtraction. It excludes loading, tokenization, warmup
+and display. Separate power rails and wall-socket losses are outside the
+boundary. Divide the sum of both phase energies by 32 generated tokens
+or just the cached phase by 31. Never infer joules from speed alone.
+
+For one-repeat full panels require an upper 95% paired bootstrap limit
+below 0.95 for total package joules per generated token and an observed
+p95 request latency ratio at most 1.05. Prespecify the comparison, verify
+quality separately and replicate on another run. Twelve two-prompt
+blocks with opposite execution orders are resampled together 20,000
+times. Sampling intervals exclude systematic error. Multiple comparisons
+need multiplicity control. A CSV cannot prove the authenticity of a
+measurement. Repeated phases, HWiNFO estimates and quick checks are
+diagnostics only. They cannot pass the joint screen.
+
+REBUILD
+
+The source/portable directory holds the meter code. Merge the CPU-x64
+ZIP's source directory with this source directory. On x86-64 Linux follow
+source/BUILD.md from CPU-x64 to fetch and build the pinned GGML libraries.
+Start in source/ and use the same toolchains.
+
+bash portable/build.sh linux ..
+bash portable/build.sh windows ..
+python3 portable/assemble.py
+node portable/test_analysis.js
+
+The last line is an optional in-memory unit test. To regenerate previous.xor
+give assemble.py both complete compact model paths, old then new. Their
+hashes must match. The full benchmark kit also regenerates the prompt
+panel and both compact fits from source. See the licenses folder and
+https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11

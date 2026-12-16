@@ -1,0 +1,104 @@
+{
+  "arms": {
+    "teacher": {
+      "bytes": 497768768,
+      "sha256": "fe13cfe7e4584c1eeda01e435fbe5591642d6aae1cfe0d9d3a79587150634d5d",
+      "kl": 0.0,
+      "ppl": 97.87847574086065,
+      "rows_sha256": "37e4de71d8f9391d590f347bd56cf709ad57abc8d162b0aa9b18780b270c8ed4"
+    },
+    "stock": {
+      "bytes": 205805888,
+      "sha256": "972872627db7e412bd4f258cd4ddfaee01ae4e144bdabc933853e5d0aa58c4f7",
+      "kl": 0.07027585012159675,
+      "ppl": 103.22039683765105,
+      "rows_sha256": "048901d23b5daf27a46ddc9fd40a93100b42e1b5d7fb1738a3b66d8b591d1bec"
+    },
+    "bias": {
+      "bytes": 205805888,
+      "sha256": "258e1fe8675b6fcaa0bf4d66e7453ac7d79b69fb720459a0a5f86afb929a2459",
+      "kl": 0.07175845413990994,
+      "ppl": 103.25064543312982,
+      "rows_sha256": "47d247283ba38148bf5a9f2718ede32198dcc76102b6c57c6e4ade7a00d28916"
+    },
+    "feedback": {
+      "bytes": 205805888,
+      "sha256": "7f84da576abf72c25bdfff75cc30b625111aaff39f902c75ecb25174a0643617",
+      "kl": 0.020736272223176967,
+      "ppl": 99.66790740674345,
+      "rows_sha256": "92fe8c822d6d19c928d6d391ee6cbb50406a1c4dddcde6f465560b550afa64ba"
+    },
+    "feedback_bias": {
+      "bytes": 205805888,
+      "sha256": "711249257b32c6858359f4e9f51123a9d68d42c5a2e8da9f0f5b89f6ee133c1a",
+      "kl": 0.020622530794323,
+      "ppl": 99.84664411625447,
+      "rows_sha256": "f2e79f3df88b9056c67a63696f6a84bad4659e628360f179c3b45b583c730ef9"
+    },
+    "ideal": {
+      "bytes": 205805888,
+      "sha256": "6008697dd348b958be718e89131bade56d043451ef622a54b736c9b2e5690b33",
+      "kl": 0.0209438375472129,
+      "ppl": 98.85472561148977,
+      "rows_sha256": "3ba07c69e3d405d0782a0efee70a867e3ca37f65737666e237883ade6f3635da"
+    },
+    "operand": {
+      "bytes": 205805888,
+      "sha256": "4951a97328f493149b2d0569dc21b386dfffee0f5fc1378d08ccc6fcb480adb5",
+      "kl": 0.019599599862884134,
+      "ppl": 99.62680853710121,
+      "rows_sha256": "0fe1a378a97c507226757740e6401cbebd7d288759bc5651b6b8733dd48caee9"
+    },
+    "axis": {
+      "bytes": 205805888,
+      "sha256": "fd716b2d374b4e56f99833fd0b06b8443cbe1eb4a6d0dd670cd23614b480c339",
+      "kl": 0.01846134729946245,
+      "ppl": 98.78155716799442,
+      "rows_sha256": "9cd722eef1ced987c309b96655868cc392086c688e4831a4e5b94aa6b54df091"
+    },
+    "two": {
+      "bytes": 205805888,
+      "sha256": "743a110887b0f0fd8ae05d1f7ec6c9d000767ab29d1a8c58c0b10ac0e7165820",
+      "kl": 0.017834324774199755,
+      "ppl": 98.91986390279024,
+      "rows_sha256": "de859f70b2c69d219c469c70f53e8494094e6479f45c8bcc18ac080f4511adab"
+    },
+    "Kinitial": {
+      "bytes": 205805888,
+      "sha256": "ced317b92671a8c8028450992e6cfdc5a46699172075db1d6921556175aa9809",
+      "kl": 0.028316754284896866,
+      "ppl": 101.6250626317242,
+      "rows_sha256": "05c5942c83eb6ce8f5810cc8513909b75c68696157f2cba0017a62a694e06da1"
+    },
+    "Koperand": {
+      "bytes": 205805888,
+      "sha256": "3715a9849970d8c37d078adf648d788fa524fc345b9310f6ecd5b67b44d72f0e",
+      "kl": 0.016505990381856628,
+      "ppl": 98.84260148630196,
+      "rows_sha256": "2d89a2584409fc7f63eed99d54109d4045bb70a619bbd4e20420a74cd7b68bf3"
+    },
+    "mixed": {
+      "bytes": 205805888,
+      "sha256": "0f30ab569b2fe0614f1d9917769ac72d5c6cba5a06d65fbb086da9441c4b9e94",
+      "kl": 0.017795055185789214,
+      "ppl": 98.95294614955773,
+      "rows_sha256": "cc333f02b379b270723dc4f119da2d7b51dd66c83c24d69a92eb6f11bdc061cb"
+    },
+    "local": {
+      "bytes": 205805888,
+      "sha256": "0741105d5af3ce01757e29a46f0e51cfad5a47ac0a60fa205499fd13aa2527de",
+      "kl": 0.017877281389246595,
+      "ppl": 98.86464322065419,
+      "rows_sha256": "58519dcc9dec2efef10b15ac9c4e983f87304b181c34d028a857f107d01b1f34"
+    }
+  },
+  "protocol": {
+    "plan.txt": "33d153c963ffdba8751617d493684e3337ec01aa244c2fa41d24df59eb7e1e73",
+    "challenge.py": "0fa9a40c2f39d8ca894cbbb6196f04d75738060cc0fa008174ed612499c5a83f",
+    "statistics_paired.py": "38ffe6a29e3c80cddd3f38e54f981d1488d6e1b845a9e9c462e7b11c631be883",
+    "pairkern.hpp": "b3f95dd9fa3804e1dd1b52cea4a56597c6430379181a208cddffa8c20cef0212",
+    "paircodec.py": "44102a3eb34aef4ddddf6257a5662a4f748c4e5ee03a9445f3f3b4b857fdb760",
+    "pair_bind.cpp": "102e0dfdd0fb8b2e252047aaa47a6aada7061fbdc7f9a079d5301a9c65229687"
+  },
+  "threads": 4
+}

@@ -1,0 +1,2362 @@
+{
+  "plan": "33d153c963ffdba8751617d493684e3337ec01aa244c2fa41d24df59eb7e1e73",
+  "threads": 1,
+  "training": {
+    "h.0.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 267554,
+        "changed": 179374,
+        "ratio": 0.10137148201465607,
+        "rejected": 0,
+        "pred": 2.9625836951679334,
+        "delta": 2.9625837011828984
+      },
+      "operand": {
+        "flips": 267438,
+        "changed": 179261,
+        "ratio": 0.10130762308835983,
+        "rejected": 0,
+        "pred": 2.966070033108518,
+        "delta": 2.9660700324418965
+      },
+      "axis": {
+        "decrease": 0.3743336496035069,
+        "code_changes": 54255,
+        "scale_changes": 54409,
+        "reverted": 0,
+        "steps": 61127,
+        "axis_screens": 5386589,
+        "half_evaluations": 245564,
+        "pair_changes": 0,
+        "group_visits": 171710
+      },
+      "two": {
+        "decrease": 0.12560516632206764,
+        "code_changes": 36376,
+        "scale_changes": 52730,
+        "reverted": 0,
+        "steps": 35308,
+        "axis_screens": 4617222,
+        "half_evaluations": 185567,
+        "pair_changes": 6193,
+        "group_visits": 145896
+      },
+      "Koperand": {
+        "flips": 202071,
+        "changed": 132614,
+        "ratio": 0.07494551688432693,
+        "rejected": 0,
+        "pred": 1.5946102181865247,
+        "delta": 1.5946102221867453
+      }
+    },
+    "h.0.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 129102,
+        "changed": 88617,
+        "ratio": 0.1502431184053421,
+        "rejected": 0,
+        "pred": 0.7196971700120777,
+        "delta": 0.719697170682704
+      },
+      "operand": {
+        "flips": 129223,
+        "changed": 88760,
+        "ratio": 0.1504855751991272,
+        "rejected": 0,
+        "pred": 0.7218254660890585,
+        "delta": 0.72182546229396
+      },
+      "axis": {
+        "decrease": 0.04465218255906623,
+        "code_changes": 23072,
+        "scale_changes": 18052,
+        "reverted": 0,
+        "steps": 26214,
+        "axis_screens": 1958932,
+        "half_evaluations": 98498,
+        "pair_changes": 0,
+        "group_visits": 63012
+      },
+      "two": {
+        "decrease": 0.017837984038475446,
+        "code_changes": 17246,
+        "scale_changes": 17607,
+        "reverted": 0,
+        "steps": 17449,
+        "axis_screens": 1707815,
+        "half_evaluations": 75784,
+        "pair_changes": 2883,
+        "group_visits": 54273
+      },
+      "Koperand": {
+        "flips": 106912,
+        "changed": 72963,
+        "ratio": 0.1237030029296875,
+        "rejected": 0,
+        "pred": 0.36801671244375855,
+        "delta": 0.3680167187037139
+      }
+    },
+    "h.0.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 397392,
+        "changed": 276635,
+        "ratio": 0.11725319921970367,
+        "rejected": 0,
+        "pred": 3.0565530272523276,
+        "delta": 3.056553024760525
+      },
+      "operand": {
+        "flips": 396496,
+        "changed": 276291,
+        "ratio": 0.11710739135742188,
+        "rejected": 0,
+        "pred": 3.0582575036458874,
+        "delta": 3.0582574949535046
+      },
+      "axis": {
+        "decrease": 0.27932741349939877,
+        "code_changes": 61267,
+        "scale_changes": 72484,
+        "reverted": 0,
+        "steps": 68515,
+        "axis_screens": 6789955,
+        "half_evaluations": 297548,
+        "pair_changes": 0,
+        "group_visits": 215932
+      },
+      "two": {
+        "decrease": 0.08358441283436605,
+        "code_changes": 34832,
+        "scale_changes": 70111,
+        "reverted": 0,
+        "steps": 34917,
+        "axis_screens": 5780532,
+        "half_evaluations": 221328,
+        "pair_changes": 3817,
+        "group_visits": 182362
+      },
+      "Koperand": {
+        "flips": 315341,
+        "changed": 216724,
+        "ratio": 0.0918596088886261,
+        "rejected": 0,
+        "pred": 1.6331088239858358,
+        "delta": 1.6331088274231242
+      }
+    },
+    "h.0.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 530326,
+        "changed": 382486,
+        "ratio": 0.16211870312690735,
+        "rejected": 0,
+        "pred": 3.4446127451643855,
+        "delta": 3.4446127750980313
+      },
+      "operand": {
+        "flips": 530795,
+        "changed": 383853,
+        "ratio": 0.16269810497760773,
+        "rejected": 0,
+        "pred": 3.4541018181489846,
+        "delta": 3.454101806159456
+      },
+      "axis": {
+        "decrease": 0.19798896717306044,
+        "code_changes": 82513,
+        "scale_changes": 72321,
+        "reverted": 0,
+        "steps": 104130,
+        "axis_screens": 7842557,
+        "half_evaluations": 420641,
+        "pair_changes": 0,
+        "group_visits": 251382
+      },
+      "two": {
+        "decrease": 0.05898088165355514,
+        "code_changes": 50807,
+        "scale_changes": 70193,
+        "reverted": 0,
+        "steps": 60959,
+        "axis_screens": 6559905,
+        "half_evaluations": 310241,
+        "pair_changes": 3085,
+        "group_visits": 208309
+      },
+      "Koperand": {
+        "flips": 434597,
+        "changed": 313954,
+        "ratio": 0.13307105004787445,
+        "rejected": 0,
+        "pred": 1.694310445446916,
+        "delta": 1.6943104341387465
+      }
+    },
+    "h.1.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 344492,
+        "changed": 245833,
+        "ratio": 0.13893014192581177,
+        "rejected": 0,
+        "pred": 2.4146985532835075,
+        "delta": 2.414698553146183
+      },
+      "operand": {
+        "flips": 345144,
+        "changed": 246572,
+        "ratio": 0.13934777677059174,
+        "rejected": 0,
+        "pred": 2.4179265586127805,
+        "delta": 2.4179265617233927
+      },
+      "axis": {
+        "decrease": 0.17097377112938056,
+        "code_changes": 49474,
+        "scale_changes": 54253,
+        "reverted": 0,
+        "steps": 55841,
+        "axis_screens": 5226059,
+        "half_evaluations": 233441,
+        "pair_changes": 0,
+        "group_visits": 166389
+      },
+      "two": {
+        "decrease": 0.05001907173545558,
+        "code_changes": 26946,
+        "scale_changes": 52651,
+        "reverted": 0,
+        "steps": 28195,
+        "axis_screens": 4395408,
+        "half_evaluations": 170499,
+        "pair_changes": 2096,
+        "group_visits": 138776
+      },
+      "Koperand": {
+        "flips": 273308,
+        "changed": 193291,
+        "ratio": 0.10923653841018677,
+        "rejected": 0,
+        "pred": 1.119543145015191,
+        "delta": 1.119543143070175
+      }
+    },
+    "h.1.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 143522,
+        "changed": 101194,
+        "ratio": 0.1715664267539978,
+        "rejected": 0,
+        "pred": 0.7637679636779443,
+        "delta": 0.7637679605654355
+      },
+      "operand": {
+        "flips": 144423,
+        "changed": 101158,
+        "ratio": 0.1715053915977478,
+        "rejected": 0,
+        "pred": 0.7662578387079044,
+        "delta": 0.7662578434309064
+      },
+      "axis": {
+        "decrease": 0.0546253448444384,
+        "code_changes": 32658,
+        "scale_changes": 18070,
+        "reverted": 0,
+        "steps": 39164,
+        "axis_screens": 2270854,
+        "half_evaluations": 141527,
+        "pair_changes": 0,
+        "group_visits": 75342
+      },
+      "two": {
+        "decrease": 0.01945650470857504,
+        "code_changes": 25009,
+        "scale_changes": 17465,
+        "reverted": 0,
+        "steps": 27794,
+        "axis_screens": 1985982,
+        "half_evaluations": 104582,
+        "pair_changes": 4010,
+        "group_visits": 64241
+      },
+      "Koperand": {
+        "flips": 130600,
+        "changed": 91287,
+        "ratio": 0.1547698974609375,
+        "rejected": 0,
+        "pred": 0.4222482887338995,
+        "delta": 0.4222482830447671
+      }
+    },
+    "h.1.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 423235,
+        "changed": 300976,
+        "ratio": 0.1275702565908432,
+        "rejected": 0,
+        "pred": 3.3570263235403033,
+        "delta": 3.3570263250133037
+      },
+      "operand": {
+        "flips": 424299,
+        "changed": 301353,
+        "ratio": 0.12773005664348602,
+        "rejected": 0,
+        "pred": 3.359600434118391,
+        "delta": 3.3596004293330686
+      },
+      "axis": {
+        "decrease": 0.26381352830297705,
+        "code_changes": 64232,
+        "scale_changes": 72414,
+        "reverted": 0,
+        "steps": 72332,
+        "axis_screens": 6907459,
+        "half_evaluations": 305603,
+        "pair_changes": 0,
+        "group_visits": 219763
+      },
+      "two": {
+        "decrease": 0.07903232933592715,
+        "code_changes": 36442,
+        "scale_changes": 70395,
+        "reverted": 0,
+        "steps": 37683,
+        "axis_screens": 5864134,
+        "half_evaluations": 226932,
+        "pair_changes": 2979,
+        "group_visits": 185129
+      },
+      "Koperand": {
+        "flips": 327465,
+        "changed": 229796,
+        "ratio": 0.0974002406001091,
+        "rejected": 0,
+        "pred": 1.4315060688055663,
+        "delta": 1.4315060722865771
+      }
+    },
+    "h.1.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 448605,
+        "changed": 331523,
+        "ratio": 0.14051777124404907,
+        "rejected": 0,
+        "pred": 2.3574999002580213,
+        "delta": 2.357499921318399
+      },
+      "operand": {
+        "flips": 451451,
+        "changed": 332589,
+        "ratio": 0.14096958935260773,
+        "rejected": 0,
+        "pred": 2.359941950971866,
+        "delta": 2.3599419808346793
+      },
+      "axis": {
+        "decrease": 0.14454650226782367,
+        "code_changes": 79295,
+        "scale_changes": 72430,
+        "reverted": 0,
+        "steps": 100270,
+        "axis_screens": 7710315,
+        "half_evaluations": 393320,
+        "pair_changes": 0,
+        "group_visits": 247308
+      },
+      "two": {
+        "decrease": 0.04246095248890846,
+        "code_changes": 49396,
+        "scale_changes": 70788,
+        "reverted": 0,
+        "steps": 58708,
+        "axis_screens": 6490179,
+        "half_evaluations": 285464,
+        "pair_changes": 4588,
+        "group_visits": 205977
+      },
+      "Koperand": {
+        "flips": 371335,
+        "changed": 271785,
+        "ratio": 0.11519750207662582,
+        "rejected": 0,
+        "pred": 1.0872612162471387,
+        "delta": 1.0872612160018997
+      }
+    },
+    "h.2.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 346663,
+        "changed": 245451,
+        "ratio": 0.1387142539024353,
+        "rejected": 0,
+        "pred": 5.408245264940393,
+        "delta": 5.408245267206142
+      },
+      "operand": {
+        "flips": 348401,
+        "changed": 246452,
+        "ratio": 0.13927996158599854,
+        "rejected": 0,
+        "pred": 5.431842409287801,
+        "delta": 5.431842425192276
+      },
+      "axis": {
+        "decrease": 0.3252617600318397,
+        "code_changes": 53468,
+        "scale_changes": 54288,
+        "reverted": 0,
+        "steps": 60141,
+        "axis_screens": 5346557,
+        "half_evaluations": 244699,
+        "pair_changes": 0,
+        "group_visits": 170614
+      },
+      "two": {
+        "decrease": 0.10211223804452071,
+        "code_changes": 30560,
+        "scale_changes": 52826,
+        "reverted": 0,
+        "steps": 31874,
+        "axis_screens": 4503419,
+        "half_evaluations": 179060,
+        "pair_changes": 2434,
+        "group_visits": 142426
+      },
+      "Koperand": {
+        "flips": 287803,
+        "changed": 203123,
+        "ratio": 0.11479300260543823,
+        "rejected": 0,
+        "pred": 2.0780729130061406,
+        "delta": 2.0780729169512058
+      }
+    },
+    "h.2.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 120602,
+        "changed": 84014,
+        "ratio": 0.1424390971660614,
+        "rejected": 0,
+        "pred": 0.4793059535045656,
+        "delta": 0.47930595496865896
+      },
+      "operand": {
+        "flips": 120400,
+        "changed": 83807,
+        "ratio": 0.1420881450176239,
+        "rejected": 0,
+        "pred": 0.4801540329841019,
+        "delta": 0.48015402936070467
+      },
+      "axis": {
+        "decrease": 0.035608125906497146,
+        "code_changes": 21969,
+        "scale_changes": 18076,
+        "reverted": 0,
+        "steps": 24501,
+        "axis_screens": 1876581,
+        "half_evaluations": 99172,
+        "pair_changes": 0,
+        "group_visits": 61038
+      },
+      "two": {
+        "decrease": 0.011136214408224293,
+        "code_changes": 14505,
+        "scale_changes": 17292,
+        "reverted": 0,
+        "steps": 15411,
+        "axis_screens": 1629070,
+        "half_evaluations": 73739,
+        "pair_changes": 1785,
+        "group_visits": 52089
+      },
+      "Koperand": {
+        "flips": 105530,
+        "changed": 73318,
+        "ratio": 0.1243048757314682,
+        "rejected": 0,
+        "pred": 0.25482428086477993,
+        "delta": 0.2548242829533285
+      }
+    },
+    "h.2.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 445522,
+        "changed": 307913,
+        "ratio": 0.13051053881645203,
+        "rejected": 0,
+        "pred": 7.0428035521880865,
+        "delta": 7.042803570986363
+      },
+      "operand": {
+        "flips": 443960,
+        "changed": 307718,
+        "ratio": 0.13042789697647095,
+        "rejected": 0,
+        "pred": 7.073954545766968,
+        "delta": 7.073954589924627
+      },
+      "axis": {
+        "decrease": 0.6029162552827769,
+        "code_changes": 73245,
+        "scale_changes": 72448,
+        "reverted": 0,
+        "steps": 84230,
+        "axis_screens": 7268325,
+        "half_evaluations": 333727,
+        "pair_changes": 0,
+        "group_visits": 231667
+      },
+      "two": {
+        "decrease": 0.19201425580186768,
+        "code_changes": 43995,
+        "scale_changes": 70400,
+        "reverted": 0,
+        "steps": 46834,
+        "axis_screens": 6145702,
+        "half_evaluations": 247276,
+        "pair_changes": 3923,
+        "group_visits": 194285
+      },
+      "Koperand": {
+        "flips": 323145,
+        "changed": 224356,
+        "ratio": 0.0950944721698761,
+        "rejected": 0,
+        "pred": 2.8028580941048498,
+        "delta": 2.802858096457828
+      }
+    },
+    "h.2.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 454292,
+        "changed": 330808,
+        "ratio": 0.1402147114276886,
+        "rejected": 0,
+        "pred": 7.124905059916654,
+        "delta": 7.124905132110511
+      },
+      "operand": {
+        "flips": 456980,
+        "changed": 331555,
+        "ratio": 0.14053133130073547,
+        "rejected": 0,
+        "pred": 7.194763235668473,
+        "delta": 7.194763425461591
+      },
+      "axis": {
+        "decrease": 0.48715032329447794,
+        "code_changes": 111019,
+        "scale_changes": 72588,
+        "reverted": 0,
+        "steps": 137716,
+        "axis_screens": 8710895,
+        "half_evaluations": 492235,
+        "pair_changes": 0,
+        "group_visits": 283942
+      },
+      "two": {
+        "decrease": 0.15006864471188844,
+        "code_changes": 72453,
+        "scale_changes": 71191,
+        "reverted": 0,
+        "steps": 87120,
+        "axis_screens": 7308252,
+        "half_evaluations": 350732,
+        "pair_changes": 4290,
+        "group_visits": 234251
+      },
+      "Koperand": {
+        "flips": 373334,
+        "changed": 268840,
+        "ratio": 0.1139492467045784,
+        "rejected": 0,
+        "pred": 1.538172194125139,
+        "delta": 1.5381721903780656
+      }
+    },
+    "h.3.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 338616,
+        "changed": 232656,
+        "ratio": 0.1314832866191864,
+        "rejected": 0,
+        "pred": 6.109204952589966,
+        "delta": 6.10920498671058
+      },
+      "operand": {
+        "flips": 341509,
+        "changed": 234743,
+        "ratio": 0.13266274333000183,
+        "rejected": 0,
+        "pred": 6.13729144507094,
+        "delta": 6.1372914554613205
+      },
+      "axis": {
+        "decrease": 0.49752717351288767,
+        "code_changes": 51219,
+        "scale_changes": 54224,
+        "reverted": 0,
+        "steps": 58711,
+        "axis_screens": 5316357,
+        "half_evaluations": 239760,
+        "pair_changes": 0,
+        "group_visits": 169278
+      },
+      "two": {
+        "decrease": 0.14997144873875684,
+        "code_changes": 28626,
+        "scale_changes": 52582,
+        "reverted": 0,
+        "steps": 30472,
+        "axis_screens": 4466691,
+        "half_evaluations": 175208,
+        "pair_changes": 2304,
+        "group_visits": 141058
+      },
+      "Koperand": {
+        "flips": 258506,
+        "changed": 178857,
+        "ratio": 0.1010793074965477,
+        "rejected": 0,
+        "pred": 2.599003948360288,
+        "delta": 2.599003950385995
+      }
+    },
+    "h.3.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 94403,
+        "changed": 62701,
+        "ratio": 0.1063045933842659,
+        "rejected": 0,
+        "pred": 0.3913402088717504,
+        "delta": 0.39134020533679426
+      },
+      "operand": {
+        "flips": 94888,
+        "changed": 62979,
+        "ratio": 0.1067759171128273,
+        "rejected": 0,
+        "pred": 0.39279315569214285,
+        "delta": 0.39279315418440486
+      },
+      "axis": {
+        "decrease": 0.04340708934489468,
+        "code_changes": 15480,
+        "scale_changes": 18077,
+        "reverted": 0,
+        "steps": 17269,
+        "axis_screens": 1702647,
+        "half_evaluations": 74718,
+        "pair_changes": 0,
+        "group_visits": 54129
+      },
+      "two": {
+        "decrease": 0.014012103687715886,
+        "code_changes": 10274,
+        "scale_changes": 17576,
+        "reverted": 0,
+        "steps": 9783,
+        "axis_screens": 1479108,
+        "half_evaluations": 57519,
+        "pair_changes": 1686,
+        "group_visits": 46645
+      },
+      "Koperand": {
+        "flips": 77376,
+        "changed": 50667,
+        "ratio": 0.0859018936753273,
+        "rejected": 0,
+        "pred": 0.24781457424090833,
+        "delta": 0.24781457538596355
+      }
+    },
+    "h.3.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 403354,
+        "changed": 280222,
+        "ratio": 0.11877356469631195,
+        "rejected": 0,
+        "pred": 5.4927536607832534,
+        "delta": 5.492753672193256
+      },
+      "operand": {
+        "flips": 403752,
+        "changed": 280455,
+        "ratio": 0.11887232214212418,
+        "rejected": 0,
+        "pred": 5.509505000503719,
+        "delta": 5.509504989746262
+      },
+      "axis": {
+        "decrease": 0.5356996606326472,
+        "code_changes": 64355,
+        "scale_changes": 72475,
+        "reverted": 0,
+        "steps": 74561,
+        "axis_screens": 6976046,
+        "half_evaluations": 326312,
+        "pair_changes": 0,
+        "group_visits": 222002
+      },
+      "two": {
+        "decrease": 0.15116689061468616,
+        "code_changes": 36730,
+        "scale_changes": 69968,
+        "reverted": 0,
+        "steps": 39610,
+        "axis_screens": 5921291,
+        "half_evaluations": 241959,
+        "pair_changes": 2830,
+        "group_visits": 187060
+      },
+      "Koperand": {
+        "flips": 304885,
+        "changed": 208449,
+        "ratio": 0.08835220336914062,
+        "rejected": 0,
+        "pred": 2.712016402559305,
+        "delta": 2.712016395422533
+      }
+    },
+    "h.3.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 449235,
+        "changed": 320691,
+        "ratio": 0.13592655956745148,
+        "rejected": 0,
+        "pred": 2.0216618831590663,
+        "delta": 2.021661888350752
+      },
+      "operand": {
+        "flips": 451608,
+        "changed": 322268,
+        "ratio": 0.1365949809551239,
+        "rejected": 0,
+        "pred": 2.0309153851871042,
+        "delta": 2.0309153951059313
+      },
+      "axis": {
+        "decrease": 0.1506008586884424,
+        "code_changes": 68406,
+        "scale_changes": 72523,
+        "reverted": 0,
+        "steps": 81275,
+        "axis_screens": 7173935,
+        "half_evaluations": 327737,
+        "pair_changes": 0,
+        "group_visits": 228666
+      },
+      "two": {
+        "decrease": 0.04088270774343216,
+        "code_changes": 35714,
+        "scale_changes": 70416,
+        "reverted": 0,
+        "steps": 40554,
+        "axis_screens": 5948921,
+        "half_evaluations": 234314,
+        "pair_changes": 1144,
+        "group_visits": 188002
+      },
+      "Koperand": {
+        "flips": 353979,
+        "changed": 250216,
+        "ratio": 0.1060553640127182,
+        "rejected": 0,
+        "pred": 0.9949031140101199,
+        "delta": 0.9949031082095336
+      }
+    },
+    "h.4.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 309592,
+        "changed": 211301,
+        "ratio": 0.11941471695899963,
+        "rejected": 0,
+        "pred": 6.7873517812114175,
+        "delta": 6.787351787334806
+      },
+      "operand": {
+        "flips": 310870,
+        "changed": 212250,
+        "ratio": 0.1199510395526886,
+        "rejected": 0,
+        "pred": 6.812472086949173,
+        "delta": 6.812472097249765
+      },
+      "axis": {
+        "decrease": 0.637033604083873,
+        "code_changes": 46977,
+        "scale_changes": 54269,
+        "reverted": 0,
+        "steps": 52385,
+        "axis_screens": 5127842,
+        "half_evaluations": 224119,
+        "pair_changes": 0,
+        "group_visits": 162971
+      },
+      "two": {
+        "decrease": 0.18733237595134836,
+        "code_changes": 25500,
+        "scale_changes": 52543,
+        "reverted": 0,
+        "steps": 26290,
+        "axis_screens": 4339854,
+        "half_evaluations": 165632,
+        "pair_changes": 2015,
+        "group_visits": 136881
+      },
+      "Koperand": {
+        "flips": 234857,
+        "changed": 159169,
+        "ratio": 0.08995281904935837,
+        "rejected": 0,
+        "pred": 3.2384742241895177,
+        "delta": 3.238474226840544
+      }
+    },
+    "h.4.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 96494,
+        "changed": 65303,
+        "ratio": 0.1107160747051239,
+        "rejected": 0,
+        "pred": 0.5440701842497135,
+        "delta": 0.5440701858020457
+      },
+      "operand": {
+        "flips": 96175,
+        "changed": 65532,
+        "ratio": 0.1111043319106102,
+        "rejected": 0,
+        "pred": 0.5455304677156985,
+        "delta": 0.5455304673350716
+      },
+      "axis": {
+        "decrease": 0.050710009525506035,
+        "code_changes": 16175,
+        "scale_changes": 18066,
+        "reverted": 0,
+        "steps": 18297,
+        "axis_screens": 1732592,
+        "half_evaluations": 77443,
+        "pair_changes": 0,
+        "group_visits": 55155
+      },
+      "two": {
+        "decrease": 0.015572595147254049,
+        "code_changes": 10830,
+        "scale_changes": 17498,
+        "reverted": 0,
+        "steps": 10443,
+        "axis_screens": 1499221,
+        "half_evaluations": 59055,
+        "pair_changes": 1738,
+        "group_visits": 47305
+      },
+      "Koperand": {
+        "flips": 77724,
+        "changed": 52071,
+        "ratio": 0.0882822647690773,
+        "rejected": 0,
+        "pred": 0.34945880971721077,
+        "delta": 0.3494588058555825
+      }
+    },
+    "h.4.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 388456,
+        "changed": 266773,
+        "ratio": 0.11307314038276672,
+        "rejected": 0,
+        "pred": 4.818885230957621,
+        "delta": 4.818885214502686
+      },
+      "operand": {
+        "flips": 388514,
+        "changed": 266900,
+        "ratio": 0.1131269633769989,
+        "rejected": 0,
+        "pred": 4.829590445739773,
+        "delta": 4.829590453814239
+      },
+      "axis": {
+        "decrease": 0.4865323053483186,
+        "code_changes": 61176,
+        "scale_changes": 72436,
+        "reverted": 0,
+        "steps": 68340,
+        "axis_screens": 6790843,
+        "half_evaluations": 295265,
+        "pair_changes": 0,
+        "group_visits": 215781
+      },
+      "two": {
+        "decrease": 0.14182500981632,
+        "code_changes": 34086,
+        "scale_changes": 69884,
+        "reverted": 0,
+        "steps": 35085,
+        "axis_screens": 5785915,
+        "half_evaluations": 220961,
+        "pair_changes": 2756,
+        "group_visits": 182538
+      },
+      "Koperand": {
+        "flips": 294124,
+        "changed": 198642,
+        "ratio": 0.08419545739889145,
+        "rejected": 0,
+        "pred": 2.3312822726684166,
+        "delta": 2.3312822696793902
+      }
+    },
+    "h.4.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 435394,
+        "changed": 310162,
+        "ratio": 0.13146379590034485,
+        "rejected": 0,
+        "pred": 2.028649087179495,
+        "delta": 2.028649101545216
+      },
+      "operand": {
+        "flips": 437071,
+        "changed": 311518,
+        "ratio": 0.13203853368759155,
+        "rejected": 0,
+        "pred": 2.033923774625876,
+        "delta": 2.0339237789823144
+      },
+      "axis": {
+        "decrease": 0.16404306016443151,
+        "code_changes": 69124,
+        "scale_changes": 72507,
+        "reverted": 0,
+        "steps": 82859,
+        "axis_screens": 7213114,
+        "half_evaluations": 335743,
+        "pair_changes": 0,
+        "group_visits": 230176
+      },
+      "two": {
+        "decrease": 0.0435601722624136,
+        "code_changes": 36433,
+        "scale_changes": 70497,
+        "reverted": 0,
+        "steps": 41965,
+        "axis_screens": 5991361,
+        "half_evaluations": 239538,
+        "pair_changes": 1648,
+        "group_visits": 189385
+      },
+      "Koperand": {
+        "flips": 345233,
+        "changed": 243111,
+        "ratio": 0.10304387658834457,
+        "rejected": 0,
+        "pred": 1.0237764043193094,
+        "delta": 1.0237764063412564
+      }
+    },
+    "h.5.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 291006,
+        "changed": 200498,
+        "ratio": 0.11330951005220413,
+        "rejected": 0,
+        "pred": 6.720769275883581,
+        "delta": 6.720769256355796
+      },
+      "operand": {
+        "flips": 291926,
+        "changed": 200934,
+        "ratio": 0.113555908203125,
+        "rejected": 0,
+        "pred": 6.744007025076926,
+        "delta": 6.744007014187666
+      },
+      "axis": {
+        "decrease": 0.6654703464376778,
+        "code_changes": 43921,
+        "scale_changes": 54356,
+        "reverted": 0,
+        "steps": 49050,
+        "axis_screens": 5027264,
+        "half_evaluations": 216381,
+        "pair_changes": 0,
+        "group_visits": 159634
+      },
+      "two": {
+        "decrease": 0.19576866656996927,
+        "code_changes": 24463,
+        "scale_changes": 52528,
+        "reverted": 0,
+        "steps": 25134,
+        "axis_screens": 4304035,
+        "half_evaluations": 163150,
+        "pair_changes": 2015,
+        "group_visits": 135725
+      },
+      "Koperand": {
+        "flips": 226532,
+        "changed": 153297,
+        "ratio": 0.0866343155503273,
+        "rejected": 0,
+        "pred": 3.5165568022991636,
+        "delta": 3.516556801358279
+      }
+    },
+    "h.5.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 93170,
+        "changed": 63322,
+        "ratio": 0.1073574498295784,
+        "rejected": 0,
+        "pred": 0.5718354789420119,
+        "delta": 0.5718354788533143
+      },
+      "operand": {
+        "flips": 93633,
+        "changed": 63632,
+        "ratio": 0.1078830286860466,
+        "rejected": 0,
+        "pred": 0.5751012059622167,
+        "delta": 0.5751012018544315
+      },
+      "axis": {
+        "decrease": 0.06017213075348583,
+        "code_changes": 16821,
+        "scale_changes": 18106,
+        "reverted": 0,
+        "steps": 18895,
+        "axis_screens": 1750447,
+        "half_evaluations": 78644,
+        "pair_changes": 0,
+        "group_visits": 55749
+      },
+      "two": {
+        "decrease": 0.022668991457871882,
+        "code_changes": 12940,
+        "scale_changes": 17529,
+        "reverted": 0,
+        "steps": 12264,
+        "axis_screens": 1554279,
+        "half_evaluations": 63159,
+        "pair_changes": 2449,
+        "group_visits": 49114
+      },
+      "Koperand": {
+        "flips": 75447,
+        "changed": 50511,
+        "ratio": 0.0856374129652977,
+        "rejected": 0,
+        "pred": 0.31709252462877957,
+        "delta": 0.3170925246367997
+      }
+    },
+    "h.5.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 385780,
+        "changed": 263685,
+        "ratio": 0.11176427453756332,
+        "rejected": 0,
+        "pred": 5.236421144057589,
+        "delta": 5.236421145250647
+      },
+      "operand": {
+        "flips": 387178,
+        "changed": 264886,
+        "ratio": 0.11227332055568695,
+        "rejected": 0,
+        "pred": 5.250701768755906,
+        "delta": 5.250701771954333
+      },
+      "axis": {
+        "decrease": 0.5495347719777584,
+        "code_changes": 62875,
+        "scale_changes": 72480,
+        "reverted": 0,
+        "steps": 70873,
+        "axis_screens": 6868564,
+        "half_evaluations": 300930,
+        "pair_changes": 0,
+        "group_visits": 218320
+      },
+      "two": {
+        "decrease": 0.15505617519051557,
+        "code_changes": 34465,
+        "scale_changes": 70007,
+        "reverted": 0,
+        "steps": 35720,
+        "axis_screens": 5805040,
+        "half_evaluations": 222338,
+        "pair_changes": 2673,
+        "group_visits": 183172
+      },
+      "Koperand": {
+        "flips": 289515,
+        "changed": 194550,
+        "ratio": 0.08246103674173355,
+        "rejected": 0,
+        "pred": 2.4670678993259894,
+        "delta": 2.467067900537571
+      }
+    },
+    "h.5.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 423727,
+        "changed": 304200,
+        "ratio": 0.128936767578125,
+        "rejected": 0,
+        "pred": 2.5499825309506186,
+        "delta": 2.549982514046736
+      },
+      "operand": {
+        "flips": 426091,
+        "changed": 306127,
+        "ratio": 0.12975353002548218,
+        "rejected": 0,
+        "pred": 2.5574100785602787,
+        "delta": 2.5574100859845146
+      },
+      "axis": {
+        "decrease": 0.20705041607589336,
+        "code_changes": 66520,
+        "scale_changes": 72528,
+        "reverted": 0,
+        "steps": 79076,
+        "axis_screens": 7113556,
+        "half_evaluations": 321084,
+        "pair_changes": 0,
+        "group_visits": 226514
+      },
+      "two": {
+        "decrease": 0.05536012639476302,
+        "code_changes": 36005,
+        "scale_changes": 70643,
+        "reverted": 0,
+        "steps": 39977,
+        "axis_screens": 5934271,
+        "half_evaluations": 232008,
+        "pair_changes": 1876,
+        "group_visits": 187431
+      },
+      "Koperand": {
+        "flips": 332330,
+        "changed": 236855,
+        "ratio": 0.10039223730564117,
+        "rejected": 0,
+        "pred": 1.3051916285615797,
+        "delta": 1.3051916240095673
+      }
+    },
+    "h.6.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 291531,
+        "changed": 197080,
+        "ratio": 0.11137785762548447,
+        "rejected": 0,
+        "pred": 5.810886318424659,
+        "delta": 5.810886332102503
+      },
+      "operand": {
+        "flips": 291377,
+        "changed": 197661,
+        "ratio": 0.1117062047123909,
+        "rejected": 0,
+        "pred": 5.814739519715358,
+        "delta": 5.814739544478984
+      },
+      "axis": {
+        "decrease": 0.6251320807319929,
+        "code_changes": 45307,
+        "scale_changes": 54305,
+        "reverted": 0,
+        "steps": 50771,
+        "axis_screens": 5078787,
+        "half_evaluations": 220223,
+        "pair_changes": 0,
+        "group_visits": 161351
+      },
+      "two": {
+        "decrease": 0.17417387050531685,
+        "code_changes": 24626,
+        "scale_changes": 52461,
+        "reverted": 0,
+        "steps": 25158,
+        "axis_screens": 4304761,
+        "half_evaluations": 163142,
+        "pair_changes": 2010,
+        "group_visits": 135749
+      },
+      "Koperand": {
+        "flips": 221458,
+        "changed": 148238,
+        "ratio": 0.08377527445554733,
+        "rejected": 0,
+        "pred": 3.0620114163512726,
+        "delta": 3.062011412700044
+      }
+    },
+    "h.6.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 100059,
+        "changed": 66037,
+        "ratio": 0.1119605153799057,
+        "rejected": 0,
+        "pred": 0.7037246544170277,
+        "delta": 0.7037246514213629
+      },
+      "operand": {
+        "flips": 100640,
+        "changed": 66033,
+        "ratio": 0.1119537353515625,
+        "rejected": 0,
+        "pred": 0.7048171964153869,
+        "delta": 0.7048171986712426
+      },
+      "axis": {
+        "decrease": 0.07828194697643576,
+        "code_changes": 17591,
+        "scale_changes": 18089,
+        "reverted": 0,
+        "steps": 19807,
+        "axis_screens": 1774893,
+        "half_evaluations": 81809,
+        "pair_changes": 0,
+        "group_visits": 56660
+      },
+      "two": {
+        "decrease": 0.02559700598388604,
+        "code_changes": 12042,
+        "scale_changes": 17574,
+        "reverted": 0,
+        "steps": 11605,
+        "axis_screens": 1533880,
+        "half_evaluations": 61996,
+        "pair_changes": 2274,
+        "group_visits": 48457
+      },
+      "Koperand": {
+        "flips": 79841,
+        "changed": 51755,
+        "ratio": 0.0877465158700943,
+        "rejected": 0,
+        "pred": 0.4406889826336453,
+        "delta": 0.44068898215439095
+      }
+    },
+    "h.6.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 381708,
+        "changed": 260117,
+        "ratio": 0.11025195568799973,
+        "rejected": 0,
+        "pred": 4.592998118769696,
+        "delta": 4.5929981143857415
+      },
+      "operand": {
+        "flips": 381343,
+        "changed": 260562,
+        "ratio": 0.11044057458639145,
+        "rejected": 0,
+        "pred": 4.598139259020775,
+        "delta": 4.598139255790857
+      },
+      "axis": {
+        "decrease": 0.49886952759859293,
+        "code_changes": 62742,
+        "scale_changes": 72439,
+        "reverted": 0,
+        "steps": 70868,
+        "axis_screens": 6867423,
+        "half_evaluations": 300705,
+        "pair_changes": 0,
+        "group_visits": 218313
+      },
+      "two": {
+        "decrease": 0.1408021220410608,
+        "code_changes": 34808,
+        "scale_changes": 69890,
+        "reverted": 0,
+        "steps": 36131,
+        "axis_screens": 5817033,
+        "half_evaluations": 223159,
+        "pair_changes": 2643,
+        "group_visits": 183578
+      },
+      "Koperand": {
+        "flips": 283839,
+        "changed": 189986,
+        "ratio": 0.08052656054496765,
+        "rejected": 0,
+        "pred": 2.1804539022171827,
+        "delta": 2.18045389797452
+      }
+    },
+    "h.6.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 428611,
+        "changed": 308406,
+        "ratio": 0.13071949779987335,
+        "rejected": 0,
+        "pred": 3.4724097356799124,
+        "delta": 3.4724097148862354
+      },
+      "operand": {
+        "flips": 430656,
+        "changed": 311266,
+        "ratio": 0.13193172216415405,
+        "rejected": 0,
+        "pred": 3.4916160028786836,
+        "delta": 3.491615996432666
+      },
+      "axis": {
+        "decrease": 0.2648083329338177,
+        "code_changes": 65300,
+        "scale_changes": 72415,
+        "reverted": 0,
+        "steps": 78041,
+        "axis_screens": 7084695,
+        "half_evaluations": 317986,
+        "pair_changes": 0,
+        "group_visits": 225487
+      },
+      "two": {
+        "decrease": 0.07085661227665427,
+        "code_changes": 35433,
+        "scale_changes": 70409,
+        "reverted": 0,
+        "steps": 39744,
+        "axis_screens": 5927622,
+        "half_evaluations": 231256,
+        "pair_changes": 1555,
+        "group_visits": 187199
+      },
+      "Koperand": {
+        "flips": 335864,
+        "changed": 240294,
+        "ratio": 0.10184987634420395,
+        "rejected": 0,
+        "pred": 1.757431336242589,
+        "delta": 1.7574313318178545
+      }
+    },
+    "h.7.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 281965,
+        "changed": 191195,
+        "ratio": 0.10805200785398483,
+        "rejected": 0,
+        "pred": 6.341726680663951,
+        "delta": 6.3417266768092615
+      },
+      "operand": {
+        "flips": 282443,
+        "changed": 191709,
+        "ratio": 0.1083424910902977,
+        "rejected": 0,
+        "pred": 6.360941297803933,
+        "delta": 6.360941315721793
+      },
+      "axis": {
+        "decrease": 0.7029414973898365,
+        "code_changes": 44534,
+        "scale_changes": 54328,
+        "reverted": 0,
+        "steps": 49631,
+        "axis_screens": 5044864,
+        "half_evaluations": 217455,
+        "pair_changes": 0,
+        "group_visits": 160219
+      },
+      "two": {
+        "decrease": 0.19821846491602627,
+        "code_changes": 24555,
+        "scale_changes": 52487,
+        "reverted": 0,
+        "steps": 25173,
+        "axis_screens": 4304419,
+        "half_evaluations": 163181,
+        "pair_changes": 1924,
+        "group_visits": 135762
+      },
+      "Koperand": {
+        "flips": 214306,
+        "changed": 143314,
+        "ratio": 0.08099251985549927,
+        "rejected": 0,
+        "pred": 3.3327591014254123,
+        "delta": 3.3327590942530048
+      }
+    },
+    "h.7.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 103299,
+        "changed": 65918,
+        "ratio": 0.1117587611079216,
+        "rejected": 0,
+        "pred": 0.774832159192594,
+        "delta": 0.7748321586695726
+      },
+      "operand": {
+        "flips": 103683,
+        "changed": 66235,
+        "ratio": 0.1122962087392807,
+        "rejected": 0,
+        "pred": 0.7754213382694173,
+        "delta": 0.7754213365239377
+      },
+      "axis": {
+        "decrease": 0.09351573573457399,
+        "code_changes": 18999,
+        "scale_changes": 18101,
+        "reverted": 0,
+        "steps": 21286,
+        "axis_screens": 1819867,
+        "half_evaluations": 84835,
+        "pair_changes": 0,
+        "group_visits": 58138
+      },
+      "two": {
+        "decrease": 0.0308545371429952,
+        "code_changes": 14735,
+        "scale_changes": 17588,
+        "reverted": 0,
+        "steps": 13953,
+        "axis_screens": 1606347,
+        "half_evaluations": 66997,
+        "pair_changes": 3074,
+        "group_visits": 50806
+      },
+      "Koperand": {
+        "flips": 81311,
+        "changed": 50442,
+        "ratio": 0.0855204239487648,
+        "rejected": 0,
+        "pred": 0.45302956841474046,
+        "delta": 0.45302956779288217
+      }
+    },
+    "h.7.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 388047,
+        "changed": 259179,
+        "ratio": 0.10985437780618668,
+        "rejected": 0,
+        "pred": 4.307572611936439,
+        "delta": 4.307572623461336
+      },
+      "operand": {
+        "flips": 388241,
+        "changed": 259590,
+        "ratio": 0.11002858728170395,
+        "rejected": 0,
+        "pred": 4.324780885143584,
+        "delta": 4.324780893759533
+      },
+      "axis": {
+        "decrease": 0.4860687938194547,
+        "code_changes": 65405,
+        "scale_changes": 72397,
+        "reverted": 0,
+        "steps": 77135,
+        "axis_screens": 7059001,
+        "half_evaluations": 320437,
+        "pair_changes": 0,
+        "group_visits": 224581
+      },
+      "two": {
+        "decrease": 0.13603138228445866,
+        "code_changes": 36943,
+        "scale_changes": 69670,
+        "reverted": 0,
+        "steps": 40495,
+        "axis_screens": 5950790,
+        "half_evaluations": 234706,
+        "pair_changes": 2534,
+        "group_visits": 187947
+      },
+      "Koperand": {
+        "flips": 290368,
+        "changed": 190197,
+        "ratio": 0.08061599731445312,
+        "rejected": 0,
+        "pred": 2.1377318219063435,
+        "delta": 2.137731823051688
+      }
+    },
+    "h.7.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 424264,
+        "changed": 305059,
+        "ratio": 0.12930086255073547,
+        "rejected": 0,
+        "pred": 4.3050120152385905,
+        "delta": 4.305012035832096
+      },
+      "operand": {
+        "flips": 426857,
+        "changed": 307058,
+        "ratio": 0.13014814257621765,
+        "rejected": 0,
+        "pred": 4.31932361422478,
+        "delta": 4.319323627757351
+      },
+      "axis": {
+        "decrease": 0.3478260599740173,
+        "code_changes": 64104,
+        "scale_changes": 72428,
+        "reverted": 0,
+        "steps": 75663,
+        "axis_screens": 7013687,
+        "half_evaluations": 312013,
+        "pair_changes": 0,
+        "group_visits": 223112
+      },
+      "two": {
+        "decrease": 0.09223797368429357,
+        "code_changes": 33485,
+        "scale_changes": 70313,
+        "reverted": 0,
+        "steps": 37746,
+        "axis_screens": 5866376,
+        "half_evaluations": 226547,
+        "pair_changes": 1088,
+        "group_visits": 185201
+      },
+      "Koperand": {
+        "flips": 333316,
+        "changed": 237549,
+        "ratio": 0.10068639367818832,
+        "rejected": 0,
+        "pred": 2.2447966071236136,
+        "delta": 2.2447966148407184
+      }
+    },
+    "h.8.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 276029,
+        "changed": 187026,
+        "ratio": 0.1056959331035614,
+        "rejected": 0,
+        "pred": 5.296129326572501,
+        "delta": 5.296129314754442
+      },
+      "operand": {
+        "flips": 277396,
+        "changed": 187714,
+        "ratio": 0.10608475655317307,
+        "rejected": 0,
+        "pred": 5.30454356064977,
+        "delta": 5.304543560147999
+      },
+      "axis": {
+        "decrease": 0.6108298112809204,
+        "code_changes": 45244,
+        "scale_changes": 54291,
+        "reverted": 0,
+        "steps": 50652,
+        "axis_screens": 5075552,
+        "half_evaluations": 219549,
+        "pair_changes": 0,
+        "group_visits": 161239
+      },
+      "two": {
+        "decrease": 0.17122734800760048,
+        "code_changes": 24991,
+        "scale_changes": 52388,
+        "reverted": 0,
+        "steps": 25554,
+        "axis_screens": 4315859,
+        "half_evaluations": 163989,
+        "pair_changes": 1968,
+        "group_visits": 136142
+      },
+      "Koperand": {
+        "flips": 212389,
+        "changed": 140589,
+        "ratio": 0.0794525146484375,
+        "rejected": 0,
+        "pred": 2.7893740338866735,
+        "delta": 2.789374030374603
+      }
+    },
+    "h.8.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 99128,
+        "changed": 67335,
+        "ratio": 0.1141611710190773,
+        "rejected": 0,
+        "pred": 1.3359567903205414,
+        "delta": 1.3359567907248207
+      },
+      "operand": {
+        "flips": 99262,
+        "changed": 67414,
+        "ratio": 0.1142951101064682,
+        "rejected": 0,
+        "pred": 1.342532290600391,
+        "delta": 1.3425322810445226
+      },
+      "axis": {
+        "decrease": 0.1298811939268617,
+        "code_changes": 16942,
+        "scale_changes": 18117,
+        "reverted": 0,
+        "steps": 19217,
+        "axis_screens": 1759305,
+        "half_evaluations": 79804,
+        "pair_changes": 0,
+        "group_visits": 56076
+      },
+      "two": {
+        "decrease": 0.04461424488611211,
+        "code_changes": 12902,
+        "scale_changes": 17617,
+        "reverted": 0,
+        "steps": 11892,
+        "axis_screens": 1544140,
+        "half_evaluations": 62384,
+        "pair_changes": 2700,
+        "group_visits": 48750
+      },
+      "Koperand": {
+        "flips": 78429,
+        "changed": 52193,
+        "ratio": 0.0884891077876091,
+        "rejected": 0,
+        "pred": 0.7995050574560585,
+        "delta": 0.7995050561345549
+      }
+    },
+    "h.8.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 378086,
+        "changed": 253608,
+        "ratio": 0.1074930801987648,
+        "rejected": 0,
+        "pred": 4.124992121974165,
+        "delta": 4.124992130107229
+      },
+      "operand": {
+        "flips": 377781,
+        "changed": 253917,
+        "ratio": 0.10762405395507812,
+        "rejected": 0,
+        "pred": 4.129336900206976,
+        "delta": 4.129336901196451
+      },
+      "axis": {
+        "decrease": 0.4712973502607333,
+        "code_changes": 63154,
+        "scale_changes": 72375,
+        "reverted": 0,
+        "steps": 73307,
+        "axis_screens": 6942684,
+        "half_evaluations": 309451,
+        "pair_changes": 0,
+        "group_visits": 220752
+      },
+      "two": {
+        "decrease": 0.1319745337043604,
+        "code_changes": 35561,
+        "scale_changes": 69822,
+        "reverted": 0,
+        "steps": 37984,
+        "axis_screens": 5873955,
+        "half_evaluations": 228265,
+        "pair_changes": 2508,
+        "group_visits": 185436
+      },
+      "Koperand": {
+        "flips": 283007,
+        "changed": 185080,
+        "ratio": 0.0784471333026886,
+        "rejected": 0,
+        "pred": 2.073323603146294,
+        "delta": 2.073323601504487
+      }
+    },
+    "h.8.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 440496,
+        "changed": 314946,
+        "ratio": 0.13349151611328125,
+        "rejected": 0,
+        "pred": 6.06058964639794,
+        "delta": 6.060589631717378
+      },
+      "operand": {
+        "flips": 443834,
+        "changed": 316470,
+        "ratio": 0.13413746654987335,
+        "rejected": 0,
+        "pred": 6.097010002552697,
+        "delta": 6.097010010986442
+      },
+      "axis": {
+        "decrease": 0.48040275743958394,
+        "code_changes": 68111,
+        "scale_changes": 72454,
+        "reverted": 0,
+        "steps": 80972,
+        "axis_screens": 7171102,
+        "half_evaluations": 324547,
+        "pair_changes": 0,
+        "group_visits": 228415
+      },
+      "two": {
+        "decrease": 0.12636761682750833,
+        "code_changes": 35432,
+        "scale_changes": 70364,
+        "reverted": 0,
+        "steps": 40464,
+        "axis_screens": 5946989,
+        "half_evaluations": 232659,
+        "pair_changes": 1025,
+        "group_visits": 187918
+      },
+      "Koperand": {
+        "flips": 346628,
+        "changed": 246343,
+        "ratio": 0.10441377758979797,
+        "rejected": 0,
+        "pred": 3.046664032722137,
+        "delta": 3.0466640264633202
+      }
+    },
+    "h.9.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 271504,
+        "changed": 183172,
+        "ratio": 0.10351788252592087,
+        "rejected": 0,
+        "pred": 5.646451613857593,
+        "delta": 5.6464515896332355
+      },
+      "operand": {
+        "flips": 272226,
+        "changed": 183769,
+        "ratio": 0.10385527461767197,
+        "rejected": 0,
+        "pred": 5.659538677904725,
+        "delta": 5.659538684842485
+      },
+      "axis": {
+        "decrease": 0.6529329440583316,
+        "code_changes": 44490,
+        "scale_changes": 54280,
+        "reverted": 0,
+        "steps": 49923,
+        "axis_screens": 5053044,
+        "half_evaluations": 218201,
+        "pair_changes": 0,
+        "group_visits": 160509
+      },
+      "two": {
+        "decrease": 0.18213759290490467,
+        "code_changes": 24105,
+        "scale_changes": 52247,
+        "reverted": 0,
+        "steps": 24906,
+        "axis_screens": 4295807,
+        "half_evaluations": 162754,
+        "pair_changes": 1815,
+        "group_visits": 135497
+      },
+      "Koperand": {
+        "flips": 208807,
+        "changed": 137920,
+        "ratio": 0.07794415205717087,
+        "rejected": 0,
+        "pred": 3.0645507530039846,
+        "delta": 3.06455075596969
+      }
+    },
+    "h.9.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 97339,
+        "changed": 66136,
+        "ratio": 0.1121283620595932,
+        "rejected": 0,
+        "pred": 1.4468009494447212,
+        "delta": 1.4468009561219668
+      },
+      "operand": {
+        "flips": 97394,
+        "changed": 66294,
+        "ratio": 0.112396240234375,
+        "rejected": 0,
+        "pred": 1.445280430022668,
+        "delta": 1.4452804296250301
+      },
+      "axis": {
+        "decrease": 0.1538370589210401,
+        "code_changes": 17064,
+        "scale_changes": 18098,
+        "reverted": 0,
+        "steps": 19506,
+        "axis_screens": 1768373,
+        "half_evaluations": 80286,
+        "pair_changes": 0,
+        "group_visits": 56360
+      },
+      "two": {
+        "decrease": 0.061952030653936785,
+        "code_changes": 14077,
+        "scale_changes": 17547,
+        "reverted": 0,
+        "steps": 13268,
+        "axis_screens": 1586112,
+        "half_evaluations": 65521,
+        "pair_changes": 2917,
+        "group_visits": 50126
+      },
+      "Koperand": {
+        "flips": 76812,
+        "changed": 51306,
+        "ratio": 0.0869852676987648,
+        "rejected": 0,
+        "pred": 0.8712052022812323,
+        "delta": 0.8712052018549828
+      }
+    },
+    "h.9.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 374779,
+        "changed": 250722,
+        "ratio": 0.10626983642578125,
+        "rejected": 0,
+        "pred": 4.173175665412792,
+        "delta": 4.173175670349892
+      },
+      "operand": {
+        "flips": 374518,
+        "changed": 250079,
+        "ratio": 0.10599729418754578,
+        "rejected": 0,
+        "pred": 4.17433600267366,
+        "delta": 4.174335999210134
+      },
+      "axis": {
+        "decrease": 0.48150968238094216,
+        "code_changes": 64353,
+        "scale_changes": 72374,
+        "reverted": 0,
+        "steps": 75526,
+        "axis_screens": 7009838,
+        "half_evaluations": 316765,
+        "pair_changes": 0,
+        "group_visits": 222969
+      },
+      "two": {
+        "decrease": 0.13220463526321116,
+        "code_changes": 36138,
+        "scale_changes": 69686,
+        "reverted": 0,
+        "steps": 39285,
+        "axis_screens": 5913941,
+        "half_evaluations": 232171,
+        "pair_changes": 2451,
+        "group_visits": 186739
+      },
+      "Koperand": {
+        "flips": 284208,
+        "changed": 184404,
+        "ratio": 0.0781606063246727,
+        "rejected": 0,
+        "pred": 2.1347445044281685,
+        "delta": 2.1347445136743275
+      }
+    },
+    "h.9.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 441240,
+        "changed": 316171,
+        "ratio": 0.13401073217391968,
+        "rejected": 0,
+        "pred": 9.05985095104364,
+        "delta": 9.059850961749436
+      },
+      "operand": {
+        "flips": 444104,
+        "changed": 318561,
+        "ratio": 0.13502375781536102,
+        "rejected": 0,
+        "pred": 9.100218002893516,
+        "delta": 9.100217979664459
+      },
+      "axis": {
+        "decrease": 0.693255742967086,
+        "code_changes": 67691,
+        "scale_changes": 72520,
+        "reverted": 0,
+        "steps": 80443,
+        "axis_screens": 7156294,
+        "half_evaluations": 323110,
+        "pair_changes": 0,
+        "group_visits": 227892
+      },
+      "two": {
+        "decrease": 0.18193240322808907,
+        "code_changes": 35392,
+        "scale_changes": 70460,
+        "reverted": 0,
+        "steps": 40141,
+        "axis_screens": 5937725,
+        "half_evaluations": 231813,
+        "pair_changes": 1060,
+        "group_visits": 187595
+      },
+      "Koperand": {
+        "flips": 346300,
+        "changed": 246442,
+        "ratio": 0.10445573925971985,
+        "rejected": 0,
+        "pred": 4.373012722851674,
+        "delta": 4.373012710645931
+      }
+    },
+    "h.10.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 269127,
+        "changed": 182405,
+        "ratio": 0.10308442264795303,
+        "rejected": 0,
+        "pred": 5.833795453934853,
+        "delta": 5.833795464670125
+      },
+      "operand": {
+        "flips": 269283,
+        "changed": 182509,
+        "ratio": 0.10314320027828217,
+        "rejected": 0,
+        "pred": 5.838040358982703,
+        "delta": 5.838040361302811
+      },
+      "axis": {
+        "decrease": 0.6894014384551261,
+        "code_changes": 45161,
+        "scale_changes": 54278,
+        "reverted": 0,
+        "steps": 50699,
+        "axis_screens": 5075867,
+        "half_evaluations": 220062,
+        "pair_changes": 0,
+        "group_visits": 161287
+      },
+      "two": {
+        "decrease": 0.1916398844359066,
+        "code_changes": 24876,
+        "scale_changes": 52327,
+        "reverted": 0,
+        "steps": 25596,
+        "axis_screens": 4317052,
+        "half_evaluations": 164073,
+        "pair_changes": 1864,
+        "group_visits": 136186
+      },
+      "Koperand": {
+        "flips": 206190,
+        "changed": 135709,
+        "ratio": 0.07669463008642197,
+        "rejected": 0,
+        "pred": 3.108752952765367,
+        "delta": 3.1087529512191754
+      }
+    },
+    "h.10.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 99606,
+        "changed": 68618,
+        "ratio": 0.1163363978266716,
+        "rejected": 0,
+        "pred": 2.309547536223217,
+        "delta": 2.3095475301463795
+      },
+      "operand": {
+        "flips": 99583,
+        "changed": 68902,
+        "ratio": 0.1168178990483284,
+        "rejected": 0,
+        "pred": 2.303536065534495,
+        "delta": 2.3035360776509077
+      },
+      "axis": {
+        "decrease": 0.23377200907889845,
+        "code_changes": 16113,
+        "scale_changes": 18098,
+        "reverted": 0,
+        "steps": 17934,
+        "axis_screens": 1720758,
+        "half_evaluations": 76909,
+        "pair_changes": 0,
+        "group_visits": 54791
+      },
+      "two": {
+        "decrease": 0.08881335303161793,
+        "code_changes": 13837,
+        "scale_changes": 17559,
+        "reverted": 0,
+        "steps": 12782,
+        "axis_screens": 1571861,
+        "half_evaluations": 64626,
+        "pair_changes": 3152,
+        "group_visits": 49641
+      },
+      "Koperand": {
+        "flips": 80341,
+        "changed": 54395,
+        "ratio": 0.0922224223613739,
+        "rejected": 0,
+        "pred": 1.3482939112200376,
+        "delta": 1.3482939144392565
+      }
+    },
+    "h.10.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 379435,
+        "changed": 250441,
+        "ratio": 0.10615073144435883,
+        "rejected": 0,
+        "pred": 4.316148632219574,
+        "delta": 4.316148615894473
+      },
+      "operand": {
+        "flips": 379401,
+        "changed": 250933,
+        "ratio": 0.10635927319526672,
+        "rejected": 0,
+        "pred": 4.326632409604515,
+        "delta": 4.326632410353053
+      },
+      "axis": {
+        "decrease": 0.4983489026967361,
+        "code_changes": 64518,
+        "scale_changes": 72410,
+        "reverted": 0,
+        "steps": 75971,
+        "axis_screens": 7023012,
+        "half_evaluations": 318538,
+        "pair_changes": 0,
+        "group_visits": 223417
+      },
+      "two": {
+        "decrease": 0.13724485377464504,
+        "code_changes": 36479,
+        "scale_changes": 69603,
+        "reverted": 0,
+        "steps": 39600,
+        "axis_screens": 5923047,
+        "half_evaluations": 233079,
+        "pair_changes": 2521,
+        "group_visits": 187050
+      },
+      "Koperand": {
+        "flips": 283866,
+        "changed": 183398,
+        "ratio": 0.07773420214653015,
+        "rejected": 0,
+        "pred": 2.1863085367095945,
+        "delta": 2.18630853901551
+      }
+    },
+    "h.10.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 459323,
+        "changed": 332392,
+        "ratio": 0.1408860981464386,
+        "rejected": 0,
+        "pred": 16.964701322212804,
+        "delta": 16.964701319508393
+      },
+      "operand": {
+        "flips": 463173,
+        "changed": 334900,
+        "ratio": 0.1419491171836853,
+        "rejected": 0,
+        "pred": 17.04957374444534,
+        "delta": 17.049573727576742
+      },
+      "axis": {
+        "decrease": 1.2225972337536284,
+        "code_changes": 72077,
+        "scale_changes": 72508,
+        "reverted": 0,
+        "steps": 85939,
+        "axis_screens": 7319399,
+        "half_evaluations": 336451,
+        "pair_changes": 0,
+        "group_visits": 233380
+      },
+      "two": {
+        "decrease": 0.3410615801704451,
+        "code_changes": 38580,
+        "scale_changes": 70636,
+        "reverted": 0,
+        "steps": 43876,
+        "axis_screens": 6050660,
+        "half_evaluations": 240160,
+        "pair_changes": 1263,
+        "group_visits": 191328
+      },
+      "Koperand": {
+        "flips": 363720,
+        "changed": 261633,
+        "ratio": 0.11089452356100082,
+        "rejected": 0,
+        "pred": 7.89151859158621,
+        "delta": 7.891518536780847
+      }
+    },
+    "h.11.attn.c_attn.weight": {
+      "ideal": {
+        "flips": 266241,
+        "changed": 181314,
+        "ratio": 0.1024678573012352,
+        "rejected": 0,
+        "pred": 6.643125825437961,
+        "delta": 6.643125802313702
+      },
+      "operand": {
+        "flips": 266574,
+        "changed": 181350,
+        "ratio": 0.1024881973862648,
+        "rejected": 0,
+        "pred": 6.66190414062679,
+        "delta": 6.661904134823797
+      },
+      "axis": {
+        "decrease": 0.7640667899722461,
+        "code_changes": 43633,
+        "scale_changes": 54262,
+        "reverted": 0,
+        "steps": 49053,
+        "axis_screens": 5027227,
+        "half_evaluations": 216476,
+        "pair_changes": 0,
+        "group_visits": 159641
+      },
+      "two": {
+        "decrease": 0.2119663882895706,
+        "code_changes": 23748,
+        "scale_changes": 52393,
+        "reverted": 0,
+        "steps": 24181,
+        "axis_screens": 4274337,
+        "half_evaluations": 161221,
+        "pair_changes": 2021,
+        "group_visits": 134771
+      },
+      "Koperand": {
+        "flips": 202026,
+        "changed": 134367,
+        "ratio": 0.0759362131357193,
+        "rejected": 0,
+        "pred": 3.624980762549038,
+        "delta": 3.624980764511804
+      }
+    },
+    "h.11.attn.c_proj.weight": {
+      "ideal": {
+        "flips": 106860,
+        "changed": 77656,
+        "ratio": 0.1316596120595932,
+        "rejected": 0,
+        "pred": 18.474412536948037,
+        "delta": 18.47441253124846
+      },
+      "operand": {
+        "flips": 106617,
+        "changed": 77890,
+        "ratio": 0.1320563405752182,
+        "rejected": 0,
+        "pred": 17.725790631302527,
+        "delta": 17.725790283774508
+      },
+      "axis": {
+        "decrease": 0.9820737275307189,
+        "code_changes": 18042,
+        "scale_changes": 18119,
+        "reverted": 0,
+        "steps": 20559,
+        "axis_screens": 1793347,
+        "half_evaluations": 84221,
+        "pair_changes": 0,
+        "group_visits": 57388
+      },
+      "two": {
+        "decrease": 0.9573421460951765,
+        "code_changes": 24735,
+        "scale_changes": 17828,
+        "reverted": 0,
+        "steps": 24682,
+        "axis_screens": 1925775,
+        "half_evaluations": 93851,
+        "pair_changes": 4784,
+        "group_visits": 61469
+      },
+      "Koperand": {
+        "flips": 89058,
+        "changed": 64796,
+        "ratio": 0.1098565012216568,
+        "rejected": 0,
+        "pred": 6.587604970621658,
+        "delta": 6.5876049895863815
+      }
+    },
+    "h.11.mlp.c_fc.weight": {
+      "ideal": {
+        "flips": 355998,
+        "changed": 243255,
+        "ratio": 0.10310491174459457,
+        "rejected": 0,
+        "pred": 4.176685507655344,
+        "delta": 4.176685522612512
+      },
+      "operand": {
+        "flips": 356418,
+        "changed": 243907,
+        "ratio": 0.10338126122951508,
+        "rejected": 0,
+        "pred": 4.179513805815539,
+        "delta": 4.179513800390335
+      },
+      "axis": {
+        "decrease": 0.4758221508711688,
+        "code_changes": 61867,
+        "scale_changes": 72402,
+        "reverted": 0,
+        "steps": 70307,
+        "axis_screens": 6848690,
+        "half_evaluations": 301225,
+        "pair_changes": 0,
+        "group_visits": 217753
+      },
+      "two": {
+        "decrease": 0.12996264186049816,
+        "code_changes": 35052,
+        "scale_changes": 69634,
+        "reverted": 0,
+        "steps": 36406,
+        "axis_screens": 5826669,
+        "half_evaluations": 224268,
+        "pair_changes": 4047,
+        "group_visits": 183860
+      },
+      "Koperand": {
+        "flips": 270014,
+        "changed": 179716,
+        "ratio": 0.0761735737323761,
+        "rejected": 0,
+        "pred": 2.151074896061596,
+        "delta": 2.1510748989474893
+      }
+    },
+    "h.11.mlp.c_proj.weight": {
+      "ideal": {
+        "flips": 489592,
+        "changed": 357970,
+        "ratio": 0.15172746777534485,
+        "rejected": 0,
+        "pred": 44.03831148446258,
+        "delta": 44.03831220167915
+      },
+      "operand": {
+        "flips": 492509,
+        "changed": 360259,
+        "ratio": 0.15269766747951508,
+        "rejected": 0,
+        "pred": 44.16568514360579,
+        "delta": 44.16568541334638
+      },
+      "axis": {
+        "decrease": 2.6415828022950154,
+        "code_changes": 87369,
+        "scale_changes": 72539,
+        "reverted": 0,
+        "steps": 105208,
+        "axis_screens": 7871437,
+        "half_evaluations": 386823,
+        "pair_changes": 0,
+        "group_visits": 252462
+      },
+      "two": {
+        "decrease": 0.855976169404875,
+        "code_changes": 51428,
+        "scale_changes": 71066,
+        "reverted": 0,
+        "steps": 59516,
+        "axis_screens": 6516039,
+        "half_evaluations": 276828,
+        "pair_changes": 2214,
+        "group_visits": 206925
+      },
+      "Koperand": {
+        "flips": 395731,
+        "changed": 289616,
+        "ratio": 0.1227552592754364,
+        "rejected": 0,
+        "pred": 14.65900781856044,
+        "delta": 14.65900775402861
+      }
+    }
+  },
+  "arms": {
+    "stock": {
+      "file": "stock",
+      "bytes": 205805888,
+      "sha256": "972872627db7e412bd4f258cd4ddfaee01ae4e144bdabc933853e5d0aa58c4f7"
+    },
+    "bias": {
+      "file": "bias",
+      "bytes": 205805888,
+      "sha256": "258e1fe8675b6fcaa0bf4d66e7453ac7d79b69fb720459a0a5f86afb929a2459"
+    },
+    "feedback": {
+      "file": "feedback",
+      "bytes": 205805888,
+      "sha256": "7f84da576abf72c25bdfff75cc30b625111aaff39f902c75ecb25174a0643617"
+    },
+    "feedback_bias": {
+      "file": "feedback_bias",
+      "bytes": 205805888,
+      "sha256": "711249257b32c6858359f4e9f51123a9d68d42c5a2e8da9f0f5b89f6ee133c1a"
+    },
+    "ideal": {
+      "file": "ideal",
+      "bytes": 205805888,
+      "sha256": "6008697dd348b958be718e89131bade56d043451ef622a54b736c9b2e5690b33"
+    },
+    "operand": {
+      "file": "operand",
+      "bytes": 205805888,
+      "sha256": "4951a97328f493149b2d0569dc21b386dfffee0f5fc1378d08ccc6fcb480adb5"
+    },
+    "axis": {
+      "file": "axis",
+      "bytes": 205805888,
+      "sha256": "fd716b2d374b4e56f99833fd0b06b8443cbe1eb4a6d0dd670cd23614b480c339"
+    },
+    "two": {
+      "file": "two",
+      "bytes": 205805888,
+      "sha256": "743a110887b0f0fd8ae05d1f7ec6c9d000767ab29d1a8c58c0b10ac0e7165820"
+    },
+    "Kinitial": {
+      "file": "Kinitial",
+      "bytes": 205805888,
+      "sha256": "ced317b92671a8c8028450992e6cfdc5a46699172075db1d6921556175aa9809"
+    },
+    "Koperand": {
+      "file": "Koperand",
+      "bytes": 205805888,
+      "sha256": "3715a9849970d8c37d078adf648d788fa524fc345b9310f6ecd5b67b44d72f0e"
+    }
+  }
+}

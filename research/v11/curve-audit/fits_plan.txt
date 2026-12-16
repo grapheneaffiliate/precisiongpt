@@ -1,0 +1,18 @@
+Post-hoc follow-up motivated by an independent suggestion to fit row-specific exponents.
+Use only the 48 archived isolated-projection scores per format on calibration windows.
+For each matrix i, anchor costs at s_i = D_i(Q4_0), and define the surrogate
+s_i * 2^(gamma_i*(4-b_i)). Use three fixed estimators of gamma_i.
+Low extrapolates from 3 and 4, high from 4 and 5, center fits both log errors
+at 3 and 5 by least squares against the fixed 4-bit anchor. The sharp radius
+construction is NOT used for prediction. Configurations are saved in fits.json
+and hashed before fresh evaluation. Use the identical 15,115,14 histogram,
+at most three split blocks, packed backend, tokenizer and teaching protocol.
+Forward KL at all 64 positions, 128 more shuffled test windows starting at
+offset 3800 (seed 72), comparing all three fitted policies to the original
+per-format optimizer. Report all ratios regardless of sign. Include the
+common-exponent-2 optimizer as a diagnostic; it is identical to support_mid.
+Simultaneous approximate 95% paired bootstrap intervals over the three fitted
+ratios, 50000 whole-window resamples, Bonferroni, seed 123900. The common
+diagnostic uses an ordinary unadjusted 95% interval. A positive or negative
+difference needs the entire relevant interval to exclude one.
+

@@ -1,0 +1,90 @@
+{
+  "protocol": "981db2bce2827fe76741c92d4c92b4c83780f88ad506d75ac7d954103eb64c04",
+  "frozen_inputs": {
+    "inputs/test.parquet": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "inputs/validation.parquet": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "inputs/lambada_test.jsonl": "4aa8d02cd17c719165fc8a7887fddd641f43fcafa4b1c806ca8abc31fabdb226",
+    "inputs/tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+    "results/ledger.csv": "2eca062037e61bbba7b901018b60cf5aec5aae5eb6994227c354ee5c1f7e5704",
+    "results/frozen.json": "abc153414826e515ddf86c10dfbb9eb30f238dcea1aa38cb2fb733e3d2eff3be",
+    "model.py": "df8b15eeff2619b962f2a1f7a18a9c4280a27e9ab34b19515039a9e10dfab9cd",
+    "artifact.py": "3c5eb89db9960af217c1b9b2ddcc059732e86ce8e2de163fcc05e4f9dd321b24",
+    "heads.py": "0e02e63100bf617c90eb3fa035a0fcbf91904d9197d7419b733b443860bc40ec"
+  },
+  "arms": {
+    "teacher": {
+      "sha256": "fe13cfe7e4584c1eeda01e435fbe5591642d6aae1cfe0d9d3a79587150634d5d",
+      "bytes": 497768768
+    },
+    "projected": {
+      "sha256": "ed92fd72b9d101df91667bd22bbdbec4c752528b7d349346b24f851e2f120d98",
+      "bytes": 92422912
+    },
+    "runtime_codes": {
+      "sha256": "3271df5ea410b6423599a0a4e6d681adb41b89e81d8abbe3b4429f109a4caac2",
+      "bytes": 92422912
+    },
+    "centered_codes": {
+      "sha256": "9fce426a22da44b34ccef861147ca42c3e4abf84825ab4f9ee272810eedc3564",
+      "bytes": 92422912
+    },
+    "centered_joint": {
+      "sha256": "42f0fd0b41ac7e28649c5eb0fe9e3fec8dc6408e826484ee96141db3aa6c3444",
+      "bytes": 92422912
+    },
+    "slim87": {
+      "sha256": "e0904329b11ee83ef8a84ce40852dcbb7e6d480892ecde2de59750716380f992",
+      "bytes": 86985472
+    },
+    "cd_codes": {
+      "sha256": "01fae4ee3790206a4b6587362562e4f9ff003e486cb3cb025e4dfa4d471f860f",
+      "bytes": 92422912
+    },
+    "coord": {
+      "sha256": "40c7d98fa448dbd4e684fdfa16b07a98b6f3de2abf29dc80c707697d6a63df3b",
+      "bytes": 92353024
+    },
+    "matched": {
+      "sha256": "195c0d0ef4bfb3c2c964f563b0b452870cc658dffd1e911efb63035c06fd401b",
+      "bytes": 92426112
+    }
+  },
+  "wiki": [
+    "teacher",
+    "projected",
+    "runtime_codes",
+    "centered_codes",
+    "centered_joint",
+    "slim87",
+    "cd_codes",
+    "coord",
+    "matched"
+  ],
+  "task": [
+    "teacher",
+    "projected",
+    "runtime_codes",
+    "centered_codes",
+    "centered_joint",
+    "slim87",
+    "coord",
+    "matched"
+  ],
+  "small": "slim87",
+  "test_offsets": {
+    "WikiText-2": [
+      3000,
+      3256
+    ],
+    "LAMBADA": [
+      2560,
+      3584
+    ],
+    "timing": [
+      3350,
+      3374
+    ]
+  },
+  "seed": 72,
+  "threads": 4
+}

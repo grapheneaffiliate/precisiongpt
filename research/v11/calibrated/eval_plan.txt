@@ -1,0 +1,45 @@
+PrecisionGPT. Locked local study of integer code changes in the existing packed format.
+This file and the artifact fingerprints will be saved before calculating test outcomes.
+This is a local, time-ordered evaluation, without external preregistration.
+
+Model GPT-2 small, teacher as in the original project. Same real GGML CPU operators,
+FP32 residuals, 4 CPU threads, tied storage. All bytes counted from complete binary.
+All selections use only validation text. Body training uses 128 validation windows
+beginning at offset 512. The original 48 format decisions come from the previously
+frozen projected model. Development panel 24 validation windows beginning 1300.
+The best runtime-aware candidate is runtime_codes. Centered_joint has the smallest
+development KL among the float-input centered controls. Centered_codes differs only
+in whether the body sees real rounded dot operands during code fitting. The slim
+entrant is the lowest tested 81 through 90 decimal MB cap with validation KL at
+most 95% of the original projected KL, fixed by sweep.py. No test-time changes.
+
+Independent arms, same test requests for every arm. GPT-2 tokenizer, NumPy default_rng
+seed 72. WikiText-2 raw test windows 3000 through 3255 inclusive in the shuffled
+order. All 64 next-token positions. Hold out LAMBADA test tasks 2560 through 3583
+inclusive in the shuffled order. Count a hit iff every last-word token is the
+greedy choice under the true prefix. The FP32 reference is contextual, not
+a competitor under a byte cap. Additional ablations and references descriptive.
+The new protocol doesn't fit or tune on any test labels.
+
+Compare ratio of mean forward KL in nats per token. Primary claim requires that the
+upper endpoint of the 95% two-sided paired interval for runtime_codes over
+projected is below 0.80. To attribute a further contribution to accounting for the
+kernel, also require upper endpoints below 1 against both centered_codes and
+centered_joint. Report both ratios and absolute scores even on failure.
+Full quality gate versus projected additionally requires a one-sided 95% lower
+paired limit on the change in LAMBADA exact accuracy of at least -2 percentage points
+and upper 95% two-sided interval for the perplexity ratio at most 1.01. Test in
+this order. A descriptive secondary smaller-file target uses the same full gate
+but relaxed KL upper bound 1. All uncertainty resamples whole aligned windows or
+whole tasks in pairs, 50,000 replicates, percentile method, seed 847101 for
+windows and 847102 for tasks. Intervals are conditional on this dataset and model.
+Other exploratory contrasts are unadjusted. Report output agreement as well.
+
+Time later with the same native PrecisionGPT executable, 4 threads, batch one,
+64 prompt tokens and 32 outputs, using 24 held-out paired requests starting at
+test offset 3350, shuffled arm order balanced in complete permutations. At least 3
+warmups per arm. Model loading and tokenization excluded. Prefill includes first
+token, then 31 cached steps. Require point-estimate p95 total latency no more than
+1.05 times projected for deployment screening. Include uncertainty. No energy
+claims without instrumented matched counters.
+

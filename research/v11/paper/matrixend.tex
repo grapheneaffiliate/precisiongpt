@@ -1,0 +1,27 @@
+\topic{26}{Checking the stronger claims}{REPRODUCTION AND SCOPE}
+The additional tests below are separate from the leading-order checks on page 10. For the explicit endpoint witness use $k=A_h$ from page 19 and multiply both the observed cost and the formula on page 11 by $L/h^2$. The scaled formula becomes $L(A_h-1)/(4A_h^2)$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$L$ & Binary example & Scalar formula & Limiting value\\\midrule
+2 &0.0450384708&0.0450427229&0.125\\
+4 &0.0631139849&0.0631140343&0.125\\
+6 &0.0736670692&0.0736670698&0.125\\
+10&0.0859355717&0.0859355717&0.125\\
+100&0.1173129785&0.1173129785&0.125\\
+1,000&0.1239092804&0.1239092804&0.125\\
+100,000&0.1249832531&0.1249832531&0.125\\
+\bottomrule
+\end{tabular}
+\end{center}
+Agreement to ten decimals is a check on a particular witness. It gives no estimate of the finite-field gap to the unrestricted supremum.
+
+\sub{Checks to repeat}
+\file{secant/matrix_refine.py}{matrix\_refine.py} tests 240 integral representations and 480 trace and tangent inequalities. It also checks 36,780 scalar cases and evaluates 13 strengths for each of the endpoint and path witnesses. \file{secant/matrix_sign.py}{matrix\_sign.py} checks 320 discrete KL comparisons, 96 complex normalizations and 240 local loss identities. Both run offline.
+
+\sub{Prior work and limitations}
+{\small
+Frenkel's positive-part identity is an essential input to the second proof. For related work on entropy continuity see \arx{2408.15226}{Berta, Lami and Tomamichel} and \arx{2408.15306}{Audenaert et al.} The comparison here has extra structure from a \emph{centered exponential perturbation}. The proposed new results are the dimension-uniform asymptotic expansion, the small-field rigidity argument and the sign-law reduction. Independent review is needed, especially of the uniform estimates in pages 12--18.}
+
+\panel[peach]{\textbf{Physical interpretation.} A Gibbs exponential here parametrizes a probability or density matrix. These results give neither unconditional dissipation for a time-stepping scheme nor a power law for processors. The finite packet in note 06 has a separate, classical bias correction.}

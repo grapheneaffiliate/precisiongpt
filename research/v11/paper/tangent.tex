@@ -1,0 +1,29 @@
+\topic{19}{What a Fisher sum misses}{LOCAL APPROXIMATION}
+We revisited the first 24 WikiText-2 windows from page 2, with 1,536 predictions and 12 transformer blocks. For a given compressed model let $u_i$ be the first-order logit response to the four local perturbations in block $i$, propagated through the FP32 teacher. For $V(u)=\frac12\Var_p(u)$ under the teacher, compare
+\[
+ F_{\rm add}=\sum_i V(u_i),\qquad F_{\rm joint}=V\left(\sum_i u_i\right).
+\]
+Their difference $F_{\rm joint}-F_{\rm add}$ is the sum of cross-block covariances. Compute the tangents by forward-mode automatic differentiation. The largest recorded first-window consistency residual across the three models was $1.59\cdot10^{-6}$ or less.
+
+\sub{Two directions, evaluated at identical teacher inputs}
+For the weight direction inject $(\widehat W-W)x+(\widehat b-b)$ using the actual dequantized weight and bias. For the operator direction subtract the original local output from the actual packed output, including activation rounding. Treat each such difference as a fixed perturbation in a smooth teacher graph. This is a derivative with respect to the magnitude of the injected residual. It leaves the integer conversion itself outside the derivative.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Average nats per prediction & Stock & Paired & Row\\\midrule
+\textbf{Measured end-to-end KL} &\textbf{0.069565}&\textbf{0.018788}&\textbf{0.016254}\\
+Weight, additive &0.064832&0.018506&0.014477\\
+Weight, joint &0.063026&0.018314&0.014090\\
+Operator, additive &0.065257&0.018919&0.016008\\
+Operator, joint &0.063810&0.018823&0.015549\\
+Sum of 12 isolated packed block KLs &0.066737&0.018648&0.015964\\
+Half-variance of final measured logit change &0.067932&0.018466&0.016160\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The signed miss depends on the model}
+The additive weight estimates missed the three means by $-6.80\%$, $-1.50\%$ and $-10.93\%$. Using the actual operator residuals changed those differences to $-6.19\%$, $+0.70\%$ and $-1.51\%$. For the row model, paired exploratory 95\% intervals for predicted over actual mean KL were 0.856--0.926 for weights and 0.948--1.022 for operators. Mean absolute error per window fell from 0.001881 to 0.001192 nats.
+
+\panel{\key{Cross terms can move the estimate farther away.} For the row model, including the operator cross terms lowered the prediction to 0.015549. They correct one approximation, leaving higher orders and input-dependent rounding. Summing isolated packed KLs still missed the observed mean by $-1.79\%$.}
+
+\note{This test is diagnostic. It reuses observations and informs no model choices. The \file{tangent/plan.txt}{protocol} and \file{tangent/data/results.json}{per-window results} include all block terms.}

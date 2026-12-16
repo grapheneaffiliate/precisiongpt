@@ -1,0 +1,45 @@
+Second architecture. Local prospective specification before measuring this panel.
+Use Qwen3-0.6B at c1899de289a04d12100db370d81485cdf75e47ca in eager FP32 with
+tied input/output vocabulary. Fit all 196 attention and MLP matrices on
+WikiText-2 raw validation, 64 shuffled nonoverlapping 65-token windows at
+offset 640, seed 7204. Measure in the same order as calibrated/qwen_plan.txt.
+The previous Q5_K trial found no advantage over its sequential control.
+This new trial tests a different proposition, at 4.5 stored bits per projection
+weight. No new biases. No cross-architecture pooling. No latency or energy claim.
+
+Reference and interventions at the same exact byte count.
+1 stock. Standard GGML Q4_0 for every projection.
+2 chol. Importance-weighted Q4_K with fixed grids and sequential damped
+  Cholesky feedback, in the style of GPTQ. Not an official GPTQ implementation.
+3 two. Q4_0 code updates, scale updates and paired code moves.
+4 affine. Q4_K with joint scale, offset and code updates.
+5 six. Adaptive 64-weight encodings based on two. Include 3/5, 5/3 and
+  the three extra four-bit alphabet modes. Use the radius-three solver
+  initialized from the all-4/4 reference, the shape solution and isolated
+  choices. No claim of global optimality over this six-choice menu.
+6 matrix. Pick one parent, affine or six, per projection on calibration cost.
+7 rows. Pick one parent per output row on the same cost, subject to exact
+  reversible header eligibility. Use real Q8_K and Q8_0 operands. Store the
+  selector inside each row. Compare against the unchanged matrix control.
+
+Fit K and ordinary controls from the better row of the initial and sequential
+code vectors under calibrated reconstruction with a 0.12 diagonal term.
+This stronger starting rule follows the earlier failed transfer test.
+No activation centering because there is no free bias. Four coordinate sweeps,
+then two refinement stages. Row and matrix selectors use actual packed
+projection error on original teacher inputs and the same diagonal term.
+One CPU thread for calibration. Evaluate using four CPU threads, batch one,
+64 positions. Unchanged teacher, raw data, FP32 residuals and masks. Store
+the common tensors once, then one fully packed projection file per arm.
+Count both headers and all common weights once per arm. Compare model weights
+only. Exclude shared configuration, tokenizer and executable from every size.
+
+Hold out WikiText-2 raw test offsets [2200,2328), same Qwen tokenizer,
+shuffle seed 7204. Use 50,000 paired resamples of complete windows, RNG 912032.
+Compute mean teacher-forward KL over all 8192 positions, PPL, top-1, agreement.
+To claim transfer of row selection require upper family-adjusted two-sided
+95% ratio bounds below 1 simultaneously against both parents and matrix
+(Bonferroni, three comparisons). Report all remaining comparisons descriptively.
+An upper two-sided 95% perplexity ratio above 1.01 against a parent is a
+deployment warning. Task, speed and energy transfer are outside this test.
+No retuning on the evaluation texts. Negative findings stay in the release.

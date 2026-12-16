@@ -1,0 +1,22 @@
+Fixed-byte expansion. Predeclared before any new 4000:4256 test scores.
+Use the same training, development, test and latency windows as equaltotal.
+Test three optional 4-bit alphabet assignments financed by the remaining
+reserved scale words, after preserving all oriented 3/5 codes. Fix integer
+alphabet [-87,-66,-51,-39,-29,-20,-12,-4,4,12,20,29,39,51,66,87].
+Both groups in an extra assignment retain 11 signed binary16 bits (five low
+mantissa bits dropped). The baseline 4/4 and mixed 3/5 and 5/3 stay unchanged.
+The alphabet is part of the decoder across all layers, with no per-model
+data. File length must be 205805888 bytes and all 48 projections have a
+native dot product using identical Q8_0 activation groups. Use same FP32
+auxiliary tensors and bias policy as equaltotal.
+
+Mechanism question. Is choosing codebook shape worth more than allocating
+one more or less nominal bit? A body using A or B codes alone still has
+four code bits per weight. A separate 3/5 control and a mode-restricted
+run must accompany the full result. Report full end-to-end KL including
+actual packed kernel, plus perplexity and last word. This is an additional
+family of analyses. Keep the original primary comparison intact. Record
+every development arm. Freeze the follow-up comparison list, weights and
+adjustment for multiplicity before opening either test. Use no evidence
+from the new held-out panel to tweak any candidate. No energy inference.
+

@@ -1,0 +1,16 @@
+One diagnostic chosen from the existing validation ledger after the main model freeze.
+There was one observed increase in mean teacher KL over 144 adjacent K-family
+comparisons (48 projections, 3 adjacent gaps). Independently check that specific
+increase at h.2.attn.c_attn.weight from Q5_K to Q6_K. Use the unchanged
+FP32 background, single changed matrix. Test WikiText-2 raw, 128 disjoint
+windows of 64 positions beginning at shuffle offset 3500, seed 72. Real CPU
+kernel with one thread. No selection on these windows. Call the increase
+replicated only if the 95% paired percentile interval for the ratio of means
+is wholly above 1. Use whole windows, 50000 draws, seed 90746.
+
+Diagnose with three exact interventions and a logit identity. Compare the
+dequantized weight with FP32 inputs, the FP32 weight with the identical
+Q8_K-rounded operand, and the actual kernel. Include the mean KL to the
+activation-only distribution from the reference and from there to the packed
+prediction, plus the signed interaction. Use no Gaussian/Fisher approximation.
+

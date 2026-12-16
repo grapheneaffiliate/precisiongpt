@@ -1,0 +1,58 @@
+\topic{21}{Does row selection generalize?}{THE SECOND C4 SHARD}
+On page 12 the comparisons against the fitted affine parent remained open. We locked a new panel for both models, keeping the weights and row choices unchanged. This test addresses the earlier row selector. The four Walsh bases in paper 09 have a different test.
+
+\sub{A prospective comparison}
+Take 3,072 eligible English C4 documents on validation shard 00001 for GPT-2 and the first 1,024 of those documents for Qwen3-0.6B. Exclude the previous 1,024 C4 texts by hash. Select a window separately under each tokenizer, with one document as the sampling unit. Within each model, run every arm on the same 64 positions, batch one, four CPU threads. Use stable FP64 log probabilities.
+
+For each control compare the row mean KL with the control mean KL. The matrix comparison changes only the granularity of selection. Resample entire documents in pairs 50,000 times within each architecture and use percentile limits at $0.025/6$ and $1-0.025/6$. Require all six upper ratio limits below one. This is an approximate family confidence procedure.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Model & Control & KL ratio & Adjusted interval & Wins & PPL upper\\\midrule
+GPT-2 & Fitted affine & 0.98883 & 0.96816--1.00059 & 1,629 & 1.00099\\
+ & Six modes & 0.83473 & 0.82615--0.84357 & 2,661 & 0.99470\\
+ & Matrix choice & 0.99670 & 0.99093--1.00307 & 1,615 & 1.00019\\
+\midrule
+Qwen3 & Fitted affine & 0.96812 & 0.95485--0.98102 & 644 & 0.99022\\
+ & Six modes & 0.38643 & 0.37676--0.39623 & 1,024 & 0.98346\\
+ & Matrix choice & 0.96297 & 0.95022--0.97502 & 671 & 0.99197\\
+\bottomrule\end{tabular}
+\end{center}
+\note{Wins count documents with lower mean KL for row choice. The last column is the upper endpoint of a separate unadjusted 95\% perplexity ratio interval. An endpoint above 1.01 triggers a warning.}
+\panel{\key{The joint KL test failed.} Four contrasts passed. The adjusted GPT-2 intervals against fitted affine and matrix choice both include one. All six upper perplexity ratios stayed below 1.01.}
+\textbf{Continuity check.} After an interruption, we restarted Qwen3 under the same plan digest, rebuilt teacher states and checked the hashes of 126 earlier 32-document batches. We retained all completed observations. The protocol did not permit interim selection or sample extension.
+
+\note{\href{https://github.com/grapheneaffiliate/precisiongpt/tree/b9d861bf15d64b405b60676b418db0e1dfb20fe6/research/v11/confirmation}{Public protocol and sample hashes} \quad / \quad \file{confirmation/analyze.py}{Analysis} \quad / \quad \file{confirmation/data/report.json}{Complete results}}
+
+\topic{22}{The matched model files}{FULL RESULTS ON THE SECOND C4 SHARD}
+Each compressed GPT-2 file occupies 205,805,888 bytes. Each Qwen3 file uses 247,751,168 bytes plus its 622,606,592-byte shared section, or 870,357,760 bytes in total. Each comparison includes the shared weights. Teacher sizes differ from the compressed models.
+
+\begin{center}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Model & Encoding & Mean KL & PPL & Correct & Agreement\\\midrule
+GPT-2 & Teacher & 0.000000 & 61.596 & 61,955 & 196,608\\
+ & Stock & 0.065557 & 64.716 & 60,635 & 164,667\\
+ & Fitted affine & 0.020804 & 62.270 & 61,545 & 177,887\\
+ & Six modes & 0.024644 & 62.711 & 61,473 & 176,274\\
+ & Matrix choice & 0.020639 & 62.312 & 61,546 & 177,987\\
+ & Row choice & 0.020571 & 62.291 & 61,586 & 178,060\\
+ & Four matrices & 0.020315 & 62.475 & 61,504 & 178,118\\
+\midrule
+Qwen3 & Teacher & 0.000000 & 61.583 & 19,903 & 65,536\\
+ & Stock & 0.208733 & 66.981 & 18,895 & 48,951\\
+ & Fitted affine & 0.081521 & 65.884 & 19,555 & 54,564\\
+ & Six modes & 0.204234 & 66.647 & 18,919 & 49,405\\
+ & Matrix choice & 0.081957 & 65.748 & 19,510 & 54,560\\
+ & Row choice & 0.078922 & 65.077 & 19,505 & 54,415\\
+\bottomrule\end{tabular}
+\end{center}
+\note{Forward KL in nats per prediction from each model's own FP32 teacher. Correct counts next-token matches. Agreement counts matches with the teacher's most probable token. GPT-2 has 196,608 positions, Qwen3 has 65,536. The teacher rows define self-agreement.}
+
+\sub{Descriptive comparisons}
+At equal file size, mean KL for the row selector was 68.62\% lower than stock on GPT-2 and 62.19\% lower than stock on Qwen3. Both comparisons also change the fit and available grids. The matrix control from page 21 is a cleaner measure of the selector's effect.
+
+For GPT-2, the four-matrix policy in paper 03 gave 1.24\% lower mean KL than the original row selector. The ratio was 0.98755 with ordinary 95\% interval 0.98350--0.99155. This exploratory comparison was outside the family of six.
+
+\panel[peach]{\textbf{Limits.} We kept the earlier tests and their original decisions. Exact text exclusions cannot rule out near duplicates or pretraining overlap. The model panels share documents, use different tokenizers and must be analyzed separately. These estimates concern the selected models and the specified document distribution.}

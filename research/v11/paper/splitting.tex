@@ -1,0 +1,269 @@
+\input{style.tex}
+\newcommand{\paperid}{01}
+\newcommand{\headname}{Allocation theory}
+\linespread{1.065}\beginpaper
+\artitle{When does splitting a quantizer have diminishing returns?}{THEORY \quad / \quad ONE SHARED DISTORTION BUDGET}{When does splitting a quantizer\\ have diminishing returns?}
+A compression system can give every group of weights a common bit width or pay the engineering cost of separate choices. Does a split become less useful as more groups split? We answer this question for smooth, continuous widths. The decisive issue is how the slope of each distortion curve changes with width.
+
+\panel{\key{Main result.} Suppose curves may mix freely inside any tied group. For positive, decreasing, strictly convex curves that diverge at zero width and vanish at infinity, the saving has diminishing returns for \emph{every} instance exactly when the curves are positive multiples of one shape $f$ and $\log(-f')$ is convex. The precise smoothness conditions are on page 2.}
+
+\sub{A four-variable test}
+Consider two groups of two weights. In a group let $x=2^b-1$ and let the two distortions be $s/x$ and $t/x^2$, with a separate $x$ per child after splitting. Use equal costs and a shared budget of $3/2$. The two coefficient pairs are
+\[
+ (s_A,t_A)=(5/8,3/16),\qquad (s_B,t_B)=(3/8,5/16).
+\]
+Each child has a smooth loss. Each exponent alone satisfies the usual theorem. With the two exponents tied together, both splits are more useful in combination.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[grayblue!35] (1.9,0)--(1.9,1.63);
+\fill[jade!70] (1.9,1) rectangle (6.48,1.44);
+\fill[jade!92] (1.9,.21) rectangle (6.48,.65);
+\fill[copper] (6.48,.21) rectangle (6.77,.65);
+\node[anchor=east,font=\sffamily\small]at(1.80,1.22){Split $A$ first};
+\node[anchor=east,font=\sffamily\small]at(1.80,.43){After $B$};
+\node[anchor=west,font=\sffamily\bfseries\small,text=ink]at(6.61,1.22){0.02290 bits};
+\node[anchor=west,font=\sffamily\bfseries\small,text=ink]at(6.9,.43){0.02435 bits};
+\draw[copper,thick] (9.6,.43)--(9.78,.43)--(9.78,1.22)--(9.6,1.22);
+\node[anchor=west,font=\sffamily\bfseries\small,text=copper]at(9.88,.825){$+0.001453$ bits};
+\end{tikzpicture}
+\end{center}
+\note{Marginal savings in the sum of widths, before division by four. Integer arithmetic certifies the direction of the difference. The small magnitude is sufficient to refute a universal claim.}
+
+\sub{What survives when exponents differ}
+A separate error allocation for each child still admits an exact gap expressed by two KL divergences. One damped normalization converges globally with bounds on both the objective and every width. The high-rate gain can grow linearly, even though it has a constant ceiling with one exponent.
+
+\smallskip
+\note{This paper concerns an assumed distortion model. Its theorems say nothing by themselves about which packed model has lower output KL or consumes fewer joules. The companion experiment tests these distinctions.}
+
+
+\topic{02}{What a universal guarantee requires}{THE SPLIT PROBLEM}
+Let $\mathcal F$ be a nonempty family of $C^3$ functions on $(0,\infty)$, with $f'<0$, $f''>0$, $f(0+)=+\infty$ and $f(+\infty)=0$. Item $i$ has cost $p_i b_i$ and distortion $D_i(b_i)=s_i f_i(b_i)$, where $p_i,s_i>0$ and $f_i\in\mathcal F$. All masses are fixed. A partition defines the initially tied groups. For $S$ a subset of these groups, put
+\[
+ C(S)=\min_{b>0}\Big\{\sum_i p_i b_i\ \Big|\ \sum_i D_i(b_i)\le\epsilon,\ 
+ b_i=b_j\text{ if }i,j\in g\notin S\Big\},\qquad G(S)=C(\varnothing)-C(S).
+\]
+Here $\epsilon>0$. The benefit is submodular when the marginal gain from a new split never increases as the set of already split groups grows.
+
+\panel{\key{Theorem 1.} Allow any finite instance, arbitrary positive masses, any partition and any budget. Then $G$ is always submodular if and only if all members of $\mathcal F$ are positive multiples of a single $f$ with $(\ln(-f'))''\ge 0$ everywhere.}
+
+The quantifier matters. If the design ensures that each group contains just one shape, different groups may have different shapes. Log-convexity of each negative slope then suffices. The necessity claim permits \emph{arbitrary mixtures within a group}.
+
+\sub{One price and a rank-one Hessian}
+Write $\phi_g(\lambda)$ for the minimum of $\sum_{i\in g}(p_i b_i+\lambda D_i(b_i))$ with tied widths. Let $J_g$ be the difference between this value and the minimum with the tie released. Thus $J_g\ge0$. Interpolate \emph{dual values} by $x\in[0,1]^m$ and set
+\[
+ F(x,\lambda)=\sum_g(\phi_g(\lambda)-x_gJ_g(\lambda))-\lambda\epsilon,
+ \qquad G(x)=C(\varnothing)-\max_{\lambda>0}F(x,\lambda).
+\]
+Convexity and strict feasibility identify the vertices with $G(S)$. A tied unit of total cost mass $P$ and aggregate distortion $D$ satisfies $P+\lambda D'(b)=0$. Its chosen distortion has price derivative $-D'(b)^2/(\lambda D''(b))<0$. Total distortion falls from infinity to zero as the price rises. Hence every interpolation has one binding price $\lambda_x$.
+
+Set $\Delta_g=J'_g$, the tied minus free distortion at the same price, and $\chi=-F_{\lambda\lambda}>0$. Differentiating $F_\lambda=0$ gives $\partial_{x_g}\lambda_x=-\Delta_g/\chi$. The envelope theorem yields
+\[
+ \nabla G=J(\lambda_x),\qquad
+ \boxed{\quad\nabla^2G=-\Delta\Delta\T/\chi.\quad}
+\]
+Concavity follows for all these curves. Diminishing returns needs a sign condition on the entries. Integration over each two-coordinate square turns the mixed partial into the corresponding set difference.
+
+\topic{03}{When the sign is stable}{A COMMON SHAPE}
+\sub{Sufficiency}
+Suppose all members of a tied group use a common shape $f$, absorbing constant factors into $s_i$. Set $m=-f'$ and $T(v)=f(m^{-1}(v))$. The assumptions make $m$ a decreasing bijection of the positive half-line. At price $\lambda$, the free negative slopes are $v_i=p_i/(\lambda s_i)$. The tied negative slope is their $s$-weighted average $\bar v$. For $S_g=\sum_{i\in g}s_i$ the distortion change is the Jensen gap
+\[
+ \Delta_g=S_g T(\bar v)-\sum_{i\in g}s_iT(v_i).
+\]
+The response of a free width to a logarithmic change of price is
+\[
+ \tau(b)=\frac{-f'(b)}{f''(b)}=-\frac{1}{(\ln(-f'))'(b)}.
+\]
+By differentiation $T'(v)=\tau(m^{-1}(v))$. Thus $T$ is concave precisely when $\tau$ is nondecreasing, or equivalently $\ln(-f')$ is convex. Jensen gives $\Delta_g\ge0$ and the mixed partials on page 2 are nonpositive. This proves sufficiency, including the restricted design with one shape per group.
+
+\sub{Necessity for one shape}
+Suppose $\tau'<0$ somewhere. There is also a point with $\tau'>0$. Otherwise $\ln m$ is concave on $(0,\infty)$, so its tangent at $1$ bounds it above near zero. This contradicts $m(0+)=+\infty$, which follows from convexity and $f(0+)=+\infty$.
+
+Pick two slope values $v_A,v_B$ in open intervals of opposite strict curvature of $T$. For each pair use $s_i=1$ and costs $p_i=v_j\pm h$ for group $j$, where $h>0$ is small. Take $\epsilon=2T(v_A)+2T(v_B)$, so the tied price is one. At $h=0$ every interpolated price is one. As $h\to0$, the prices approach one uniformly on the square by continuity and compactness. The two children in each pair therefore remain in their respective strict-curvature intervals for every price used by the interpolation. One Jensen gap is strictly positive, the other strictly negative. Integrating $-\Delta_A\Delta_B/\chi>0$ proves strict complementarity.
+
+\panel{\key{Connection to economics.} For utility $-f$, $\tau$ is the reciprocal of absolute risk aversion. Convexity of the log marginal utility is the familiar decreasing absolute risk aversion condition. Here it determines the sign of a change in distortion at a common price. The universal conclusion also requires a test across different shapes.}
+
+
+\sub{The two-price consequence}
+If all gaps are nonnegative, each price decreases weakly as groups split and every $J_g$ increases weakly with price. Let $\lambda_0$ be the all-tied price and $\lambda_1$ the all-free price. Integrating the gradient along any edge then gives
+\[
+ J_g(\lambda_1)\le G(S\cup\{g\})-G(S)\le J_g(\lambda_0),\qquad g\notin S.
+\]
+This is the scope of the original two-solve bound.
+
+\topic{04}{Why two different shapes can reverse the sign}{NECESSITY}
+If $f$ and $g$ are not proportional, there is a width $b_0$ with $\tau_f(b_0)\ne\tau_g(b_0)$. Otherwise the logarithmic derivatives of $-f'$ and $-g'$ agree everywhere. Integration and the common limit zero at infinity imply proportionality.
+
+Normalize $\hat f=f/(-f'(b_0))$ and $\hat g=g/(-g'(b_0))$. Make two groups with one child of each shape and unit costs. In group $A$ use losses $(1+\delta)\hat f$ and $(1-\delta)\hat g$. In group $B$ reverse the signs of $\delta$. Choose
+$\epsilon=2(\hat f(b_0)+\hat g(b_0))$. At price one, both tied widths are exactly $b_0$ for every $|\delta|<1$.
+
+\sub{The local calculation}
+Let $a=\tau_f(b_0)$ and $b=\tau_g(b_0)$. At price one the free widths in $A$ have derivatives $a,-b$ with respect to $\delta$ at zero. Indeed, differentiate
+$1+(1+\delta)\hat f'(\beta)=0$, and use $\hat f''(b_0)=1/a$. In the tied-minus-free distortion, the direct derivatives of the coefficients cancel. Therefore
+\[
+ \Delta_A(1)=(a-b)\delta+O(\delta^2),\qquad
+ \Delta_B(1)=-(a-b)\delta+O(\delta^2).
+\]
+For a set $S$, let $h_S=\max_\lambda F(S,\lambda)-F(S,1)$ be the value of repricing. At zero perturbation the magnitude of the price curvature for a single tied group is $4/(1/a+1/b)$, and for a free group it is $a+b$. Put $c=a+b+4ab/(a+b)$.
+
+For a single split the slope at one is $-\Delta_A$ or $-\Delta_B$, and the curvature is $-c+O(\delta)$. Taylor expansion at the unique maximizing price gives $h_j=(a-b)^2\delta^2/(2c)+O(\delta^3)$ for $j=A,B$. For both splits the slope is $O(\delta^2)$, so $h_{AB}=O(\delta^4)$. The all-tied price is unchanged. Here $F(S,1)$ denotes $F$ at the indicator of $S$. Since $F(S,1)$ is additive in split decisions,
+\[
+ \boxed{\ G(AB)-G(A)-G(B)
+ =h_A+h_B-h_{AB}=\frac{(a-b)^2}{a+b+4ab/(a+b)}\,\delta^2+O(\delta^3).\ }
+\]
+The leading coefficient is strictly positive. Arbitrarily small imbalances suffice. This completes the proof of Theorem 1.
+
+\panel{\key{Interpretation.} Either split alone changes the price needed to meet the budget. When both are made together their first-order price changes cancel. The reduction in the cost of repricing is the interaction.}
+
+
+
+\sub{Exactly which families are covered?}
+For $f_\gamma(b)=(2^b-1)^{-\gamma}$, the response is $(1-2^{-b})/[\ln2\,(\gamma+2^{-b})]$. It increases strictly with width and differs for any unequal exponents at the same width. Thus the original diminishing-returns theorem applies to different exponents across homogeneous groups. It cannot be guaranteed for an arbitrary partition of items with different exponents.
+
+\topic{05}{An integer check of the reversal}{FOUR WIDTHS}
+Measure widths for this calculation in natural units $t=b\ln 2$. For a pair, let the first loss be $s/(e^t-1)$ and the second $r/(e^t-1)^2$. At $t_0=\ln2$, unit negative slopes require $s=1/2$ and $r=1/4$. The two responses are $1/3$ and $1/5$. Page 4 therefore predicts a coefficient of $8/465$ in natural units. Set $\delta=1/4$ to obtain the example on page 1.
+
+\sub{Remove the logarithms from the proof}
+For each tied or free unit put $x=e^t-1$ and write its cost as $k\ln(1+x)$ and its distortion as $s/x+r/x^2$. A tie uses $k=2$. A free child has $k=1$ and one of the two coefficients zero. Stationarity gives
+\[
+ kx^3=\lambda(1+x)(sx+2r).
+\]
+The ratio $x^3/[(1+x)(sx+2r)]$ increases on the positive axis. The total distortion is therefore decreasing in $\lambda$, while $P_S=\prod_j(1+x_j)^{k_j}$ increases. At the binding price the optimum cost in bits is $\log_2 P_S$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Free groups & Lower bound on $P_S$ & Upper bound on $P_S$\\\midrule
+Neither & 16 & 16\\
+$A$ & 15.74802106740134052 & 15.74802106740134053\\
+$B$ & 15.72801381119669727 & 15.72801381119669728\\
+Both & 15.46473687452345477 & 15.46473687452345478\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $Q=2^{84}$ substitute $\lambda=l/Q$ and $x=m/Q$. Multiplication by $Q^3$ makes each root comparison a rational sign test. Enclose each root by adjacent dyadics. At a lower trial price use the \emph{upper} roots to certify distortion above $3/2$. At an upper price use the lower roots to certify distortion below it. Enclose the product at the optimum by using lower roots at the lower price and upper roots at the upper price. For the all-tied case, $x=1$ exactly.
+
+\panel{\key{Exact comparison.} Direct interval arithmetic before decimal rounding gives
+\[
+ 1.00100754565350972 <
+ \frac{P_A P_B}{P_\varnothing P_{AB}} <1.00100754565350973 .
+\]
+This ratio exceeds one. Its base-two logarithm is the positive interaction in the sum of widths. No numerical logarithm enters the sign test.}
+
+\note{Run \file{price/split_test.py}{python price/split\_test.py} with Python 3.10 or later. The script also brackets the natural-unit interaction divided by $\delta^2$ at $\delta=10^{-5}$ within $10^{-8}$ of $8/465$.}
+
+\topic{06}{A gap identity for different exponents}{FREE WIDTHS}
+Now allow a distinct $\gamma_i>0$ for every \emph{free} item. Normalize $\sum p_i=1$ and suppose
+\[
+ D_i(b_i)=s_i(2^{b_i}-1)^{-\gamma_i},\qquad
+ \epsilon=\sum_iD_i(B),\quad q_i=D_i(B)/\epsilon,\quad K=1-2^{-B}.
+\]
+For a given positive budget there is exactly one uniform reference $B>0$. The vector $q$ now depends on $B$. For any positive error shares $r$ summing to one, put
+\[
+ b_i(r)=\log_2\!\left[1+(2^B-1)(q_i/r_i)^{1/\gamma_i}\right],
+ \qquad u_i(r)=1-2^{-b_i(r)},\quad G(r)=B-\sum_i p_i b_i(r).
+\]
+The constraint binds at an optimum, so these are all relevant allocations. For a trial vector $u\in(0,1)^n$ put $h=\sum_i p_i u_i/\gamma_i$ and $\pi_i=p_i u_i/(\gamma_i h)$. Use $\kl$ for binary and $\KL$ for categorical divergences, both in bits. Define
+\[
+ \Psi(u)=\sum_i p_i\kl(u_i\Vert K)+h\,\KL(\pi\Vert q).
+\]
+\panel{\key{Theorem 2.} For every such $u,r$ the following exact gap holds.
+\[
+ \boxed{\ \Psi(u)-G(r)=\sum_i p_i\kl(u_i\Vert u_i(r))+h\,\KL(\pi\Vert r).\ }
+\]
+Consequently $\max_r G(r)=\min_u\Psi(u)$. Equality requires $u=u(r)$ and $r=\pi$.}
+
+\sub{Proof}
+The log odds of $u_i(r)$ exceed those of $K$ by $\log_2(q_i/r_i)/\gamma_i$. Subtracting the two binary divergences therefore gives
+\[
+ \kl(u_i\Vert K)-\kl(u_i\Vert u_i(r))
+ = B-b_i(r)+\frac{u_i}{\gamma_i}\log_2(q_i/r_i).
+\]
+Summing cancels the remaining log ratios. The optimum is interior since $b_i(r)$ diverges as $r_i\to0$. Also $b_i'(r_i)=-u_i(r)/(\gamma_i r_i\ln 2)$ is strictly increasing. The unique minimum of the mean width thus has $p_i u_i(r)/(\gamma_i r_i)$ constant, which is exactly $r=\pi$. This makes both terms of the gap vanish.
+
+\sub{The original cubic}
+For $\gamma_i=2$, $s_i=a_i^2$, take unnormalized weight counts $d_i$ and minimize $\sum d_i\ln(1+a_i/x_i)$ with $\sum x_i^2=\epsilon$. Differentiating gives $x_i^3+a_i x_i^2=d_i a_i/(2\lambda)$. Each positive root is unique and strictly decreases with $\lambda$. Dividing the objective by $\ln2$ just rescales the multiplier. One common scalar solve recovers the bit widths.
+
+\topic{07}{A globally contracting allocation update}{CONVERGENCE}
+Write $T(r)=\pi(u(r))$, and let $\mathcal N$ divide a positive vector by its sum. All products and powers inside $\mathcal N$ act componentwise. Set $t=2^B-1$ and
+\[
+ v=\max_i\frac{1}{\gamma_i(1+tq_i^{1/\gamma_i})},\qquad
+ \alpha=\frac{1}{1+v},\qquad \rho=1-\alpha .
+\]
+\panel{\key{Theorem 3.} The damped update
+\[
+                       r^+=\mathcal N\!\left(r^{1-\alpha}T(r)^\alpha\right)
+\]
+contracts the distance $d(r,s)=\osc_i\ln(r_i/s_i)$ by a factor at most $\rho<1$. Here $\osc$ means maximum minus minimum. No nested price or cubic solve is needed.}
+
+\sub{Proof}
+In log coordinates before the final normalization, each output depends on just one input up to an additive constant common to all outputs. The scalar derivative is
+\[
+ 1-\alpha-\alpha(1-u_i(r))/\gamma_i \ \in\ [0,\rho]
+\]
+because $0<r_i\le1$. A pair of normalized vectors has both nonpositive and nonnegative log ratios. The mean value theorem therefore bounds the output span by $\rho$ times the input span. Normalization preserves the span. Applying this result with $s=r^*$ proves convergence.
+
+\sub{Stopping without knowing the optimum}
+Let $\eta=\osc_i\ln(T_i(r)/r_i)$. By the triangle inequality,
+$d(r,r^*)\le \alpha\eta+\rho d(r,r^*)$, hence $d(r,r^*)\le\eta$. Since both vectors sum to one and the absolute derivative of $b_i$ with respect to $\ln r_i$ is at most $1/(\gamma_i\ln2)$, we have
+\[
+  |b_i(r)-b_i^*|\le\frac{\eta}{\gamma_i\ln2},\qquad
+  0\le G^*-G(r)\le h\KL(T(r)\Vert r)\le\frac{h\eta^2}{8\ln 2}.
+\]
+The middle inequality uses Theorem 2 at $u(r)$. For the last bound use Hoeffding's lemma with $X=\ln(T_i(r)/r_i)$ under $i\sim T(r)$. We have $\mathbb E e^{-X}=1$, so $\mathbb E X=\ln\mathbb E e^{-(X-\mathbb E X)}\le \eta^2/8$.
+
+\panel{\key{Computational check.} On 2,500 manufactured stationary solutions the largest discrepancy in gain was $4.45\times10^{-15}$ bits per weight and in width $9.28\times10^{-11}$ bits. The largest arbitrary-trial gap identity residual was $2.14\times10^{-14}$. These are floating-point diagnostics. The formulas above are real-arithmetic bounds.}
+
+
+\topic{08}{When the KL ceiling moves}{HIGH PRECISION}
+Define $H=\sum p_i/\gamma_i$ and $w_i=p_i/(\gamma_iH)$. Taking $u_i=K$ in Theorem 2 gives
+\[
+ 0\le G^*(B)\le K H\KL(w\Vert q(B)).
+\]
+Uniform precision is optimal precisely when $w=q(B)$, by stationarity at $r=q$. Curvature variation alone cannot guarantee a gain. In particular, $d=(1,4)$ and $a=(1,2)$ give $p=q$ for the cubic at every rate.
+
+\sub{Equal exponents}
+If $\gamma_i=\gamma$, then $w=p$ and $q=s/\sum_i s_i$ is fixed. As $t=2^B-1\to\infty$, all widths diverge, $u_i\to1$ and $r_i^*\to p_i$. Taking the limit in $b_i(r_i^*)$ gives $G^*\to\KL(p\Vert q)/\gamma$. The gain increases with $B$. In fact, differentiating the optimized value with respect to $\log_2 t$ gives $K-\sum p_i u_i^*$. From the fixed point, $\sum p_i u_i^*=t/(t+\sum_i r_i^*(r_i^*/q_i)^{1/\gamma})$. The sum in the denominator is at least one by Jensen's inequality.
+
+\sub{Different exponents}
+Keep the $s_i$ fixed, set $\gamma_0=\min_i\gamma_i$ and $C_0=\sum_{\gamma_i=\gamma_0}s_i$. The budget is $\epsilon=C_0t^{-\gamma_0}(1+o(1))$. Since every $D_i\le\epsilon\to0$, every optimal width diverges, and the fixed point gives $r^*\to w$. Substitution into $b_i=\log_2[1+(s_i/(\epsilon r_i))^{1/\gamma_i}]$ gives the full expansion
+\[
+ \boxed{\quad G^*(B)=(1-\gamma_0H) B+
+               H\sum_i w_i\log_2(C_0w_i/s_i)+o(1).\quad}
+\]
+The slope is positive for any nonconstant exponent vector with positive masses. The earlier ceiling now moves with $B$.
+
+\panel{\key{A simple falsifier.} Take $p=(1/2,1/2)$, $s=(2,1)$ and $\gamma=(1,2)$. At $B=1$, $q=w=(2/3,1/3)$, so the gain is zero. It is strictly positive on both sides. In the high-rate limit the slope is $1/4$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reference bits $B$&0.5&1&2&96&192\\
+Optimum saving&0.01879&0&0.07859&23.56128&47.56128\\\bottomrule
+\end{tabular}
+\end{center}
+The large widths test an asymptotic identity. They are not suggested hardware formats.}
+
+\topic{09}{What the proofs cover}{REPRODUCTION AND CONTEXT}
+\sub{Model boundaries}
+The cost $p_i$ is a rate weight. For a compression interpretation use the number of stored code positions divided by the total eligible count. A matrix rank counts independent directions and generally differs from the number of stored weights. For a fixed sparse mask, density is the count of retained positions divided by the actual matrix size. One must also count indices, scale fields, block padding and any shared headers. A variable mask changes both the candidates and their distortions.
+
+Zero sensitivity can be dropped in the limiting zero-rate idealization. In a deployed codec use the cheapest feasible choice and verify its effect. A zero-cost item with positive distortion can approach zero error at infinite width, which may preclude attainment. With any positive sensitivity, zero error is impossible at finite width for the stipulated law. The preceding proofs assume positive masses and positive budget throughout.
+
+No continuously shifted rate corrects an infeasible discrete encoding. A finite menu requires its own feasible search. Even in the continuous theory, heterogeneous children tied at one width have distortion $\sum_i s_i(2^b-1)^{-\gamma_i}$. Replacing this sum by a single fitted exponent changes the problem. The companion study measures these failures on packed weights.
+
+\sub{Independent checks}
+Run the two files in the \href{https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11/price}{price directory} from an extracted copy. The first uses integer and rational arithmetic. The second requires NumPy.
+\begin{quote}\ttfamily\small
+python price/split\_test.py\\
+python price/identity.py
+\end{quote}
+The solver check chooses $s,\gamma,B$ and a random positive normalized $r^*$. It sets $p_i$ proportional to $\gamma_i r_i^*/u_i(r^*)$, hides the chosen solution, then solves from $w$. An additional arbitrary $u,r$ tests the gap identity without stationarity. Seed 671177 covers 2 to 19 items, exponents from 0.35 to 4 and reference rates from 0.075 to 12 bits.
+
+\sub{Prior tools and claim scope}
+{\small
+The proof uses scalar Lagrange duality and the envelope theorem. The gap identity uses the conjugacy of a log partition function and entropy. See Boyd and Vandenberghe, \href{https://web.stanford.edu/~boyd/cvxbook/}{\emph{Convex Optimization}}, 2004, chapters 3 and 5. For absolute risk aversion see Pratt, \href{https://doi.org/10.2307/1913738}{\emph{Risk Aversion in the Small and in the Large}}, 1964. For the bounded-variable estimate see Hoeffding, \href{https://doi.org/10.1080/01621459.1963.10500830}{\emph{Probability Inequalities for Sums of Bounded Random Variables}}, 1963.
+
+The specific contributions proposed for review are the universal within-group characterization, its explicit second-order reversal coefficient, and the combined width and loss stopping rule for different exponents. The earlier \href{https://github.com/grapheneaffiliate/precisiongpt/tree/v1.0.0/docs/math}{PrecisionGPT notes} contain the common-exponent framework. We make no claim of priority over all related optimization, economics or coding literature.}
+\input{starting.tex}
+\end{document}
+

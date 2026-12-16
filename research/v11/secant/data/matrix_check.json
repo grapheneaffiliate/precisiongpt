@@ -1,0 +1,6 @@
+{
+  "complex_mixtures": 320,
+  "brackets": 320,
+  "harmonic_checks": 135,
+  "quadrature_error_below_2e_7": true
+}

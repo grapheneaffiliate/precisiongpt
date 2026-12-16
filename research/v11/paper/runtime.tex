@@ -1,0 +1,25 @@
+\topic{14}{How fast were the packed files?}{CPU TIMING}
+A native x86-64 program ran greedy completion on an AMD EPYC 9V74 virtual CPU environment, Linux, AVX2, four threads, batch one. No other experiment ran here during timing. For every arm, use three warmups, then 24 paired WikiText-2 requests, each with 64 prompt tokens and exactly 32 output tokens. Treat the end token as ordinary for this timing test. Exclude loading, tokenization and display. Prefill ends after selecting the first token. Decode covers 31 cached steps. Check every prompt length and use a balanced, randomized order.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+File & Prefill ms & Cached tok/s & All tok/s & Total p95 ms & Ratio\\\midrule
+Stock \qs & 146.77 & 87.76 & 64.00 & 643.27 & 1.000\\
+Tuned \qs & 154.63 & 82.46 & 60.31 & 676.22 & 1.051\\
+Paired 3/5 & 144.57 & 79.47 & 59.85 & 745.34 & 1.159\\
+K operand & 164.30 & 85.45 & 60.71 & 623.33 & 0.969\\
+Tuned affine & 139.71 & 82.73 & 62.20 & 800.49 & 1.244\\
+Six modes & 140.99 & 74.45 & 57.41 & 759.53 & 1.181\\
+Matrix & 144.74 & 90.09 & 65.46 & 586.45 & 0.912\\
+Row & 145.81 & 86.47 & 63.45 & 661.22 & 1.028\\\midrule
+Previous compact & 185.64 & 105.34 & 66.68 & 867.82 & 1.000\\
+Runtime fit & 226.83 & 101.25 & 60.04 & 956.19 & 1.102\\
+Smaller file & 182.51 & 103.13 & 66.24 & 978.09 & 1.127\\\bottomrule
+\end{tabular}
+\end{center}
+\note{Prefill is a mean. Throughput uses total generated tokens divided by summed times within each phase or full request. Ratios compare total p95 with the first row of the corresponding section. The compact section uses the v1.0.0 executable for every arm on a different panel. The upper section uses v1.1.0. Compare within sections.}
+
+\sub{The 5\% latency screen}
+The original paired challenger \textbf{failed} the latency screen despite its KL result. Its p95 ratio was 1.159, with a paired 95\% interval of 1.015--1.442. The row model met the point threshold but the interval, 0.919--1.219, permits substantial slowdowns. Its cached throughput ratio versus stock was 0.985 (0.904--1.075). Both compact candidates missed the screen. For the runtime fit the p95 ratio interval was 0.832--1.461. All intervals use 50,000 resamples of whole prompt pairs. With 24 prompts, p95 estimates are noisy.
+
+\panel{\key{Interpretation.} Smaller output divergence at a fixed file size did not reliably make generation faster. The native arithmetic also differed from the research engine. Page 18 separates program-level comparisons from the primary result. No CPU power counter was available.}

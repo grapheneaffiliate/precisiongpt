@@ -1,0 +1,25 @@
+{
+  "source": "https://huggingface.co/datasets/aditiPatodiya/code-llm-gguf-energy-per-solve/resolve/bf11619fcc8c2db57b15803579fc1fc18e8969eb/",
+  "inputs": {
+    "per_task_energy.csv": "cbbfa010e6dcda9a4d872c7650662738ab9fb49a54f07eabd913fc9c8187719c",
+    "per_file_summary.csv": "5c92557ef7391045887c1eaa76952c9b8d465b7ef4160d516457366feedf0632"
+  },
+  "context": "Apple M2, Qwen2.5-Coder-Instruct 3B, public request energy above idle. CPU, GPU and memory rails. No phase separation.",
+  "models": {
+    "fp16": {
+      "tasks": 542,
+      "solved": 359,
+      "marginal_joule": "41686.301314",
+      "output_tokens": 88602,
+      "j_per_output_token": 0.47048939430261166
+    },
+    "q4_K_M": {
+      "tasks": 542,
+      "solved": 366,
+      "marginal_joule": "25402.615269",
+      "output_tokens": 86426,
+      "j_per_output_token": 0.2939233016569088
+    }
+  },
+  "reduction": 0.3752817699693741
+}

@@ -1,0 +1,301 @@
+\input{style.tex}
+\newcommand{\paperid}{04}
+\newcommand{\headname}{Matrix supplement}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\nm}[1]{\lVert#1\rVert}
+\newcommand{\BKM}{\mathrm{BKM}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lh}{\ln(1/h)}
+\newcommand{\sig}{\sigma}
+\newcommand{\rhot}{R}
+\linespread{1.086}\beginpaper
+\artitle{How much does a centered Gibbs mixture move?}{MATHEMATICAL SUPPLEMENT\quad / \quad RELATIVE ENTROPY}{How much does a centered\\ Gibbs mixture move?}
+
+Take a strictly positive density matrix $\rho$ and a random self-adjoint matrix $Y$ with $\EE Y=0$ and operator norm $\nm{Y}\le1$. For a small positive field $h$ let
+\[
+ R_\rho(hY)=\frac{\exp(\ln\rho+hY)}{\tr\exp(\ln\rho+hY)},\quad
+ w=\EE R_\rho(hY),\qquad D(w\Vert\rho)=\tr w(\ln w-\ln\rho).
+\]
+All logarithms are natural. The average is over normalized states. The linear response cancels. How large can the remaining relative entropy be?
+
+\panel{\key{Theorem 1.} Over all finite dimensions, all such states and all such laws,
+\[
+ \boxed{\displaystyle
+ \sup D(\EE R_\rho(hY)\Vert\rho)\ \sim\ \frac18
+  \begin{cases}h^4, & [Y,\rho]=0\ \text{almost surely},\\[3pt]
+                 h^2/\Lh, & \text{unrestricted}.
+  \end{cases}}
+\]
+Both statements concern $h\downarrow0$. Two dimensions and a symmetric pair of fields suffice for each leading constant.}
+
+\sub{Why the scales differ}
+At fixed positive $\rho$ the fourth-order estimate always holds. In the supremum, $\rho$ can approach the boundary as $h$ decreases. A noncommuting field can rotate a well-populated eigenvector toward a nearly empty one. Averaging opposite rotations cancels their first-order terms while leaving probability in the weakly populated direction. The logarithm assigns a large cost to this transfer.
+
+\sub{What controls the constant}
+A dual observable filtered by gaps of $\ln\rho$ gives the first proof and the necessary concentration on page 8. Theorem 2 on page 11 goes further. For $h=2Ae^{-A/2}$ with $A>2$ the unrestricted supremum equals $(A-1)e^{-A}+O(h^{2+\kappa})$ for some $\kappa>0$. Theorem 3 on page 20 reduces the commuting maximum exactly to a binary problem for all sufficiently small $h$.
+
+\note{This note studies a finite-dimensional matrix inequality arising from the scalar head in the companion paper. The supremum allows arbitrarily small eigenvalues. The result gives no energy reading, thermodynamic dissipation law, or performance guarantee for a simulator. We invite independent verification of the proof and priority.}
+
+\topic{02}{The extremal two-dimensional example}{LOWER BOUND}
+Let $L=\Lh$, $k=2L$, and use the matrices
+\[
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ \rho=\frac{e^{kZ}}{2\cosh k},\qquad Y=\pm X
+\]
+with equal probabilities. The squared matrix $(kZ\pm hX)^2=(k^2+h^2)I$ gives its exponential exactly. Write $r=(k^2+h^2)^{1/2}$. The average is diagonal. The smaller diagonal entries of $\rho$ and $w$ are
+\[
+ q=\frac1{1+e^{2k}},\qquad
+ p=\frac{1-(k/r)\tanh r}{2}
+   =\frac{h^2}{2r(r+k)}+\frac{k/r}{1+e^{2r}} .
+\]
+Thus $q\sim h^4$ and $p\sim h^2/(16L^2)$. Now
+\[
+ D(w\Vert\rho)=p\ln(p/q)+(1-p)\ln\frac{1-p}{1-q}
+     \sim \frac{h^2}{8L},
+\]
+since $\ln(p/q)=2L-2\ln L-\ln16+o(1)$ and the second summand is $O(p+q)$. The noncommuting pair supplies the lower bound.
+
+\sub{The sharp commuting constant}
+Assume $[Y,\rho]=0$ almost surely. Use $\langle B\rangle=\tr\rho B$ and $Z_Y=(Y-\langle Y\rangle I)^2$. Expanding $e^{hY}/\langle e^{hY}\rangle$ in operator norm gives
+\[
+ w=\rho(I+B),\qquad
+ B=\tfrac12 h^2\EE(Z_Y-\langle Z_Y\rangle I)+O(h^3).
+\]
+The linear term cancels by centering. All remainders are uniform since $\nm Y\le1$ and the denominator is at least $e^{-h}$. Now $[B,\rho]=0$, $\langle B\rangle=0$. Expand $(1+b)\ln(1+b)$ in their common eigenbasis. Jensen's inequality for the squared norm $\langle C^*C\rangle$ gives
+\[
+ D(w\Vert\rho)=\tfrac12\langle B^2\rangle+O(h^6)
+ \le \tfrac18 h^4\EE\big[\langle Z_Y^2\rangle-\langle Z_Y\rangle^2\big]+O(h^5).
+\]
+For each $Y$, take independent draws $U,U'$ from its eigenvalues under $\rho$. With variance $v$ and fourth central moment $m_4$,
+$2m_4+6v^2=\EE(U-U')^4\le4\EE(U-U')^2=8v$.
+Thus the bracket $m_4-v^2\le4v(1-v)\le1$.
+
+\panel{\key{Equality to leading order.} Take $\rho$ diagonal with first mass $(1+1/\sqrt2)/2$, and $Y=\pm Z$ with equal probabilities. The two fields have the same $Z_Y$, $v=1/2$, and $|U-U'|$ is zero or two. Both inequalities become equalities. This gives the sharp constant $1/8$ even if all fields must commute with each other.}
+
+
+\topic{03}{Taylor bounds that survive small eigenvalues}{UPPER BOUND\quad / \quad STEP 1}
+For a positive density matrix $\sigma$ and self-adjoint $B,C$ put
+\[
+\begin{aligned}
+ P_\sigma(B)&=\ln\tr e^{\ln\sigma+B},\qquad \mu_\sigma(B)=\tr\sigma B,\\
+ Q_\sigma(B,C)&=\int_0^1\tr(\sigma^{1-t}B\sigma^t C)\dd t,\qquad
+ V_\sigma(B,C)=Q_\sigma(B,C)-\mu_\sigma(B)\mu_\sigma(C).
+\end{aligned}
+\]
+Use a single argument for quadratic evaluations of $Q,V$. The form $V$ is the centered Bogoliubov--Kubo--Mori covariance. Write $\nm{\cdot}_1$ for trace norm.
+
+\sub{Uniform estimates}
+Set $N(t)=e^{\ln\sigma+tB}$ and $Z(t)=\tr N(t)$. For $j=1,2,3$ the iterated Duhamel derivative is $j!$ times the integral over the unit $j$-simplex of
+\[
+        N(t)^{s_0}B\,N(t)^{s_1}B\cdots B\,N(t)^{s_j},
+        \qquad s_i\ge0,\quad \sum_i s_i=1 .
+\]
+Schatten H\"older bounds its trace norm by $Z(t)\nm{B}^j$, using exponents $1/s_i$ and infinity for every $B$. Since the simplex has volume $1/j!$, this bounds $\nm{N^{(j)}(t)}_1$ and $|Z^{(j)}(t)|$. Differentiating the quotient and logarithm gives
+\[
+   \nm{(N/Z)''}_1\le6\nm B^2,\qquad |(\ln Z)'''|\le6\nm B^3 .
+\]
+At zero the first derivative of the state is
+$T_\sigma(B)=\int_0^1\sigma^{1-t}B\sigma^t\dd t-\mu_\sigma(B)\sigma$.
+It satisfies $\tr(T_\sigma(B)C)=V_\sigma(B,C)$. Differentiating $\ln Z$ gives the same covariance for its second derivative. Hence
+\[
+\begin{aligned}
+ \nm{R_\sigma(hB)-\sigma-hT_\sigma(B)}_1&\le3h^2\nm B^2,\\
+ \big|P_\sigma(hB)-h\mu_\sigma(B)-\tfrac12h^2V_\sigma(B)\big|
+      &\le h^3\nm B^3 .
+\end{aligned}
+\]
+
+\panel{\key{Only trace distance so far.} Centering and linearity give
+$\delta=\nm{w-\rho}_1\le3h^2\EE\nm{Y}^2$. For a fixed positive $\rho$, smoothness of $D(\cdot\Vert\rho)$ at its minimum therefore gives $O(h^4)$. The smoothness constant can diverge near the boundary. The next steps avoid dividing by $\lambda_{\min}(\rho)$.}
+
+\topic{04}{The dual test that removes the linear term}{UPPER BOUND\quad / \quad STEP 2}
+For each sample $Y$ let $\tau=R_\rho(hY)$. Let $K=K(Y)$ be self-adjoint, linear in $Y$, with $\nm K\le2\nm Y$. We will choose this map using $\rho$ and $h$. It has mean zero. Since $\EE\tau=w$, cancellation of the logarithms gives the exact identity
+\[
+ D(w\Vert\rho)=\EE[D(\tau\Vert\rho)-D(\tau\Vert w)] .
+\]
+The second term is the information lost upon mixing. Positivity of $D(\tau\Vert R_w(hK))$ gives the Gibbs variational test
+\[
+ D(\tau\Vert w)\ge h\tr\tau K-P_w(hK).
+\]
+The first divergence has the same form with equality at the actual field $Y$. Therefore
+\[
+ D(w\Vert\rho)\le\EE\big[h\tr\tau(Y-K)+P_w(hK)-P_\rho(hY)\big].
+\]
+Expand at zero with $\rho,w$ held fixed for this inequality. All first-order terms average to zero. In particular, $\EE\mu_w(K)=0$ because $w$ is common to every sample. Step 1 gives
+\[
+ D(w\Vert\rho)\le \frac{h^2}{2}\EE\,\mathcal B(Y,K)+18h^3\EE\nm Y^3,\qquad
+ \mathcal B(Y,K)=V_\rho(Y)-2V_\rho(Y,K)+V_w(K).
+\]
+The constant $18$ bounds $3(1+2)+1+2^3$ from the three remainders.
+
+\sub{Which test is informative?}
+Taking $K=0$ leaves the full quadratic response. Taking $K=Y$ reduces the question to continuity of $V$ under changes of trace distance $\delta$. At large log-eigenvalue gaps one can do better by partially shrinking the observable. Choose $A\ge1$ and write $\rho=\operatorname{diag}(p_i)$ in an orthonormal eigenbasis. Define
+\[
+ r_{ij}=\ln p_i-\ln p_j,\qquad
+ K_{ij}=f_A(r_{ij})Y_{ij},\qquad f_A(r)=\min(1,A/|r|),\quad f_A(0)=1 .
+\]
+It is self-adjoint and agrees with $Y$ on the diagonal. In particular $\mu_\rho(K)=\mu_\rho(Y)$. Replacing the three covariances in $\mathcal B$ with $Q$ therefore costs at most $2\delta\nm K^2\le 8\delta\nm Y^2$ in the upper bound. The dimension-independent norm estimate used here is proved on page 6.
+
+
+\topic{05}{An integral of weighted harmonic means}{UPPER BOUND\quad / \quad STEP 3}
+Write $\ell(a,b)=(a-b)/(\ln a-\ln b)$ for the positive scalar logarithmic mean with its diagonal limit. Put
+\[
+ \theta=\frac{e^z}{1+e^z},\qquad
+ H_z(a,b)=\frac{ab(1+e^z)}{b+ae^z}
+     =\left(\frac{1-\theta}{a}+\frac{\theta}{b}\right)^{-1},\qquad
+ \nu(\dd z)=\frac{\dd z}{\pi^2+z^2}.
+\]
+Then $\ell(a,b)=\int_{\mathbb R} H_z(a,b)\,\nu(\dd z)$. Indeed for $0<u<1$ the beta integral gives
+\[
+ a^{1-u}b^u=\frac{\sin\pi u}{\pi}\int_0^\infty
+             \frac{ab}{b+va}\,v^{u-1}\dd v.
+\]
+Put $v=e^z$, integrate in $u$ and use $\int_0^1 e^{zu}\sin(\pi u)\dd u
+=\pi(1+e^z)/(\pi^2+z^2)$. The integrands are positive. This proves the representation directly.
+
+\sub{A variational formula that works in any basis}
+For a density matrix $\sigma$ and a fixed self-adjoint $K$ let
+\[
+ \mathcal H_z(\sigma,K)=
+ \min_{C+D=K}\tr\sigma
+     \left(\frac{CC^*}{1-\theta}+\frac{D^*D}{\theta}\right).
+\]
+The auxiliary matrices need not be self-adjoint. In an eigenbasis of $\sigma$ with eigenvalues $a_i$, each entry minimizes
+$a_i|C_{ij}|^2/(1-\theta)+a_j|D_{ij}|^2/\theta$.
+The value is $H_z(a_i,a_j)|K_{ij}|^2$. Integration thus gives
+\[
+            Q_\sigma(K)=\int_{\mathbb R}\mathcal H_z(\sigma,K)\,\nu(\dd z).
+\]
+The minimizing split at $\rho$ is
+\[
+ C_{ij}=\frac{f_A(r_{ij})}{1+e^{z+r_{ij}}}Y_{ij},\qquad D=K-C.
+\]
+
+\panel{\key{The reason for this representation.} Evaluate the variational problem for $w$ using the optimizer at $\rho$ on $|z|\le A$. Outside that interval use a single term. Both tests are linear in the state, so trace distance can control their change. The eigenbases of $w$ and $\rho$ need not agree.}
+
+\topic{06}{Dimension-independent control of the filter}{UPPER BOUND\quad / \quad STEP 4}
+For a scalar multiplier $g$ with $g,g'\in L^2(\mathbb R)$ in the weak derivative sense, let $\mathcal M_g(Y)_{ij}=g(r_{ij})Y_{ij}$ using the continuous representative. Fourier inversion gives
+\[
+ \mathcal M_g(Y)=\frac1{2\pi}\int\widehat g(u)\rho^{iu}Y\rho^{-iu}\dd u,\qquad
+ \nm{\mathcal M_g(Y)}\le
+   \sqrt{\frac{\nm g_2^2+\nm{g'}_2^2}{2}}\,\nm Y.
+\]
+Indeed the conjugations are unitary. Bound the $L^1$ norm of $\widehat g$ by Cauchy--Schwarz with $(1+u^2)^{-1}$ and use Plancherel with $\widehat g(u)=\int e^{-iur}g(r)\dd r$ in the $L^2$ sense. The resulting transform is integrable. Dilation leaves its $L^1$ norm invariant.
+
+For $f_A$ we have $\nm{f_A}_2^2=4A$, $\nm{f_A'}_2^2=2/(3A)$. Apply the estimate at $A=1$ and dilate. This gives $\nm K\le\sqrt{7/3}\nm Y<2\nm Y$ for nonzero $Y$. Multiplying $f_A$ by either logistic factor of the split on page 5 gives a function of squared norm at most $4A$ and squared derivative norm at most $4/(3A)+A/2$. The logistic derivatives have magnitude at most $1/4$. Thus $\nm C^2,\nm D^2\le3A\nm Y^2$, independently of $z$.
+
+\sub{The truncated quadratic form}
+On $|z|\le A$ the error from using $w$ in the fixed split is bounded above by $6A(1+e^A)\delta\nm Y^2$ by trace duality. For $z<-A$ take $C=K$ and for $z>A$ take $D=K$. Each such test costs $(1+e^{-|z|})\tr w K^2$ with a replacement error of at most $8\delta\nm Y^2$. Set
+\[
+ T_A=\int_A^\infty(1+e^{-z})\,\nu(\dd z),\qquad
+ J_A(a,b)=\int_{-A}^{A}H_z(a,b)\,\nu(\dd z)+(a+b)T_A .
+\]
+Because $K$ is self-adjoint, the two tails at $\rho$ sum to $\sum_{ij}(p_i+p_j)T_A|K_{ij}|^2$. Step 2 and the preceding estimates now imply
+\[
+\begin{aligned}
+ \mathcal B(Y,K)&\le\sum_{ij} |Y_{ij}|^2
+ \big[(1-2f)\ell(p_i,p_j)+f^2 J_A(p_i,p_j)\big]\\
+ &\quad +[6A(1+e^A)+16]\delta\nm Y^2,\qquad f=f_A(r_{ij})
+\end{aligned}
+\]
+with $f$ read inside the sum. The $16$ includes both tail and mean corrections.
+
+\topic{07}{The scalar profile and the sharp constant}{UPPER BOUND\quad / \quad STEP 5}
+By symmetry take $a\ge b$, $r=\ln(a/b)\ge0$, $u=r/A$, $f=f_A(r)$. Put
+$G(u)=0$ on $0\le u\le1$ and $G(u)=(u-1)/u^2$ on $u>1$. We show
+\[
+ \frac{(1-2f)\ell(a,b)+f^2J_A(a,b)}{a+b}
+      \ \le\ \frac{G(u)}{A}+\frac{15}{A^2}.
+\]
+
+\sub{Small gaps}
+For $r\le A$, $f=1$. The left numerator is $J_A-\ell$. In the negative tail the excess integrand is
+$a(1+e^z)-H_z(a,b)\le2a e^{z+r}$. In the positive tail it is at most $2b e^{-z-r}$. Bounding the density there by $1/A^2$ gives a total at most $2(a+b)/A^2$.
+
+\sub{Large gaps}
+For $r>A$, $H_z\le a e^{-r}(1+e^{-z})$. On $[-A,-A/2]$ its integral against $\nu$ is at most $8a/A^2$, using $1/(\pi^2+z^2)\le4/A^2$ and $1+e^{-z}\le2e^{-z}$. On $[-A/2,A]$ it is at most $2ae^{-A/2}\le5a/A^2$. Since $T_A\le1/A+1/A^2$, we get $J_A/(a+b)\le1/A+14/A^2$.
+Also $\ell/(a+b)=\tanh(r/2)/r$ differs from $1/r$ by at most $2e^{-r}/r\le1/A^2$. Use $f=A/r$ and $|1-2f|\le1$. The leading term is $(1-2f)/r+f^2/A=G(u)/A$. This proves the scalar estimate.
+
+\sub{Choose the cutoff}
+The peak of $G$ is $1/4$ at $u=2$. Since $\sum_{ij}(p_i+p_j)|Y_{ij}|^2=2\tr\rho Y^2$, we have
+\[
+\begin{aligned}
+ D(w\Vert\rho)&\le\frac{h^2}{2}
+ \left[\left(\frac1{2A}+\frac{30}{A^2}\right)\EE\tr\rho Y^2+
+ (6A(1+e^A)+16)\delta\,\EE\nm Y^2\right]+18h^3\EE\nm Y^3 .
+\end{aligned}
+\]
+For large $L=\Lh$ take $A=2L-4\ln L$. Then $Ae^A\delta=O(L^{-3})$ by step 1. With $\nm Y\le1$ this gives $(1+o(1))h^2/(8L)$ uniformly in dimension, completing the proof with page 2. More generally the leading upper bound has factor $\EE\tr\rho Y^2$, with an additive $O(h^2\ln L/L^2)$ remainder for uniformly bounded fields.
+
+\topic{08}{What an extremizing sequence must do}{A NECESSARY CONDITION}
+Keep the proof's cutoff $A$. Form the positive measure on scaled log-eigenvalue gaps
+\[
+ \eta_h=\EE\sum_{ij}\frac{p_i+p_j}{2}|Y_{ij}|^2
+     \,\delta_{|\ln(p_i/p_j)|/A} .
+\]
+Here $\delta_x$ is a point mass. The total mass is $\EE\tr\rho Y^2\le1$. Keeping $G$ in step 5 instead of replacing it by its maximum yields
+\[
+ \frac{8L}{h^2}D(w\Vert\rho)
+ \le\int 4G(u)\,\eta_h(\dd u)+O\!\left(\frac{\ln L}L\right).
+\]
+For $u>1$ we have $4G(u)=1-(1-2/u)^2$. This bounded continuous function, extended by zero for $u\le1$, has its unique maximum at 2 and vanishes at infinity. To approach the sharp constant, the mass must tend to one and concentrate in every neighborhood of 2. In the original units this requires gaps near $4L$ up to relative error tending to zero.
+
+\sub{Why the condition is insufficient}
+Compare page 2 with a system having $m=\lceil h^{-3}\rceil$ weakly populated states. Use probabilities proportional to $(1,h^4,\dots,h^4)$. Choose one weak state uniformly at random and couple only that state to the first with $\pm X$ on their two-dimensional subspace, with equally likely signs. Each field is centered in law and has norm one. The mass is $(1+h^4)/(1+mh^4)\to1$ and every contributing gap is $4L$.
+
+The mixture is diagonal with equal entries on the weak states by sign and permutation symmetry. The reference's total weak mass $q=mh^4/(1+mh^4)$ is asymptotic to $h$. Let the mixture's total weak mass be $p$. Step 1 gives $|p-q|\le3h^2$. Relative entropy reduces to binary KL and satisfies
+\[
+       D(w\Vert\rho)=\kl(p\Vert q)
+               \le\frac{(p-q)^2}{q(1-q)}=O(h^3)=o(h^2/L).
+\]
+The inequality follows by applying $\ln x\le x-1$ to both binary terms. Thus the same asymptotic gap and mass can give a vanishing normalized effect when the perturbation is spread across many weak states.
+
+\panel{\key{Interpretation.} The filter locates the gaps where the largest contribution can occur. It cannot predict the actual cost from gap sizes alone. The way different perturbations share eigenspaces matters.}
+
+
+\topic{09}{Consequence for the exact finite gradient}{BACK TO TWO ENDPOINTS}
+Let $a,b$ now be positive density matrices. Define
+\[
+ D_0=\ln b-\ln a,\qquad Z_t=\tr\exp(\ln a+tD_0),\quad
+ g_t=\frac{\exp(\ln a+tD_0)}{Z_t},\quad C=-\min_{t\in[0,1]}\ln Z_t .
+\]
+The derivative of $\ln Z_t$ is $\tr g_t D_0$. Its derivative is $V_{g_t}(D_0)$, strictly positive for $a\ne b$, since all logarithmic means are positive and only scalar matrices have zero centered form. The endpoint signs bracket zero. At the unique zero $t_*$ write $g_*=g_{t_*}$. If $\tr wD_0=0$ then
+\[
+       D(w\Vert a)-C=D(w\Vert g_*)\le D(w\Vert g_v)\quad\text{for all }v.
+\]
+This follows by subtracting the logarithms. It is the log-Euclidean convention. In general $Z_t$ differs from $\tr a^{1-t}b^t$ used in quantum hypothesis testing.
+
+\sub{Admissible mixtures}
+Let $w=\int g_t P(\dd t)$ be admissible and supported in tilt parameter on an interval of width $d>0$ in $[0,1]$. Write $W=\lambda_{\max}(D_0)-\lambda_{\min}(D_0)$, $h=dW/4$ and $\bar t=\EE_P t$. Center $D_0$ at its spectral midpoint and divide by $W/2$ to obtain $X$ of norm one. Then $g_t=R_{g_{\bar t}}(hY)$ with $Y=2(t-\bar t)X/d$. This field is centered, has norm at most two and $\EE\tr g_{\bar t}Y^2\le4\Var_P(t)/d^2\le1$. The last estimate on page 7 applies.
+
+\panel{\key{Corollary.} As $h\downarrow0$ the supremum of $D(w\Vert g_*)$ for arbitrary admissible mixtures is asymptotic to $h^2/(8\Lh)$. For the admissible rule proportional to $\int_0^1\exp(\ln a+tD_0)\dd t$, the supremum at $d=1$ is asymptotic to $h^2/(24\Lh)$.}
+
+In the second case admissibility follows from $\int_0^1 Z'_t\dd t=0$. The law $P$ is proportional to $Z_t$. Since the derivative of $\ln Z_t$ lies between eigenvalues of $D_0$ bracketing zero, $|\ln Z_t-\ln Z_s|\le W|t-s|$. Hence $P$ differs in density from uniform by $O(h)$ and $4\Var_P(t)=1/3+O(h)$. Page 10 proves attainability.
+
+\topic{10}{Checking the asymptotic constants}{LOWER BOUNDS AND VERIFICATION}
+Choose $a,b$ proportional to $\exp(kZ\mp(h/d)X)$ in the example of page 2, with the same normalizer. For an interval centered at $1/2$, $g_*=g_{1/2}=\rho$. The symmetric mixture of the two interval endpoints is admissible and reproduces page 2 exactly. For the uniform integral take $d=1$. On writing $y=2t-1$, replace $h$ by $hy$ in the expression for $p$ on page 2. The weights are proportional to $\cosh\sqrt{k^2+h^2y^2}$. Relative to uniform they converge uniformly to one. The rotation term is uniformly $(1+o(1))h^2y^2/(4k^2)$ and the other term is $O(h^4)$. The minority mass is therefore asymptotic to $h^2/(48L^2)$. Its KL has one-third the leading coefficient. This proves the corollary.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+$L=\Lh$ & Endpoint pair, $L D/h^2$ & Uniform integral, $L D/h^2$\\\midrule
+$2\ln 10$ &0.034373&0.007348\\
+$8\ln 10$ &0.092429&0.029567\\
+100 &0.116886&0.038733\\
+1,000 &0.123901&0.041277\\
+100,000 &0.124983&0.041661\\\midrule
+Predicted limit &0.125000&0.041667\\\bottomrule
+\end{tabular}
+\end{center}
+\note{Deterministic arithmetic examples. The very small $h$ values test the limits in logarithmic coordinates. At $h=0.01$ the actual two-state endpoint-pair excess is $7.46\cdot10^{-7}$ nats. The scalar quartic guarantee would give only $3.125\cdot10^{-10}$.}
+
+\sub{Numerical checks and scope}
+\file{secant/matrix_limit.py}{matrix\_limit.py} evaluates the example using 65-digit decimal arithmetic with stable small probabilities and two quadrature grids. \file{secant/matrix_check.py}{matrix\_check.py} tests the variational step, gap filter, and two-endpoint projection on 320 complex examples and checks 135 scalar harmonic-mean cases. Numerical checks are separate from the dimension-uniform proof.
+
+\sub{Precedents}
+The covariance and means are classical. See \href{https://doi.org/10.1063/1.530611}{Petz (1994)}, \href{https://doi.org/10.1007/BF01371042}{Kubo and Ando (1980)} and the variational formulas for log-Euclidean divergences in \arx{1409.3562}{Mosonyi and Ogawa}. We derive the representation needed here explicitly. The candidate contribution is the uniform sharp constant for the centered mixture, together with the necessary spectral concentration in its proof. The result concerns a single perturbation and averaging operation. No time integration or physical dissipation theorem is assumed.
+\input{correction.tex}
+\input{commuting.tex}
+\input{matrixend.tex}
+\end{document}
+

@@ -21,7 +21,7 @@ Suppose a block contains 32 weights. Each weight already has four bits. A fifth 
 Here $Q$ is any binary polynomial of degree at most two. The real number $d_i$ is the difference in cost between two scalar choices at position $i$.}
 
 \sub{What the fraction measures}
-The denominator measures how much all 32 independent offsets could improve on a fair coin at each coordinate. An optimal shared pattern recovers at least a quarter of that improvement. The proof applies to arbitrary real cost differences, including highly unequal penalties for the 32 coordinates. A counting argument limits every design. Integer witnesses certify the matching construction.
+The denominator measures how much all 32 independent offsets could improve on a fair coin at each coordinate. An optimal shared pattern recovers at least a quarter of that improvement. The proof applies to arbitrary real cost differences, including highly unequal penalties for the 32 coordinates. A counting argument limits every design. Pages 11--12 give a direct geometric proof of attainability. Page 5 verifies the same result with integer witnesses.
 
 \sub{How it becomes a model}
 We divide the usual two scale bytes into one scale byte and one pattern byte. With the 16 bytes of nibbles, each group still takes 18 bytes. A CPU kernel evaluates this representation directly. A fixed-size GPT-2 experiment compares it with four previous codecs and a one-basis ablation.
@@ -205,9 +205,12 @@ First run \texttt{python field/cover.py} in the versioned source tree. This veri
 A fresh rebuild is the third check. Follow the \file{README.md}{reproduction guide}. The relevant files are \file{field/patterns.hpp}{patterns.hpp}, \file{field/encode.cpp}{encode.cpp}, \file{field/quant.py}{quant.py} and \file{field/run.py}{run.py}. The kernel check covered all 65,280 valid scale and mask pairs. The search matched direct enumeration on 3,005 trials across five menus. In 30,084 output dot products the greatest absolute discrepancy divided by the sum of absolute term magnitudes was below $7.3\cdot10^{-8}$ against an independent accumulation.
 
 \sub{Prior work}
-Searching a signed Walsh basis by correlation is first-order Reed--Muller decoding. \href{https://doi.org/10.1016/S0019-9958(72)90376-2}{Kerdock} used quadratic translates of binary codes. \href{https://doi.org/10.1016/0097-3165(75)90090-4}{Delsarte and Goethals} studied alternating bilinear forms. \href{https://doi.org/10.1016/0097-3165(76)90024-8}{Rothaus} studied bent functions. The transform, rank argument, binary codes, linear programming and integer accounting have established histories.
+Searching a signed Walsh basis by correlation is first-order Reed--Muller decoding. \href{https://doi.org/10.1016/S0019-9958(72)90376-2}{Kerdock} used quadratic translates of binary codes. \href{https://doi.org/10.1016/0097-3165(75)90090-4}{Delsarte and Goethals} studied alternating bilinear forms. \href{https://doi.org/10.1016/0097-3165(76)90024-8}{Rothaus} studied bent functions. 
+
+The 16-point code in the direct proof is equivalent to $C_{16,7,1}$ of \arx{1504.03502}{Harada and Suda}, section 3.2, Tables 1 and 2. The \file{field/geometry.py}{checker} compares all 128 words after an explicit coordinate permutation. Their binary covering radius for 16 positions concerns Hamming distance. Here the losses have arbitrary real differences on 32 positions.
 
 In neural compression, \arx{2210.17323}{GPTQ} uses second-order compensation, \arx{2401.06118}{AQLM} uses additive codebooks, \arx{2402.04396}{QuIP\#} combines Hadamard mixing with lattice codebooks and \arx{2406.11235}{QTIP} uses trellises. \arx{2606.05429}{SAGE-PTQ} explicitly tackles scaling overhead. Here the signs choose local offsets during decoding. We do not rotate activation vectors by the Walsh transforms.
 
-\panel{\key{What remains open.} The specific mathematics to compare with prior work is the sharp real-weight minimax constant for four quadratic Walsh bases in dimension 32 and the integer certificate attaining it. The experimental contribution is a complete equal-byte comparison implementing that choice. We have no proof of priority, no general compression record and no measurement of a joule reduction for this decoder.}
+\panel{\key{What remains open.} The specific mathematics to compare with prior work is the sharp real-weight minimax constant for four quadratic Walsh bases in dimension 32 and the direct proof on pages 11--12. The 16-point code itself is prior work. We have no proof of priority, no general compression record and no measurement of a joule reduction for this decoder.}
+\input{geometric.tex}
 \end{document}

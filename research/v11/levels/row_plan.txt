@@ -1,0 +1,22 @@
+Row selection amendment before opening either held-out experiment.
+The tuned Q4_K control won the validation panel among the original uniform
+arms. GPT-2's input widths are 768 or 3072. Both Q4_K and the new code have
+the same exact stride at those widths. Test the union of two row decoders.
+Allow a K row only if its first three scale pairs fall in the reversible
+27-bit-per-pair range. Always allow a level row. Preserve every code and
+decoded weight within a chosen row.
+
+Compare Koperand, a fresh uniform Q4_K control refitting affine metadata
+and codes, and the best earlier uniform Q4_0 control. For a row map compare
+with exactly its parent models and a matrix-wide allocator fed the same costs.
+Calibration selection uses error of the actual operand applied to each
+projection at teacher inputs plus a stated ridge on weight changes. Reuse of
+each source projection bias is allowed. All other parameters are fixed.
+Prices of competing encodings in stored bytes are exactly equal. Runtime
+memory and decoding cost need not be equal. Compare the two CPU kernels
+on real inputs, with a separate native check for the selected model.
+Choose a primary extension by lowest mean validation KL on the same 32
+validation windows, record all candidates, fix a familywise comparison set
+and freeze before opening either test. Conditional extensions do not replace
+the original mixed-vs-stock hypothesis. No deployment claim on KL alone.
+

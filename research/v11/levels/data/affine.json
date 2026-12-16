@@ -1,0 +1,1643 @@
+{
+  "sha256": "e7bbb0e949d638ed8ff467ad3ee767780d340dd81bb99f238ebc165a15f7d9a2",
+  "bytes": 205805888,
+  "projection": {
+    "h.0.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.0649473585407303,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 30175,
+            "changed": 26920,
+            "ratio": 0.015213578008115292,
+            "rejected": 0,
+            "pred": 0.07338845683817309,
+            "delta": 0.07338845669002286
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.02227884770319518,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 17046,
+            "changed": 15566,
+            "ratio": 0.008796974085271358,
+            "rejected": 0,
+            "pred": 0.03341661586129946,
+            "delta": 0.033416615995791904
+          }
+        }
+      ],
+      "drop": 0.19403127920640167,
+      "rejected": 0
+    },
+    "h.0.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.008640351611309069,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 15588,
+            "changed": 13624,
+            "ratio": 0.0230984166264534,
+            "rejected": 0,
+            "pred": 0.011757566274163812,
+            "delta": 0.011757566500231166
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.002720746713943727,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 8737,
+            "changed": 7787,
+            "ratio": 0.013202243484556675,
+            "rejected": 0,
+            "pred": 0.004441961180556706,
+            "delta": 0.004441961046934416
+          }
+        }
+      ],
+      "drop": 0.02756062220409674,
+      "rejected": 0
+    },
+    "h.0.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.05150560825352317,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 38511,
+            "changed": 33966,
+            "ratio": 0.01439666748046875,
+            "rejected": 0,
+            "pred": 0.06395299921900828,
+            "delta": 0.06395299919162584
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.020067659791405647,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 21731,
+            "changed": 19644,
+            "ratio": 0.008326212875545025,
+            "rejected": 0,
+            "pred": 0.02928737370855952,
+            "delta": 0.02928737366699577
+          }
+        }
+      ],
+      "drop": 0.16481363954776662,
+      "rejected": 0
+    },
+    "h.0.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.031235321245895134,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 62471,
+            "changed": 54272,
+            "ratio": 0.02300347201526165,
+            "rejected": 0,
+            "pred": 0.044750977102039305,
+            "delta": 0.04475097739743692
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.010325278300179349,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 40827,
+            "changed": 35590,
+            "ratio": 0.01508500799536705,
+            "rejected": 0,
+            "pred": 0.020922522726676204,
+            "delta": 0.02092252318034134
+          }
+        }
+      ],
+      "drop": 0.10723409609535667,
+      "rejected": 0
+    },
+    "h.1.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.037402992994916444,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 33534,
+            "changed": 29505,
+            "ratio": 0.0166744664311409,
+            "rejected": 0,
+            "pred": 0.044345777306405355,
+            "delta": 0.04434577761888629
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.013149327548627875,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 19533,
+            "changed": 17451,
+            "ratio": 0.009862263686954975,
+            "rejected": 0,
+            "pred": 0.021077076506057817,
+            "delta": 0.021077076351595787
+          }
+        }
+      ],
+      "drop": 0.11597517516143138,
+      "rejected": 0
+    },
+    "h.1.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.009901477814902313,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 23273,
+            "changed": 19923,
+            "ratio": 0.0337778739631176,
+            "rejected": 0,
+            "pred": 0.010527874171276883,
+            "delta": 0.010527874117376242
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.0025889402582293967,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 13341,
+            "changed": 11474,
+            "ratio": 0.0194532610476017,
+            "rejected": 0,
+            "pred": 0.005072179806602663,
+            "delta": 0.0050721796572988365
+          }
+        }
+      ],
+      "drop": 0.02809046825144049,
+      "rejected": 0
+    },
+    "h.1.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.050656075634471436,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 40393,
+            "changed": 35535,
+            "ratio": 0.01506169606000185,
+            "rejected": 0,
+            "pred": 0.05998348603048948,
+            "delta": 0.05998348614145854
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.01780268480758116,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 22767,
+            "changed": 20359,
+            "ratio": 0.0086292689666152,
+            "rejected": 0,
+            "pred": 0.026465808966570633,
+            "delta": 0.02646580894772045
+          }
+        }
+      ],
+      "drop": 0.15490805424087806,
+      "rejected": 0
+    },
+    "h.1.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.0236212684704867,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 54394,
+            "changed": 47671,
+            "ratio": 0.020205603912472725,
+            "rejected": 0,
+            "pred": 0.028394164348569027,
+            "delta": 0.028394164036082744
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.008455156641420807,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 36674,
+            "changed": 32153,
+            "ratio": 0.013628218322992325,
+            "rejected": 0,
+            "pred": 0.013449416857993344,
+            "delta": 0.01344941714452385
+          }
+        }
+      ],
+      "drop": 0.07392001123450417,
+      "rejected": 0
+    },
+    "h.2.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.0755043257790768,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 36442,
+            "changed": 32271,
+            "ratio": 0.0182376429438591,
+            "rejected": 0,
+            "pred": 0.08581669314920991,
+            "delta": 0.08581669360366169
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.026691448372530277,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 21415,
+            "changed": 19189,
+            "ratio": 0.010844477452337742,
+            "rejected": 0,
+            "pred": 0.04081646698243094,
+            "delta": 0.040816467072377904
+          }
+        }
+      ],
+      "drop": 0.2288289308411896,
+      "rejected": 0
+    },
+    "h.2.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.006394031659026848,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 16454,
+            "changed": 14275,
+            "ratio": 0.0242021344602108,
+            "rejected": 0,
+            "pred": 0.009140682418973511,
+            "delta": 0.009140682363055364
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.0021119934732860665,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 9733,
+            "changed": 8443,
+            "ratio": 0.0143144391477108,
+            "rejected": 0,
+            "pred": 0.0036317321504305716,
+            "delta": 0.0036317321692407104
+          }
+        }
+      ],
+      "drop": 0.021278440198177886,
+      "rejected": 0
+    },
+    "h.2.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.09146902738800759,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 41463,
+            "changed": 36772,
+            "ratio": 0.01558600552380085,
+            "rejected": 0,
+            "pred": 0.11159911894350105,
+            "delta": 0.11159911908753153
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.03338793499453277,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 23478,
+            "changed": 21176,
+            "ratio": 0.008975558914244175,
+            "rejected": 0,
+            "pred": 0.04815164342963046,
+            "delta": 0.048151642936572536
+          }
+        }
+      ],
+      "drop": 0.28460771857573,
+      "rejected": 0
+    },
+    "h.2.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.03346591465943635,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 56222,
+            "changed": 48529,
+            "ratio": 0.020569272339344025,
+            "rejected": 0,
+            "pred": 0.03762141416632447,
+            "delta": 0.03762141346439998
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.01335243839173796,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 36299,
+            "changed": 31470,
+            "ratio": 0.013338725082576275,
+            "rejected": 0,
+            "pred": 0.01922738581393557,
+            "delta": 0.019227386030352633
+          }
+        }
+      ],
+      "drop": 0.10366716999777659,
+      "rejected": 0
+    },
+    "h.3.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.09623078315759404,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 32986,
+            "changed": 29384,
+            "ratio": 0.016606083139777184,
+            "rejected": 0,
+            "pred": 0.1151755289792787,
+            "delta": 0.11517552962464495
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.034332803597358005,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 19074,
+            "changed": 17316,
+            "ratio": 0.009785969741642475,
+            "rejected": 0,
+            "pred": 0.053632304107103866,
+            "delta": 0.05363230413563003
+          }
+        }
+      ],
+      "drop": 0.2993714198805778,
+      "rejected": 0
+    },
+    "h.3.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.008271414409878566,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 10112,
+            "changed": 8932,
+            "ratio": 0.01514350064098835,
+            "rejected": 0,
+            "pred": 0.010872787503121277,
+            "delta": 0.01087278772169564
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.0029822923076814113,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 5479,
+            "changed": 4975,
+            "ratio": 0.008434719406068325,
+            "rejected": 0,
+            "pred": 0.004650855068664625,
+            "delta": 0.004650855152263201
+          }
+        }
+      ],
+      "drop": 0.026777349606022918,
+      "rejected": 0
+    },
+    "h.3.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.10070425082656687,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 39383,
+            "changed": 35097,
+            "ratio": 0.01487604808062315,
+            "rejected": 0,
+            "pred": 0.12031492889550365,
+            "delta": 0.12031492907772871
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.036848460327419286,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 22448,
+            "changed": 20363,
+            "ratio": 0.008630964905023575,
+            "rejected": 0,
+            "pred": 0.05311367822103186,
+            "delta": 0.053113678006327235
+          }
+        }
+      ],
+      "drop": 0.31098131902903775,
+      "rejected": 0
+    },
+    "h.3.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.02757825551535062,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 48558,
+            "changed": 41936,
+            "ratio": 0.0177747942507267,
+            "rejected": 0,
+            "pred": 0.032762871002949945,
+            "delta": 0.03276287054512793
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.009189346942689053,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 29608,
+            "changed": 25785,
+            "ratio": 0.010929107666015625,
+            "rejected": 0,
+            "pred": 0.014325262691973022,
+            "delta": 0.014325263346190874
+          }
+        }
+      ],
+      "drop": 0.08385574323338946,
+      "rejected": 0
+    },
+    "h.4.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.12016215778631711,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 29450,
+            "changed": 26138,
+            "ratio": 0.014771638438105583,
+            "rejected": 0,
+            "pred": 0.14754043540111522,
+            "delta": 0.14754043612975676
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.044755734379677115,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 16330,
+            "changed": 14746,
+            "ratio": 0.008333559148013592,
+            "rejected": 0,
+            "pred": 0.06796270704214574,
+            "delta": 0.06796270777855393
+          }
+        }
+      ],
+      "drop": 0.38042103340386757,
+      "rejected": 0
+    },
+    "h.4.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.009357596175493928,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 10361,
+            "changed": 9135,
+            "ratio": 0.0154876708984375,
+            "rejected": 0,
+            "pred": 0.012149841665575891,
+            "delta": 0.012149841342656204
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.003059557658641642,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 5481,
+            "changed": 4963,
+            "ratio": 0.00841437466442585,
+            "rejected": 0,
+            "pred": 0.0047683510041360575,
+            "delta": 0.0047683510257922335
+          }
+        }
+      ],
+      "drop": 0.029335345092611244,
+      "rejected": 0
+    },
+    "h.4.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.09412579756369685,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 37662,
+            "changed": 33291,
+            "ratio": 0.014110565185546875,
+            "rejected": 0,
+            "pred": 0.1090047645948336,
+            "delta": 0.1090047648883758
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.034035745249451715,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 20852,
+            "changed": 18768,
+            "ratio": 0.007954915054142475,
+            "rejected": 0,
+            "pred": 0.048532645260651555,
+            "delta": 0.04853264492847076
+          }
+        }
+      ],
+      "drop": 0.28569895487053076,
+      "rejected": 0
+    },
+    "h.4.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.028743767655977977,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 50033,
+            "changed": 42910,
+            "ratio": 0.0181876290589571,
+            "rejected": 0,
+            "pred": 0.034691999759068795,
+            "delta": 0.034691999320728195
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.009777006724093913,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 31887,
+            "changed": 27408,
+            "ratio": 0.011617024429142475,
+            "rejected": 0,
+            "pred": 0.016131776799848885,
+            "delta": 0.016131777146513045
+          }
+        }
+      ],
+      "drop": 0.0893445544085398,
+      "rejected": 0
+    },
+    "h.5.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.14488943676060817,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 28920,
+            "changed": 25506,
+            "ratio": 0.014414469711482525,
+            "rejected": 0,
+            "pred": 0.16811240362731078,
+            "delta": 0.16811240293809804
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.05229722026853787,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 15811,
+            "changed": 14241,
+            "ratio": 0.00804816372692585,
+            "rejected": 0,
+            "pred": 0.07319083934071464,
+            "delta": 0.0731908396981234
+          }
+        }
+      ],
+      "drop": 0.4384899074102367,
+      "rejected": 0
+    },
+    "h.5.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.01200809555741389,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 10018,
+            "changed": 8848,
+            "ratio": 0.0150010846555233,
+            "rejected": 0,
+            "pred": 0.013212122709737982,
+            "delta": 0.01321212280382934
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.004025062401550037,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 5314,
+            "changed": 4794,
+            "ratio": 0.008127848617732525,
+            "rejected": 0,
+            "pred": 0.005936017109793959,
+            "delta": 0.005936017114967704
+          }
+        }
+      ],
+      "drop": 0.03518129593830644,
+      "rejected": 0
+    },
+    "h.5.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.10054848085911713,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 37092,
+            "changed": 32791,
+            "ratio": 0.013898637145757675,
+            "rejected": 0,
+            "pred": 0.11625154066360893,
+            "delta": 0.11625154147589051
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.03632376418786582,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 20621,
+            "changed": 18721,
+            "ratio": 0.00793499406427145,
+            "rejected": 0,
+            "pred": 0.05170674128652615,
+            "delta": 0.051706741480112506
+          }
+        }
+      ],
+      "drop": 0.30483052235231073,
+      "rejected": 0
+    },
+    "h.5.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.036621288395395905,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 46712,
+            "changed": 40711,
+            "ratio": 0.017255570739507675,
+            "rejected": 0,
+            "pred": 0.04518949477105014,
+            "delta": 0.0451894944223214
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.013117475818701388,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 28146,
+            "changed": 24609,
+            "ratio": 0.0104306535795331,
+            "rejected": 0,
+            "pred": 0.020773720934684964,
+            "delta": 0.02077372090673957
+          }
+        }
+      ],
+      "drop": 0.11570198302140094,
+      "rejected": 0
+    },
+    "h.6.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.13021427184238463,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 27940,
+            "changed": 24664,
+            "ratio": 0.013938621617853642,
+            "rejected": 0,
+            "pred": 0.1463449985044237,
+            "delta": 0.14634499797538336
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.04759217455675213,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 16143,
+            "changed": 14509,
+            "ratio": 0.008199620991945267,
+            "rejected": 0,
+            "pred": 0.06921368025336283,
+            "delta": 0.06921367992673144
+          }
+        }
+      ],
+      "drop": 0.3933651257737258,
+      "rejected": 0
+    },
+    "h.6.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.013833240705672045,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 11441,
+            "changed": 10159,
+            "ratio": 0.0172237828373909,
+            "rejected": 0,
+            "pred": 0.02063082984755108,
+            "delta": 0.02063083003698861
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.005265622088868105,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 6161,
+            "changed": 5527,
+            "ratio": 0.0093705914914608,
+            "rejected": 0,
+            "pred": 0.008489202120342711,
+            "delta": 0.008489202136461163
+          }
+        }
+      ],
+      "drop": 0.048218896136039247,
+      "rejected": 0
+    },
+    "h.6.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.08901498226723356,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 37356,
+            "changed": 32865,
+            "ratio": 0.01393000315874815,
+            "rejected": 0,
+            "pred": 0.10646398466902374,
+            "delta": 0.10646398426325232
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.03310285729126054,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 20475,
+            "changed": 18405,
+            "ratio": 0.007801055908203125,
+            "rejected": 0,
+            "pred": 0.0464632705400109,
+            "delta": 0.04646327042931697
+          }
+        }
+      ],
+      "drop": 0.2750451002643763,
+      "rejected": 0
+    },
+    "h.6.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.04974044557216522,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 46777,
+            "changed": 40727,
+            "ratio": 0.017262352630496025,
+            "rejected": 0,
+            "pred": 0.057793076875900296,
+            "delta": 0.057793076630508255
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.016911975516356932,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 28879,
+            "changed": 25217,
+            "ratio": 0.0106883579865098,
+            "rejected": 0,
+            "pred": 0.02724975168668806,
+            "delta": 0.027249752195685734
+          }
+        }
+      ],
+      "drop": 0.15169525093072833,
+      "rejected": 0
+    },
+    "h.7.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.143336777251194,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 27058,
+            "changed": 23982,
+            "ratio": 0.013553195632994175,
+            "rejected": 0,
+            "pred": 0.1607424611376868,
+            "delta": 0.16074246150500904
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.0514884527877591,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 14941,
+            "changed": 13513,
+            "ratio": 0.007636741269379854,
+            "rejected": 0,
+            "pred": 0.07076784861627744,
+            "delta": 0.07076784911906259
+          }
+        }
+      ],
+      "drop": 0.4263355420451658,
+      "rejected": 0
+    },
+    "h.7.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.017409253226582887,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 11810,
+            "changed": 10432,
+            "ratio": 0.0176866315305233,
+            "rejected": 0,
+            "pred": 0.022741718251587162,
+            "delta": 0.022741718109356435
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.005838387419044785,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 6516,
+            "changed": 5896,
+            "ratio": 0.0099962018430233,
+            "rejected": 0,
+            "pred": 0.00964227360948477,
+            "delta": 0.009642273894577377
+          }
+        }
+      ],
+      "drop": 0.05563164301187812,
+      "rejected": 0
+    },
+    "h.7.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.08892553977205389,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 40310,
+            "changed": 35032,
+            "ratio": 0.0148484967648983,
+            "rejected": 0,
+            "pred": 0.10359744884547512,
+            "delta": 0.10359744880682303
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.03155602966227131,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 23545,
+            "changed": 20712,
+            "ratio": 0.008778889663517475,
+            "rejected": 0,
+            "pred": 0.04582133332608584,
+            "delta": 0.04582133377001711
+          }
+        }
+      ],
+      "drop": 0.2699003448170626,
+      "rejected": 0
+    },
+    "h.7.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.06631425874102469,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 46382,
+            "changed": 40354,
+            "ratio": 0.0171042550355196,
+            "rejected": 0,
+            "pred": 0.07918198716800305,
+            "delta": 0.0791819878799836
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.023099885361973688,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 27840,
+            "changed": 24367,
+            "ratio": 0.010328080505132675,
+            "rejected": 0,
+            "pred": 0.03607943551537786,
+            "delta": 0.036079435437982116
+          }
+        }
+      ],
+      "drop": 0.20467556520039965,
+      "rejected": 0
+    },
+    "h.8.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.12426098035583094,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 27498,
+            "changed": 24238,
+            "ratio": 0.013697871007025242,
+            "rejected": 0,
+            "pred": 0.13801667405447487,
+            "delta": 0.1380166722664864
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.0450674532444998,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 15511,
+            "changed": 14003,
+            "ratio": 0.007913660258054733,
+            "rejected": 0,
+            "pred": 0.06305933575477088,
+            "delta": 0.06305933652035878
+          }
+        }
+      ],
+      "drop": 0.37040443876230766,
+      "rejected": 0
+    },
+    "h.8.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.024652485762387988,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 10409,
+            "changed": 9217,
+            "ratio": 0.0156266950070858,
+            "rejected": 0,
+            "pred": 0.029903636279807605,
+            "delta": 0.029903636413273843
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.0083930182645582,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 5537,
+            "changed": 4991,
+            "ratio": 0.00846184603869915,
+            "rejected": 0,
+            "pred": 0.011837635723923745,
+            "delta": 0.011837635658651285
+          }
+        }
+      ],
+      "drop": 0.07478677536978494,
+      "rejected": 0
+    },
+    "h.8.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.08774928681694383,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 38138,
+            "changed": 33306,
+            "ratio": 0.014116923324763775,
+            "rejected": 0,
+            "pred": 0.09946660948280918,
+            "delta": 0.09946660985623093
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.031267078936268455,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 22044,
+            "changed": 19695,
+            "ratio": 0.00834782887250185,
+            "rejected": 0,
+            "pred": 0.04438377998269244,
+            "delta": 0.04438377959738657
+          }
+        }
+      ],
+      "drop": 0.2628667616678917,
+      "rejected": 0
+    },
+    "h.8.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.08608911413364098,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 48030,
+            "changed": 41717,
+            "ratio": 0.017681969329714775,
+            "rejected": 0,
+            "pred": 0.10293631825796593,
+            "delta": 0.10293631660285944
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.030244540407453155,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 29773,
+            "changed": 26173,
+            "ratio": 0.01109356340020895,
+            "rejected": 0,
+            "pred": 0.04935603740185763,
+            "delta": 0.04935603814428059
+          }
+        }
+      ],
+      "drop": 0.2686260155481395,
+      "rejected": 0
+    },
+    "h.9.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.13559171522161173,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 27752,
+            "changed": 24492,
+            "ratio": 0.0138414166867733,
+            "rejected": 0,
+            "pred": 0.1539037735783586,
+            "delta": 0.15390377303119346
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.050263772690223696,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 15385,
+            "changed": 13769,
+            "ratio": 0.007781417109072208,
+            "rejected": 0,
+            "pred": 0.06799698921988771,
+            "delta": 0.06799698866872461
+          }
+        }
+      ],
+      "drop": 0.4077562476286664,
+      "rejected": 0
+    },
+    "h.9.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.02788670468773904,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 9840,
+            "changed": 8806,
+            "ratio": 0.01492987759411335,
+            "rejected": 0,
+            "pred": 0.03297997572217109,
+            "delta": 0.032979976020609404
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.010262771596902084,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 5372,
+            "changed": 4858,
+            "ratio": 0.008236355148255825,
+            "rejected": 0,
+            "pred": 0.014325628171934529,
+            "delta": 0.014325627917165296
+          }
+        }
+      ],
+      "drop": 0.0854550789591342,
+      "rejected": 0
+    },
+    "h.9.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.0891641891459371,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 40550,
+            "changed": 35059,
+            "ratio": 0.014859940856695175,
+            "rejected": 0,
+            "pred": 0.10455887618895943,
+            "delta": 0.10455887570505812
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.03228292921037785,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 23504,
+            "changed": 20678,
+            "ratio": 0.00876447930932045,
+            "rejected": 0,
+            "pred": 0.047058606948435174,
+            "delta": 0.04705860683815072
+          }
+        }
+      ],
+      "drop": 0.27306460989864556,
+      "rejected": 0
+    },
+    "h.9.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.12066675548404246,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 47870,
+            "changed": 41894,
+            "ratio": 0.01775699108839035,
+            "rejected": 0,
+            "pred": 0.1532412941551257,
+            "delta": 0.1532412942986197
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.0431673487805235,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 28861,
+            "changed": 25311,
+            "ratio": 0.01072819996625185,
+            "rejected": 0,
+            "pred": 0.0702731024848056,
+            "delta": 0.07027310285854906
+          }
+        }
+      ],
+      "drop": 0.3873484999343238,
+      "rejected": 0
+    },
+    "h.10.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.14110344594513644,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 27827,
+            "changed": 24237,
+            "ratio": 0.013697306625545025,
+            "rejected": 0,
+            "pred": 0.15606481738142808,
+            "delta": 0.15606481925822246
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.04844182140405691,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 14976,
+            "changed": 13434,
+            "ratio": 0.00759209506213665,
+            "rejected": 0,
+            "pred": 0.06631545947166467,
+            "delta": 0.0663154592214939
+          }
+        }
+      ],
+      "drop": 0.41192554800441095,
+      "rejected": 0
+    },
+    "h.10.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.044533504848214424,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 10198,
+            "changed": 9064,
+            "ratio": 0.0153672955930233,
+            "rejected": 0,
+            "pred": 0.058737234349027174,
+            "delta": 0.05873723452201718
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.0160316579831105,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 5566,
+            "changed": 5078,
+            "ratio": 0.008609347976744175,
+            "rejected": 0,
+            "pred": 0.025361031413394294,
+            "delta": 0.02536103137797774
+          }
+        }
+      ],
+      "drop": 0.14466342778442973,
+      "rejected": 0
+    },
+    "h.10.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.09148175608498775,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 40249,
+            "changed": 34841,
+            "ratio": 0.014767540618777275,
+            "rejected": 0,
+            "pred": 0.10589744444453265,
+            "delta": 0.10589744391922179
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.03279097689335117,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 23994,
+            "changed": 21098,
+            "ratio": 0.0089424978941679,
+            "rejected": 0,
+            "pred": 0.04792392044967564,
+            "delta": 0.04792392009202143
+          }
+        }
+      ],
+      "drop": 0.2780940982904034,
+      "rejected": 0
+    },
+    "h.10.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.21349559911915053,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 51774,
+            "changed": 45172,
+            "ratio": 0.0191463902592659,
+            "rejected": 0,
+            "pred": 0.2671668158371569,
+            "delta": 0.2671668156878901
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.07468395693956073,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 32004,
+            "changed": 28147,
+            "ratio": 0.011930253356695175,
+            "rejected": 0,
+            "pred": 0.12889365568097633,
+            "delta": 0.12889365605934006
+          }
+        }
+      ],
+      "drop": 0.6842400475589576,
+      "rejected": 0
+    },
+    "h.11.attn.c_attn.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.15764737187695074,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 27165,
+            "changed": 23903,
+            "ratio": 0.013508549891412258,
+            "rejected": 0,
+            "pred": 0.17696378249704384,
+            "delta": 0.17696378462109696
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.055861016577671285,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 14973,
+            "changed": 13513,
+            "ratio": 0.007636741269379854,
+            "rejected": 0,
+            "pred": 0.07750488868783265,
+            "delta": 0.07750488873643269
+          }
+        }
+      ],
+      "drop": 0.4679770586010389,
+      "rejected": 0
+    },
+    "h.11.attn.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.11592123324559056,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 10737,
+            "changed": 9532,
+            "ratio": 0.0161607526242733,
+            "rejected": 0,
+            "pred": 0.12620289090599301,
+            "delta": 0.12620288595734608
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.021634461597473873,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 5810,
+            "changed": 5216,
+            "ratio": 0.00884331576526165,
+            "rejected": 0,
+            "pred": 0.04551108084644528,
+            "delta": 0.045511082462545094
+          }
+        }
+      ],
+      "drop": 0.3092696629635895,
+      "rejected": 0
+    },
+    "h.11.mlp.c_fc.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.09633509867955661,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 36777,
+            "changed": 32656,
+            "ratio": 0.0138414166867733,
+            "rejected": 0,
+            "pred": 0.10117117433143047,
+            "delta": 0.1011711741266583
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.0334482735004146,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 20492,
+            "changed": 18592,
+            "ratio": 0.00788031704723835,
+            "rejected": 0,
+            "pred": 0.043981418927209845,
+            "delta": 0.0439814190402974
+          }
+        }
+      ],
+      "drop": 0.27493596408926707,
+      "rejected": 0
+    },
+    "h.11.mlp.c_proj.weight": {
+      "passes": [
+        {
+          "metadata": {
+            "drop": 0.34287837241525243,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 57318,
+            "changed": 49867,
+            "ratio": 0.021136390045285225,
+            "rejected": 0,
+            "pred": 0.4406370426683814,
+            "delta": 0.44063704366784134
+          }
+        },
+        {
+          "metadata": {
+            "drop": 0.12456057337687419,
+            "rejected": 0
+          },
+          "codes": {
+            "flips": 36406,
+            "changed": 31779,
+            "ratio": 0.013469696044921875,
+            "rejected": 0,
+            "pred": 0.21781205211490853,
+            "delta": 0.21781205316270458
+          }
+        }
+      ],
+      "drop": 1.1258880191296883,
+      "rejected": 0
+    }
+  },
+  "threads": 1,
+  "source": {
+    "affine.py": "030a2219eb2e91c417200e15322179b856636b706bcf34f94a55c82e7cbe69d7",
+    "meta.cpp": "5bcdfe53f7ac6346599e52613bc3de92326ef823c645aafff4c189ea63b60bc3"
+  }
+}

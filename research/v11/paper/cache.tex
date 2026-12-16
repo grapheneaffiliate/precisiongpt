@@ -1,0 +1,327 @@
+\input{style.tex}
+\newcommand{\paperid}{05}
+\newcommand{\headname}{Full-support records}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\dist}{\mathcal D}
+\newcommand{\nw}{\mathcal N}
+\newcommand{\Ce}{\mathcal C}
+\newcommand{\pgr}{\texttt{PGR2}}
+\linespread{1.11}
+\beginpaper
+\artitle{Can one byte beat every 256-value table?}{COMPRESSION \quad / \quad GPT-2 AND QWEN3 PROBABILITIES}{Can one byte beat every\\256-value table?}
+One byte can identify 256 values. A record of $n$ bytes can do more than repeat the same 256 choices $n$ times. We use this distinction to test a precise claim about saving the \emph{whole} next-token distribution, including the long tail.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west,font=\sffamily\small\bfseries,text=grayblue]at(0,1.87){A single table, chosen separately for each prediction};
+\fill[grayblue] (0,1.07) rectangle (14.15,1.65);
+\node[font=\sffamily\small\bfseries,text=white] at (7.075,1.36){8 bits per token ID \quad / \quad up to 256 different probabilities};
+\node[anchor=west,font=\sffamily\small\bfseries,text=jade]at(0,.65){Our GPT-2 record};
+\fill[copper] (0,-.15) rectangle (.139,.43);
+\fill[grayblue] (.139,-.15) rectangle (5.37,.43);
+\fill[jade] (5.37,-.15) rectangle (14.15,.43);
+\node[font=\sffamily\small\bfseries,text=white]at(2.75,.14){Memberships};
+\node[font=\sffamily\small\bfseries,text=white]at(9.76,.14){Variable-size alphabets and padding};
+\node[anchor=west,text=copper,font=\sffamily\footnotesize]at(0,-.52){The thin band pays for all 29 group descriptors. Both rows allow a 16-byte header.};
+\end{tikzpicture}
+\end{center}
+
+\input{cachelead.tex}
+
+\sub{Why compare with a bound?}
+Picking a weak eight-bit table would make the conclusion depend on a particular implementation. Instead we allow the opponent to inspect the source, select any 256 positive real probabilities, assign them arbitrarily and normalize. Its entire table is free. We lower-bound the best possible loss in that class. A strict separation from this lower bound excludes every member at once.
+
+\panel[peach]{\textbf{Scope.} Other grouped, variable-rate, vector or predictive formats can also exceed 256 distinct output values. The comparison does not cover all one-byte formats. It measures the cost of representing a completed prediction. Weight files, model quality, latency and power have separate tests.}
+
+\topic{01}{What does a record store?}{SETUP}
+Let $p$ be one complete teacher distribution over $n$ outcomes. All entries are positive. We minimize forward divergence in nats,
+\[
+ \KL(p\Vert q)=\sum_i p_i\ln(p_i/q_i).
+\]
+The direct use case is retaining teacher predictions for reuse, for example in offline distillation. A decoder should be able to recover every entry in token ID order without access to the teacher, prompt, ranks or a hidden dictionary.
+
+\sub{Two distinct sets of admissible distributions}
+A single $K$-value table can represent any positive normalized $q$ with $|\{q_i\}|\le K$. The ideal competitor is
+\[
+ D_K(p)=\min_{q:\,|\{q_i\}|\le K}\KL(p\Vert q).
+\]
+This comparator is generous. It allows an arbitrary table for each context, infinitely precise centers, arbitrary token assignments and a common normalization at no additional cost. A signed or unsigned eight-bit scalar code followed by a deterministic common table and global rescaling falls in the class.
+
+Our grouped format has a different constraint. It may use local scales and different numbers of levels, but all information needed by the decoder must fit into $n+16$ bytes. Each entry remains positive. Actual payloads, membership codes, table sizes and padding are recorded and decoded. The protocol also includes real fixed-width and variable-width comparison files.
+
+\sub{Two questions to keep apart}
+\key{Can the grouped representation win?} If a candidate's verified upper bound is below a verified lower bound on $D_{256}$, every member of that class loses on that source.
+
+\key{Which part helps?} The same grouped representation can be run with a different error curve, a restricted menu or a fixed rounding rule. Those comparisons isolate parts of the method. They are empirical, even when the class comparison is certified.
+
+\panel[peach]{\textbf{A counterexample with 4,309 distinct probabilities.} Apply softmax to independent standard normal draws from NumPy seed 41771. A 242-value table with free means scores $13.415$ millionths of a nat. The deterministic packet scores $17.832$, and one stochastic draw from note 06 scores $19.344$. The table wins both comparisons. We tried multiple cuts after this case arose during package testing. \file{norm/boundary.py}{boundary.py} verifies the signs directly with rational log enclosures. A uniform source also precludes strict improvement since $D_{256}=0$.}
+
+\topic{02}{The best shared table is a segmentation}{CLASS LOWER BOUND}
+Sort $p_1\le\cdots\le p_n$. Pairing a larger $p_i$ with a smaller $q_i$ can only decrease $\sum_i p_i\ln q_i$ relative to the sorted pairing. Thus some best table has contiguous runs. Write $S_{ij}=\sum_{i<k\le j}p_k$ and $m=j-i$. For a fixed partition, the best mass assigned to a run is its own total $S_{ij}$. This follows by minimizing the KL between the run masses. Each entry in the run then receives $S_{ij}/m$.
+
+\panel{\key{Exact comparator.}\enspace Let $\mathcal P$ range over partitions of the sorted indices into at most $K$ nonempty runs. Then
+\[
+ \boxed{\ D_K(p)=\sum_i p_i\ln p_i-
+ \max_{\mathcal P}\sum_{(i,j]\in\mathcal P}
+ S_{ij}\ln\frac{S_{ij}}{j-i}.\ }
+\]
+Tied entries can appear in either order without changing the optimum.}
+Equivalently, for the matrix $A_{\mathcal P}$ averaging within each class,
+$D_K(p)=\min_{\mathcal P} H(A_{\mathcal P}p)-H(p)$ with $H(p)=-\sum_i p_i\ln p_i$. The latter identity also holds before sorting if the partitions range over arbitrary classes.
+
+\sub{A certificate from any price}
+Write $R(i,j)$ for an upper bound on the reward of a run in the maximization. Pick any penalty $\pi\ge0$ and real potentials $F_0,\ldots,F_n$ satisfying
+\[
+ F_0=0,\qquad F_j\ge F_i+R(i,j)-\pi\qquad (0\le i<j\le n).
+\]
+Every partition with $k\le K$ has reward at most $F_n+k\pi\le F_n+K\pi$, by telescoping along its boundaries. A single feasible price and set of potentials suffice to lower-bound the best table's KL.
+
+\note{The producer tries up to 16 prices, starting near $2\times10^{-8}$ in probability units. It uses active-line intersections and a heuristic to pick subsequent trials. This search can affect tightness. Validity needs only a checked price and the displayed inequalities.}
+
+\topic{03}{How to verify a quadratic set of inequalities}{ORDER STRUCTURE}
+The ordered weights make the check tractable. Assume the reward has the form
+\[
+ R(i,j)=(j-i)\,g(S_{ij}/(j-i))
+\]
+for a convex function $g$. This includes $x\ln x$ and our piecewise-linear upper envelope after a scale change. For $a<b<c<d$ we have
+\[
+ R(a,c)+R(b,d)\ge R(a,d)+R(b,c).
+\]
+To see why, the means of $(a,c]$ and $(b,d]$ bracket both the mean of the combined interval and that of $(b,c]$. The two pairs have identical total counts and mass, counting the overlap twice. The chord through the two outer means thus upper-bounds the inner pair's reward. Equal outer means give equality.
+
+\sub{Two different computations}
+For fixed $i<i'$, the advantage of predecessor $i'$ over $i$ in column $j>i'$ is nondecreasing in $j$. Adding $F_i$ to a row does not change the inequality. This property is often called anti-Monge.
+
+\key{Producer.} The dynamic program sets each $F_j$ to the largest incoming value. It keeps a queue of winning origins and the first column where each wins, inserting new origins by a suffix search. It reports its final segment count, the selected price and the numerical lower bound.
+
+\key{Verifier.} Treat the supplied potentials as fixed numbers. In the middle column find the rightmost maximizing eligible predecessor by scanning the available range. The rightmost winner in every earlier column is no farther right. The rightmost winner in every later column is no farther left. This remains true with the triangular mask $i<j$ because each new eligible origin is to the right. Recurse on both ranges, sharing the midpoint winner as a possible endpoint.
+
+The total width scanned at each depth is $O(n)$ and the depth is $O(\log n)$. At every column the verifier compares the exact maximum to the supplied potential. It need not reproduce the producer's queue or its choice of price.
+
+\panel{Prefix sums make each reward query constant time in machine arithmetic. The verification in \file{norm/audit.py}{audit.py} uses arbitrary-precision Python integers for the decisive comparisons.}
+
+\topic{04}{An integer upper envelope for each interval}{DIRECTED ARITHMETIC}
+Regard a source file as positive binary64 numbers divided by their exact sum. For a fast integer comparison, round the raw entries down in units of $1/W$, $W=2^{56}$, clamp to at least one and correct the difference at a largest entry. Let $w_i$ be the resulting positive integers summing to $W$. The common $\ln W$ terms cancel in the segmentation formula. In integer mass units the reward of a run of size $m$ and mass $s$ is $m g(s/m)$ with $g(x)=x\ln x$ on $[1,W]$.
+
+\sub{Overestimate the reward, underestimate the loss}
+On the base octave $[1,2]$, take $N=2^{15}$ and the nodes $j/N$, $N\le j\le 2N$. Round each logarithm upward and multiply by its node. Interpolate the heights linearly. Convexity of $x\ln x$ makes this a pointwise upper bound. The verifier also checks that the slopes increase, as needed on page 4.
+
+If $x=2^e z$ with $1\le z\le2$, use
+\[
+ \bar g(x)=2^e\big(\bar g(z)+e z\,\overline{\ln 2}\big)
+\]
+for $e\ge1$, where $\bar g(z)$ denotes the base interpolation. The two endpoint choices enforce agreement across octave boundaries. The slope on the right of a join is at least the slope on the left, checked once on the base octave.
+
+\sub{Why integer evaluation works}
+Each node logarithm has denominator $2^{48}$. After selecting a chord the run reward is linear in the mass and count. All scaled rewards are integers at scale $2^{48}N$. The code evaluates them in signed 128-bit arithmetic, then checks the primary comparison by a separate Python implementation. The cost of loose upward rounding is a potentially weaker bound.
+
+\panel{\key{Sign check.} An overestimated reward gives an underestimated optimum error. A low measured loss alone would not prove a win. The candidate must be bounded from above and the shared-table optimum from below.}
+
+
+\topic{05}{Logarithms and transfer to the saved vectors}{ROUNDING}
+For $1\le x\le2$ set $z=(x-1)/(x+1)\le1/3$. Use
+\[
+ \ln x=2\sum_{j=0}^{m-1}\frac{z^{2j+1}}{2j+1}+R_m,\qquad
+ 0\le R_m\le\frac{2z^{2m+1}}{(2m+1)(1-z^2)} .
+\]
+The fast routine scales the argument to $[1,2]$, drops fractional bits beyond 60 and uses 20 terms in downward arithmetic at scale $2^{60}$. The discarded mantissa affects its log by at most one unit at that scale. The downward approximation to $z^2$ loses at most $1+2/3$ units. An odd-power error of two units propagates to at most $2/9+(1+2/3)/3+1<2$. Each doubled, divided summand loses at most six units and the tail less than one. Even after adding up to 126 copies of $\ln2$ and dropping 12 further bits, adding 16 units at scale $2^{48}$ safely covers the loss.
+
+The independent verifier uses 33 terms at scale $2^{96}$, flooring the squared ratio directly. A power loses at most two units, each doubled and divided summand at most five, and the tail less than one. The guard is 168 units. It checks every base node against this second enclosure.
+
+\sub{Bound the effect of the source conversion}
+Let $p_i^0$ be raw binary64 entries, $p=p^0/\sum p_i^0$, $a_i=\lfloor Wp_i^0\rfloor$ and
+\[
+ \tau=\frac{n+\sum_i |a_i-w_i|}{W}.
+\]
+The total variation from $p$ to $w/W$ is at most $\tau$ by the triangle inequality, including the normalization correction. The entropy change of either vector, including after a common class-averaging map, is at most $\tau\ln(\mathrm e n/\tau)\le55\tau$. Indeed, use a coupling with mismatch probability equal to total variation and bound the conditional entropy by the binary entropy of mismatch plus its probability times $\ln n$. Here $n\le2^{20}$ and $1/W\le\tau<1/2$.
+
+This yields a $110\tau$ allowance for $D_K$. For a fixed candidate with positive raw entries $q_i^0\le1$, the allowance is $\tau(55-\min_i\ln q_i^0)$ by bounding the range of the linear cross-entropy term.
+
+\topic{06}{Cancel the entropy and check the margin again}{SECOND VERIFIER}
+Suppose the solver provides a proposed price and potentials in integer mass units, with the common arithmetic scale removed. Put $A=F_n+K\pi$. The shared-table optimum minus the candidate's loss for source $w/W$ is at least
+\[
+ \ln W-\frac{A}{W}+\sum_i\frac{w_i}{W}\ln q_i^0-\ln\sum_i q_i^0.
+\]
+The source entropy cancels, so an independent check of the difference needs fewer error allowances than two separate evaluations.
+
+\sub{Exact decision on recorded data}
+The check rounds log entries downward, bounds $\ln z\le z-1$ for the candidate's total and subtracts $\tau(55-\min_i\ln q_i^0)$ for the source change. Only one entropy continuity term remains, for the average over a partition. Because this bound is uniform in the partition, it also holds for the optimum. A strictly positive result proves a win on that source.
+
+The verifier checks that its direct bound on the difference is at least the reported lower-minus-upper value. The main results use the more conservative separate bounds. A direct bound can be valid and still fail to distinguish a close pair. Such cases would be inconclusive.
+
+\panel{\key{Audit trail.} \file{norm/palette.cpp}{palette.cpp} proposes the fee and potentials. \file{norm/audit.py}{audit.py} checks the log nodes, slope monotonicity and all predecessor inequalities, then verifies the direct margin. The Python check uses the C++ library to obtain proposals. Its acceptance conditions do not assume the optimizer found the right answer.}
+\sub{Why archive relabeled vectors?}
+Each saved proof file contains a joint permutation of the input, the decoded distribution and the complete candidate record. The run checks that the packet reindexes back to the original bytes and that decoding commutes with the permutation. Sorting both probability vectors together leaves all KL values, level counts and class lower bounds unchanged. It removes the need to redistribute prompts or vocabulary IDs with the proof files.
+
+\note{The archive retains all code lengths even for a sorted record. Its ZIP or NPZ size is never used as the candidate byte count.}
+
+\topic{07}{The grouped representation}{PACKING}
+Sort by decreasing source probability with deterministic ties. Let $P$ be the largest power of two no greater than $\lfloor n/3\rfloor$. Starting at the top of the ranking use groups of sizes $2,2,4,8,\ldots,P/2$. These sum to $P$. Use their reversal at the bottom. The center has $n-2P$ tokens. Group sizes are known from $n$ alone.
+
+\sub{Pay for membership in original vocabulary order}
+Construct a binary Huffman code from the group sizes using insertion order to break ties. Emit one group label for each vocabulary ID. The known frequencies fix the exact length, even as the ranking changes. Inside each group, codes occur in vocabulary order. No extra permutation is needed.
+
+\sub{Make non-power-of-two alphabets real}
+Each group of $m$ digits $k_j\in\{0,\ldots,C-1\}$ uses the integer
+\[
+ U=\sum_{j=0}^{m-1} k_j C^j,\qquad
+ r(m,C)=\operatorname{bitlength}(C^m-1)=\lceil m\log_2 C\rceil .
+\]
+When $C=1$ the length is zero. We pack the exact integer using the least significant bit first. Balanced multiplication and division avoid a long chain of individual big-integer updates. Each group stores one binary64 mass, one binary64 log step and a one-byte alphabet index. There are 144 possible $C$ values, the integers 1 to 64 plus the distinct rounded $2^{j/8}$ for $48\le j\le128$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Cost & GPT-2 & Qwen3\\\midrule
+Vocabulary entries & 50,257 & 151,936\\
+Header, bytes & 16&16\\
+Groups &29&31\\
+Group descriptors, bytes&493&527\\
+Huffman membership, bits&148,553&348,536\\
+Digits and final padding, bits&249,559&862,736\\\midrule
+\textbf{Total, bytes}&\textbf{50,273}&\textbf{151,952}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{The reader checks counts, code validity, positive entries and the zero padding of at most seven final bits. The allowed input size and log span are documented with the code.}
+
+\topic{08}{Allocate only on realized costs}{OPTIMIZATION}
+For a group with mass $P$ and conditional vector $p^g$, the decoder reconstructs probabilities proportional to $e^{-d k_i}$ within the group. Choose $d$ just above its log span divided by $C-1$ for $C\ge2$. Flat groups and $C=1$ use a constant. For each candidate $C$, sweep the common phase as in note 06, page 4, to compute the conditional forward KL. This is done on the source distribution itself without consulting the next-token label.
+
+With group totals $P,Q$ and conditionals $p^g,q^g$, the chain rule gives
+\[
+ \KL(p\Vert q)=\KL(P\Vert Q)+\sum_g P_g\KL(p^g\Vert q^g).
+\]
+The first term is constant as we choose levels, up to final floating-point normalization. It is included when scoring the decoded record.
+
+\sub{An integer budget with a safe pruning rule in exact arithmetic}
+Write $c_{gj}$ for a weighted cost, $r_{gj}$ for its integer length, and $B$ for bits left after labels and tables. First find a feasible power-of-two schedule of cost $U$. For any nonnegative price $\lambda$ let
+\[
+ m_g=\min_j(c_{gj}+\lambda r_{gj}),\quad
+ L=\sum_g m_g-\lambda B,\qquad
+ z_{gj}=c_{gj}+\lambda r_{gj}-m_g.
+\]
+Every feasible schedule using option $j$ in group $g$ costs at least $L+z_{gj}$. Remove an option only if this exceeds $U$. The remaining dynamic program minimizes cost at each integer length and accepts totals in $[B-7,B]$. The price can be suboptimal without invalidating the rule.
+
+The implementation sorts and adds binary64 costs and uses a numerical cushion for pruning. The bit accounting is exact. We do not rely on optimizer exactness to establish the class comparison.
+
+\panel{\key{Ablations.}\enspace Reoptimize with rounding phase fixed to one half, with only power-of-two alphabets, or with the measured 16-level costs scaled by $[15/(C-1)]^2$ for $C\ge2$. The last control keeps the actual one-level cost. All use the same byte limit.}
+
+\topic{09}{Controls that can choose their own normalization}{SCALAR BASELINES}
+For a positive code vector $v$ with global normalization $\nw(v)=v/\sum_i v_i$, use the elementary tangent identity for a logarithm. For any finite feasible set $\Ce$,
+\[
+ \boxed{\min_{v\in\Ce}\KL(p\Vert\nw(v))=
+ \min_{\lambda>0}\left[\min_{v\in\Ce}
+ \left(\lambda\sum_i v_i-\sum_i p_i\ln v_i\right)
+ -1-\ln\lambda-H(p)\right].}
+\]
+At fixed $v$ the minimizing price is the reciprocal of its total. At fixed price, moving one coordinate from $a$ to $b>a$ helps precisely when
+\[
+ \frac{p_i}{\lambda}>\frac{b-a}{\ln b-\ln a}.
+\]
+This logarithmic mean is also the integral of $a^{1-t}b^t$ over $0\le t\le1$. Here it follows from an exact cost difference for positive scalars.
+
+\sub{Ten shared scalar tables}
+Use two unsigned integer tables proportional to $2^{-e}(1+j/2^r)$ with $(4,4)$ or $(5,3)$ exponent and fraction bits. All exponent patterns are used. These are custom positive tables. Also use eight rounded integer log tables $v_j=\operatorname{round}(2^{40-j/D})$, $0\le j\le255$, for $D$ in $\{8,10,12,14,16,18,20,24\}$. Choose the best realized table for each source with the table ID in the header.
+
+\sub{Two mixed-width bitmap controls}
+The payload includes one flag per entry. $\lfloor n/4\rfloor$ entries receive ten bits using a $(5,5)$ table and the rest receive six bits using a $(5,1)$ table. Total payload is $7n+4\lfloor n/4\rfloor$ bits before zero padding. The first control selects the largest probabilities. The second chooses the entries with the greatest improvement at each price. This is optimal at a fixed price because the fine-slot count is fixed and costs are separable.
+
+\note{The bitmap controls can use more than 256 reproduction values. Their measurements are additional empirical comparisons, outside the class certificate.}
+
+\topic{10}{Why searching the scalar price is sufficient}{CONTROL SOLVER}
+Let $F(\lambda)$ be the inner minimum on page 10. It is the lower envelope of affine functions and hence concave. The target objective includes $-\ln\lambda$ and can have multiple local minima. We do not assume that a stationary point is global.
+
+\sub{Use chords to certify intervals}
+Across $[a,b]$, join lower endpoint estimates by a line $m\lambda+c$. This chord is below the true $F$ by concavity. A lower bound on the best cross-entropy in the interval is
+\[
+ \min_{\lambda\in[a,b]}(m\lambda+c-1-\ln\lambda).
+\]
+For a positive slope use $\lambda=\operatorname{clip}(1/m,a,b)$. If the slope is nonpositive the minimum is at $b$. An actual normalized code gives a feasible upper bound. Split the interval with the smallest lower bound until the gap is small, the cap is reached or no finer representable midpoint remains.
+
+\sub{What is certified}
+For the ten shared tables and two bitmap controls the target weights sum to $2^{52}$ after flooring, clamping and correcting a mode. The price is sampled at multiples of $2^{-78}$, bracketing every possible optimal reciprocal total. The interval lower bound covers \emph{all real prices} in that bracket. The cost numerator uses scale $2^{100}$. Logarithms use the enclosure from page 6, with upward logs for lower costs and a correction for feasible upper costs. Decreasing secant slopes are checked on each rounded table. Ties give the same fixed-price optimum.
+
+The requested gap is $2^{-26}$ nats and the endpoint cap is 16,384. The bound concerns optimization at the dyadic source. A separate measurement always evaluates the decoded record on the original vector. The class-wide result on pages 3--7 uses its own comparator and covers the original source.
+\panel{\key{Why keep both?} Actual controls show how a deployable scalar or bitmap code behaves. The shared-table bound answers whether the result could disappear if someone chose better centers or a better scalar encoder.}
+
+\topic{11}{Which inputs count}{FROZEN TEST}
+The public \href{https://github.com/grapheneaffiliate/precisiongpt/tree/d75e847bd411bc48a8ef3f75af4e0367aa86082e/research/v11/norm}{commit d75e847} fixes the source, metrics, controls, bootstrap seeds, tokenizer and model digests and test windows before scoring. Four validation contexts per model were used in development. The teachers and dataset have been studied previously. No claim is made about exclusion from pretraining.
+
+\sub{One distribution per context}
+Join the raw WikiText-2 test rows with newlines. Tokenize separately for each model. Split into consecutive complete 65-token chunks and permute once. Take the first 64 tokens of each selected chunk, obtain full-vocabulary logits and score the next-token distribution. No teacher probability comes from later text. The 65th token is used only for the descriptive next-token hit.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& GPT-2 small & Qwen3-0.6B\\\midrule
+Permutation seed&72&7204\\
+Zero-based offsets, end excluded&$[3650,3714)$&$[2600,2632)$\\
+Contexts&64&32\\
+Prediction positions per context&1&1\\
+Batch&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use four CPU inference threads, FP32 operations, the tied output head and FP64 softmax. The different tokenizers define different prediction events, so the two panels are never pooled.
+
+\sub{Decision}
+Require every verified candidate upper bound to be below that context's best-256 lower bound. Require also a ratio of mean bounds below 0.5 with its one-sided 97.5th percentile below 0.5 separately on each panel. Resample entire paired contexts with replacement 50,000 times using seeds 197014 and 197015. This allocates a nominal 0.025 one-sided error budget to each model. The approximate bootstrap assumes representative independent contexts. Chunks can share a document, so these intervals warrant caution.
+
+\note{The tests for larger tables and the ordinary paired intervals for ablations are descriptive. An inequality for an archived vector is deterministic and does not require a bootstrap.}
+
+
+\input{cachetables.tex}
+\topic{14}{Reproduce a certificate}{OFFLINE CHECKS}
+The research tree contains both models' relabeled predictions and one packet per source. No download of model weights is needed to replay the record metrics or to audit the primary inequalities.
+
+\sub{From the research directory}
+\begin{verbatim}
+python norm/stats.py
+bash norm/build.sh
+python norm/audit.py
+python norm/audit.py --all
+\end{verbatim}
+The first command checks the original program hashes, context IDs, packet and proof hashes, bit totals and decoded losses. It regenerates the paired intervals. The audit defaults to one context per model. The full option verifies every primary price certificate. The compiled helper uses C++17 with 128-bit integer support on x86-64 Linux. See the kit's instructions for the versions and the clean-copy workflow.
+
+\sub{Independent small cases}
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Count\\\midrule
+Logarithm enclosures & 2,540\\
+Small enumerated scalar problems &144\\
+Code vectors inspected in those problems &23,520\\
+Phase cases and additional log-grid enumeration &256 + 220\\
+Dynamic program checks &11 + 25\\
+Ordered-segmentation tests &95\\
+Digit conversion cases &1,008\\
+Packet checks &70 + 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+The tests include direct comparison with small quadratic recurrences and deliberate corruption checks. They exercise implementation details. Validity of the bound still rests on the inequalities and rounding directions proved here.
+
+\panel{\key{Where to look.} \file{norm/protocol.txt}{protocol.txt} defines the test. \file{norm/data/report.json}{report.json} contains the comparisons. The \texttt{metrics.csv} files retain code hashes, per-window metrics, all schedules, fees and bounds. \file{norm/data/audit.json}{audit.json} contains the second verifier's individual primary margins.}
+
+\topic{15}{Prior work and limits}{PERSPECTIVE}
+{\small
+\key{Scalar clustering.} One-dimensional Bregman clustering and interval dynamic programs have a substantial literature. See Nielsen and Nock, \arx{1403.2485}{\emph{Optimal interval clustering}}, and Gr{\o}nlund et al., \arx{1701.07204}{\emph{Fast Exact k-Means, k-Medians and Bregman Divergence Clustering in 1D}}. Ordered partitions, Monge optimization, scalar penalties and greedy Huffman codes are established tools.
+
+\key{Distribution approximation.} B\"ocherer and Geiger, \arx{1307.6843}{\emph{Optimal Quantization for Distribution Synthesis}}, and Geiger and B\"ocherer, \arx{1601.06039}{\emph{Greedy Algorithms for Optimal Distribution Approximation}}, study constraints such as multiples of a common probability unit. A cap on the number of distinct reproduced values is different. Luo et al., \arx{2611.33811}{\emph{Quantization and Codebook Stability of Euclidean and KL Lattice Quantizers}}, treat shifted and scaled lattices in the simplex.
+
+\key{Neural applications.} Ryskulov et al., \arx{2608.03796}{\emph{Efficient Knowledge Distillation for LLMs}}, address offline top-$K$ logits. Cavalcanti and Wilson, \arx{2608.12026}{\emph{SoftWater}}, allocate precision across classes of a softmax output layer. See also \arx{2609.31291}{\emph{Softmax Reparameterization for Output-Head Quantization}}. Those head methods operate on weights. Our codec processes an already-computed probability vector and preserves every vocabulary entry.
+
+\key{Reproducibility.} The model and dataset inputs are pinned by digest. The public artifact includes numerical data, code and licenses listed in the reproduction kit. It contains no private prompts. The note is a research result awaiting independent review.}
+
+\sub{The narrow contribution}
+The proposed contribution combines exact byte accounting for a variable-alphabet distribution record with a machine-checkable comparison to \emph{all} shared $K$-level tables on each saved vector. The sequential link to note 06 is the stronger question of whether rounding can preserve the source mean while retaining a strict comparison for every draw.
+
+\panel[peach]{This test cannot establish a universal best codec. A different group layout or predictive model can beat the restricted table class as well. A production study would also need encoding and reading speed, memory traffic, training behavior and a power measurement at the intended workload.}
+\input{inverse.tex}
+\input{invresults.tex}
+\end{document}
+

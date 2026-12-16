@@ -1,0 +1,27 @@
+\topic{17}{What an energy claim would take}{MEASUREMENT BOUNDARIES}
+\sub{Separate evidence from another system}
+The public \href{https://huggingface.co/datasets/aditiPatodiya/code-llm-gguf-energy-per-solve/tree/bf11619fcc8c2db57b15803579fc1fc18e8969eb}{per-task and per-file tables} from \arx{2611.17605}{Aditi Patodiya} allow a direct check of a different inference experiment. We matched 542 coding task IDs for Qwen2.5-Coder-Instruct 3B on an Apple M2. The source used one-second samples of the CPU, GPU and memory rails, above an idle reference, over request-to-response windows. It reports the sum of these marginal energies. There is no phase breakdown for this comparison.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Published file & Solves & Generated tokens & Marginal J & J/token\\\midrule
+FP16 &359 &88,602 &41,686.30 &0.47049\\
+Q4\_K\_M &366 &86,426 &25,402.62 &0.29392\\\bottomrule
+\end{tabular}
+\end{center}
+
+The pooled joules per output token decreased by \textbf{37.53\%} on those runs. The task counts, output lengths, software, model and device matter. This is external context. No number in this table measures a PrecisionGPT model or a BitNet kernel. The public inputs are attributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Our aggregation is in \file{energy/context.py}{energy/context.py}.
+
+\sub{A falsifiable local test}
+For the CPU release, fix the exact model files, prompts, thread pinning, 64-token inputs, 32-token greedy outputs, batch one and power mode. On a dedicated machine read an actual package energy counter across the prefill and cached steps separately. Log its domain, resolution, wrap modulus and read times. Verify nonzero deltas and repeat counter readings around enough requests to resolve noise. Report gross package joules and list all excluded rails. A wall meter would require a separate series.
+
+\[
+ j_{\rm total}=\frac{\sum(E_{\rm prefill}+E_{\rm cached})}{\sum N_{\rm generated}},
+ \qquad j_{\rm cached}=\frac{\sum E_{\rm cached}}{\sum(N_{\rm generated}-1)} .
+\]
+Alternate paired orders, count the first selected token with prefill, and resample complete prompt pairs. A future go decision would require a 95\% upper bound below 0.95 for the total J/token ratio, the stated quality screens and a p95 latency ratio at most 1.05. An interval crossing 0.95 is insufficient. A lower bound above one would establish a regression on that test.
+
+For phase-average power $P$ and output rate $v$ over the same time interval, $j=P/v$. At the observed row-to-stock cached rate ratio of 0.9854, a 5\% reduction in cached J/token would require a power ratio at most $0.95(0.9854)=0.9361$. That is a measurement target. Neither rate establishes a power reading.
+
+\panel{\key{No energy measurement was available here.} A file length counts stored bytes. Memory traffic counts transfers. Landauer's $k_BT\ln 2$ concerns ideal irreversible erasure of an unbiased bit. None determines the measured joules of this computation.}
+

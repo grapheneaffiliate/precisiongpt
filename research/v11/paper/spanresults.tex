@@ -1,0 +1,10 @@
+\sub{Results on the same 512 calibration positions}
+We compared the required number of halvings when using both endpoint tests and the span bound, or the span bound alone. Separately we counted how often the logarithmic mean met the tolerance using its midpoint certificate on page 14. We checked excess against the 44-step reference only after choosing the stopping point.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$\eta$ & Log mean passed & Span only, mean & All tests, mean / max & Max.\ excess\\\midrule
+$10^{-5}$&365/512&2.74&1.13 / 4&$5.78\cdot10^{-7}$\\
+$10^{-7}$&4/512&4.34&3.17 / 7&$5.43\cdot10^{-9}$\\\bottomrule
+\end{tabular}
+\end{center}
+The largest absolute residual $|w\T r|$ was $1.14\cdot10^{-15}$ across both runs. The comparison counts halvings, without timing the extra reductions. It does not measure inference speed. Independent checks cover 4,480 log-mean pairs, 4,480 six-tilt mixtures, 5,460 intermediate brackets and 100 equality constructions.

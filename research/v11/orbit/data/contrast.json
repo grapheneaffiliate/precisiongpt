@@ -1,0 +1,24 @@
+{
+  "gaussian": {
+    "input_sha256": "986c8a00bb1b39b2976d1b2eceb821803c8074adb4f0c63f2a76ed5faa8a8c57",
+    "n": 4309,
+    "estimated_forward_kl_nats": 8.631894210592714e-06,
+    "proven": true,
+    "minimum_levels": 266,
+    "feasible_margin_nats_lower": 5.418771440619845e-08,
+    "fewer_margin_nats_lower": 2.8288967126770775e-08,
+    "estimated_witness_kl_nats": 8.577706496186487e-06,
+    "bytes": 4325
+  },
+  "clustered": {
+    "input_sha256": "2c677fe4353e6e682c64e78318df17190d3cf60a9d1630246f40044840c97074",
+    "n": 4309,
+    "estimated_forward_kl_nats": 4.008451188779801e-06,
+    "proven": true,
+    "minimum_levels": 105,
+    "feasible_margin_nats_lower": 4.02277115021771e-07,
+    "fewer_margin_nats_lower": 1.9564681150520312e-07,
+    "estimated_witness_kl_nats": 3.6061740737580557e-06,
+    "bytes": 4325
+  }
+}

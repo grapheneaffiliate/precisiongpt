@@ -1,0 +1,31 @@
+\topic{19}{Every possible packet cleared the comparison}{RESULTS}
+\panel{\key{All 96 certificates passed.} For each archived source, every possible draw from the specified encoder had smaller forward KL than every shared table with up to 256 values. The number of possible outcomes made sampling alone inadequate. We used the bounds on pages 17--18.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& GPT-2 & Qwen3\\\midrule
+Contexts certified & 64 / 64 & 32 / 32\\
+Bytes per complete record & 50,273 & 151,952\\
+Threshold events checked & 3,214,582 & 4,860,960\\
+Potential comparisons & 46,675,365 & 79,970,801\\\midrule
+Mean KL floor for 256 values & 13.14676 & 7.00541\\
+Mean ceiling from log spans & 1.809680 & .172054\\
+Mean ceiling after finite scan & .863019 & .075353\\
+Mean forward KL, one draw & .600709 & .057228\\
+Mean reverse KL, same draw & .600241 & .057208\\\midrule
+Ratio of mean ceiling to mean floor & .06565 & .01076\\
+Largest individual ratio & .13762 & .02937\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{KL entries are in millionths of a nat. Ratios are dimensionless and use the tighter ceilings. A token that can switch contributes one event, so tied thresholds may be counted more than once.}
+
+\sub{The simpler test already sufficed}
+Even the span-only bound gave 64 and 32 strict comparisons. With the scan the smallest individual margins were $3.84\cdot 10^{-8}$ and $5.99\cdot 10^{-8}$ nats. The central 95\% paired bootstrap ranges of the ratios of means were $[.05617,.07495]$ and $[.00767,.01452]$, with seeds 73199 and 73200. Both upper endpoints fell below $0.50$.
+
+\sub{What the guarantee buys}
+On these fixed panels, any choice of one allowed output per input has at least 93.43\% and 98.92\% lower mean forward KL than the corresponding best shared tables. Only the stated random law preserves the mean. The bound also covers reverse KL, but we have no corresponding reverse lower bound for the table class. A fixed random record can have higher loss than the deterministic one.
+
+\note{See \file{phase/data/report.json}{report.json}, the two interval tables and all saved draws. Note 05, page 2, gives a synthetic case in which the shared table wins.}

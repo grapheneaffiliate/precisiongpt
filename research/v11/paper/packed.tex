@@ -1,0 +1,388 @@
+\input{style.tex}
+\newcommand{\paperid}{02}
+\newcommand{\headname}{Packed inference}
+\linespread{1.05}
+\newcommand{\qk}{\texttt{Q4\_K}}
+\newcommand{\qs}{\texttt{Q4\_0}}
+\newcommand{\qz}{\texttt{Q8\_0}}
+\newcommand{\qx}{\texttt{Q8\_K}}
+\beginpaper
+\artitle{What can four bits buy at the same file size?}{EXPERIMENT \quad / \quad GPT-2 SMALL AND QWEN3}{What can four bits buy\\ at the same file size?}
+We fixed an entire GPT-2 model file at \textbf{205,805,888 bytes}. Every tested projection used exactly 36 bytes per 64 weights, including its scale and other metadata. This let us separate three effects often conflated in mixed-precision experiments. How well were the original codes fitted? Which formats were available? How much did the allocator add?
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\n/\w/\x/\c in {4/Stock four-bit/7.725/0.06717/grayblue,3/Tuned four-bit/2.159/0.01878/grayblue,2/Paired 3 and 5/2.155/0.01874/jade,1/Tuned affine/1.902/0.01654/grayblue,0/Row choice/1.852/0.01610/jade}{
+\node[anchor=east,font=\sffamily\small,text=ink]at(3.28,\y*.62){\n};
+\fill[\c] (3.43,\y*.62-.17) rectangle(3.43+\w,\y*.62+.17);
+\node[anchor=west,font=\sffamily\small\bfseries,text=\c]at(3.52+\w,\y*.62){\x};}
+\draw[grayblue!50] (3.43,-.38)--(3.43,2.83);
+\node[anchor=west,font=\sffamily\footnotesize,text=grayblue]at(3.27,-.72){Mean forward KL in nats per prediction. Lower is better.};
+\end{tikzpicture}
+\end{center}
+\note{WikiText-2 raw test, 256 paired windows, 16,384 next-token predictions. All bars start at zero. The complete set of controls and uncertainty estimates follows.}
+
+\panel{\key{Primary result.} A paired three- and five-bit option added to a tuned four-bit grid beat stock \qs{} on every window. Mean teacher KL fell by \textbf{72.11\%} (95\% interval 71.30--72.89\%). The tuned four-bit grid alone delivered almost the entire gain.}
+
+\textbf{A stronger comparison.} A reversible row header let two different quantized representations share a file. Row selection lowered KL by 2.64\% versus a tuned affine four-bit parent after adjustment for eight comparisons. Its 0.82\% advantage over choosing one representation per matrix remained inconclusive on this sample.
+
+\textbf{Optimization result.} A translated quadratic bound cut the number of nodes visited by the coupled discrete solver from 1,648,324 to 187,560 for the same packed solution. This is an offline optimization count. The inference timing experiment has its own controls.
+
+\note{The teacher is a 124-million-parameter completion model. These are experiments within one project. The comparison establishes no world record, general task improvement or energy saving. Papers 01 and 03 give the theory. Paper 09 tests an additional grid design on new documents.}
+
+\topic{02}{What was held fixed}{EXPERIMENTAL DESIGN}
+\sub{A complete file, including the expensive part}
+The teacher is the open GPT-2 small checkpoint, 124,439,808 parameters. We replaced its 48 transformer projection matrices, including the fused query, key and value projection. The tied token embedding and language head were stored once in FP32. Projection biases could be retuned without changing their length. All 52 other tensors were checked byte for byte against the baseline. Each frozen file was reopened and parsed independently.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Item & Bytes per file\\\midrule
+84,934,656 projection weights with all metadata & 47,775,744\\
+48 projection bias tensors in FP32 & 331,776\\
+52 unchanged tensors, including the 154,389,504-byte table & 157,688,832\\
+Global and per-tensor headers, $149\times64$ & 9,536\\
+Alignment padding & 0\\\midrule
+\textbf{Total} &\textbf{205,805,888}\\\bottomrule
+\end{tabular}
+\end{center}
+The code payload averages four bits per projected weight. Two scale bytes per 32 weights, or the equivalent affine metadata, raise this to \textbf{4.5 bits}. This is not a whole-model four-bit claim. The executable, tokenizer and temporary memory are outside this file comparison. A mixed decoder may require two activation streams.
+
+\sub{Independent decisions, paired observations}
+Use WikiText-2 raw validation for fitting only. Encode rows joined by two newlines, partition into disjoint 65-token chunks, and shuffle within split using NumPy seed 72. Fit the projection moments on 128 windows at offset 512. A 32-window development panel starts at 2000. The original paired comparison and the row extension have separate hash manifests written before scoring the common test.
+
+The primary test uses 256 shuffled windows beginning at test offset 4000. Every model sees the same 64 IDs per window, batch one, four CPU threads. Compare next-token distributions at all 64 positions using
+\[
+ D=\frac{1}{N}\sum_{t=1}^N \KL(p_t^{\rm FP32}\Vert q_t).
+\]
+Use natural logs, stable FP64 log-softmax on computed logits, and a shared tokenizer. Exact last-word recovery uses 545 shuffled LAMBADA examples starting at 4608, including every subtoken of the last word under teacher forcing.
+
+\note{The locally frozen manifests are audit records, not third-party preregistrations. Paired bootstrap intervals resample windows or examples 50,000 times with seeds 920051 and 920052. Windows can share documents. The C4 replication instead resamples distinct documents.}
+
+\topic{03}{The error model that failed}{REVISITING THE ORIGINAL LAW}
+For a fixed support of $n_i$ stored code positions in a matrix with $N_i$ entries, the structural density is $n_i/N_i$. If density means actual nonzeros, use $\|W_i\|_0/N_i$. Matrix rank is a separate quantity. Neither rank squared nor a Fisher trace determines a storage layout. The continuous law $D_i=s_i/(2^{b_i}-1)^2$ is a testable surrogate. Its exact optimizer cannot compensate for a poorly measured $s_i$.
+
+\sub{Use the actual perturbation}
+For a mask $M$, packed reconstruction $Q$ and FP32 weights $w$ the joint change, for quantization on the retained support, is
+\[
+ \delta=-(1-M)\odot w+M\odot(Q(M\odot w)-w).
+\]
+The local teacher-forward KL is $\tfrac12\delta\T F\delta+o(\|\delta\|^2)$ for a differentiable probability path with a correctly normalized Fisher. Adding per-layer quadratics omits $\sum_{i<j}\delta_i\T F_{ij}\delta_j$. A block diagonal Fisher or vanishing cross terms suffices at second order. Centered independent perturbations can justify this in expectation. Deterministic rounding and pruning can correlate errors. Quantizing the input to a dot product introduces further changes.
+
+\sub{Two failures in the earlier GPT-2 study}
+An earlier uncalibrated trace surrogate predicted $1.133\times10^{-6}$ nats for its uniform reference. The measured calibration mean was 0.07901, a factor of 69,742. Fitting that factor on the same panel fixes one point by construction. On a fresh panel the observed value changed to 0.06303. These numbers use a different protocol from the primary test.
+
+In the earlier three-split comparison the continuous ranking placed 47th of 220 by the discrete calibration criterion. At 205,663,040 bytes, its subsequent 128-window KL was 0.07279 versus 0.06826 for a format-specific allocator, a 6.64\% loss. A direct table of actual alternatives is a serious competitor.
+
+\panel{\key{A diagnostic, not a forecast.} Given the final logit change $\delta z$, the endpoint quadratic $\tfrac12\Var_p(\delta z)$ averaged 0.06545 versus 0.06717 true KL for the new stock test and 0.01590 versus 0.01610 for the row model. These use the already measured total logit change. They do not demonstrate layer additivity.}
+\note{Opening the old question is intentional. See the frozen inputs and repeatable checks in the \href{https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11/curve-audit}{curve audit}.}
+
+\topic{04}{Fit the operands the kernel consumes}{PROJECTION CALIBRATION}
+For each projection let $W$ be the original matrix, $X$ its observed teacher inputs and $U$ their reconstruction after the kernel's own activation conversion. Rows of $X,U$ index positions. The weight-only approximation uses $X$ twice, whereas the stored model computes a dot product on rounded activation values. We use the matching \qz{} or \qx{} path.
+
+\sub{The quadratic and the intercept}
+Let $Z$ be the candidate reconstructed weight matrix and $X_c,U_c$ column-centered inputs. The optimal adjustment to an existing bias is $b'=b+W\bar X-Z\bar U$. Put $D_X=\mathrm{diag}(\Var X)$, using the population variance within calibration. The regularized objective is
+\[
+ R(Z)=\frac{\|U_cZ\T-X_cW\T\|_F^2}{n}
+       +0.12\,\|(Z-W)D_X^{1/2}\|_F^2 .
+\]
+Its half-gradient and input curvature are
+\[
+ H=U_c\T U_c/n+0.12D_X,\qquad
+ G=(Z-W)H+W(U_c-X_c)\T U_c/n .
+\]
+For a change $d$ to a single output row $z$, the exact change in this surrogate is $2g\T d+d\T H d$. Cross terms within a row matter. Across rows the objective is separable. CPU accumulation and rounding can introduce additional small differences. The held-out test always executes the packed kernels.
+
+\sub{Refine scales with the codes}
+On a 32-weight group $I$ use $z_I'=s q$ with signed integer code vector $q$. For fixed $q$ the conditional problem is
+\[
+ \min_s As^2-2Bs+\text{constant},\qquad
+ A=q\T H_{II}q,\quad B=q\T(H_{II}z_I-g_I).
+\]
+For $A>0$ choose the nearest permitted scale to $B/A$. For zero direction the code vector contributes nothing. The solver tests changes of one or two entries, refits the scale and updates the gradient. This is a local search over code vectors. The affine parent also refits group scales and offsets and revisits the codes. We keep an explicit control with inverse-Cholesky error feedback in the style of GPTQ.
+
+\panel{\key{Why this control matters.} The stock Q4 baseline is a direct quantizer. A comparison with the same grid after calibration isolates the effect of fitting. Only the further comparison against those fitted weights tests whether exchanging code bits helped.}
+
+
+\topic{05}{Six layouts in 36 bytes}{A CAPACITY BOUND}
+Two ordinary \qs{} groups contain 64 four-bit codes and two signed half-precision scales. We keep the 256 code bits and exactly 32 scale bits. On a mixed pair, each code of the three-bit partner has one spare high bit. Give that bit to the corresponding code in the five-bit partner. Their integer alphabets are $[-4,3]$ and $[-16,15]$.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+Layout & Retained scale bits & Code alphabets & Encoded bytes\\\midrule
+$4/4$ & $16+16$ & $A,A$ & 36\\
+$3/5$ & $13+14$ & signed three and five & 36\\
+$5/3$ & $14+13$ & signed five and three & 36\\
+Shape choice & $11+11$ & $B,A$ or $A,B$ or $B,B$ & 36\\\bottomrule
+\end{tabular}
+\end{center}
+Here $A=\{-8,\ldots,7\}$ and $B=\{\pm4,\pm12,\pm20,\pm29,\pm39,\pm51,\pm66,\pm87\}$. Each shape alphabet has 16 entries. The decoder contains the fixed alphabet. It reads no learned per-model lookup table.
+
+\sub{A sharp constraint for a specified class}
+Retain the sign, all five exponent bits and the leading $p-6$ fraction bits. There are $S_p=31\cdot 2^{p-5}$ finite patterns, counting both signed zeros. Require injective storage of every legal scale pattern independently of every code payload, including every original $4/4$ pair and both mixed orientations. A necessary counting condition is
+\[
+ S_{16}^2+2S_{p_3}S_{p_5}\le 2^{32}\qquad\Longrightarrow\qquad p_3+p_5\le27.
+\]
+Indeed, a sum of 28 already exceeds the remaining space. The encoder attains 27. It reserves exponent 31 in the three-bit scale as an integer tag, keeping its sign and ten leading payload bits. Two remaining bits travel in the least significant positions of the mate. The tagged word is never evaluated as a floating-point number.
+
+\panel{\key{Capacity left over.} The exact remainder
+\[
+     2^{32}-S_{16}^2-2S_{13}S_{14}-3S_{11}^2=512,000<S_{11}^2
+\]
+fits three extra layouts at the stated precision. A fourth would violate the count. The bound does not cover codecs exploiting correlations, restricting payloads or using a shared side stream.}
+
+\note{The codec tests cover all retained scale patterns in either position, 380,928 scale trials, malformed inputs and 27 matrix products. This is not enumeration of every possible payload.}
+
+\topic{06}{An exact discrete problem inside the model}{A ROUNDED QUADRATIC}
+For each adjacent pair of 32-weight groups generate three candidate reconstructions. State zero is the tuned four-bit pair. States one and two trade bits in opposite directions. Fix the proposals and the calibration statistics before optimizing the state sequence. The proposals themselves are heuristic.
+
+\sub{Exact comparisons with integers}
+A stored signed half times an integer is an integer multiple of $2^{-24}$. For a row change $\delta$ set $d=2^{24}\delta$, choose $r=26-\lceil\log_2\max|H_{ij}|\rceil$, and round $A=2^r H$ and $b=2^{r+24}g$ to nearest integers. The search compares
+\[
+               F=d\T A d+2b\T d .
+\]
+The physical scale of this surrogate is $2^{-r-48}$. Entrywise half-unit rounding and the triangle inequality give
+\[
+ |2^{-r-48}F-(\delta\T H\delta+2g\T\delta)|
+ \le 2^{-r-1}\|\delta\|_1^2+2^{-r-24}\|\delta\|_1 .
+\]
+This error bound targets the supplied floating-point moments. Even an exact integer minimizer can change when the moments or rounding change.
+
+\sub{Separate rows, retain pair interactions}
+Across 48 projections there are 1,327,104 pairs. The full nominal choice space has $3^{1,327,104}$ assignments. Fixed stride and row-separable reconstruction loss factor the search into 82,944 rows with 12 or 48 categorical variables each. Within a row the off-diagonal terms matter. The exact search and an isolated-pair rule used identical proposals.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Statistic & Isolated & Coupled\\\midrule
+Pairs moved away from $4/4$ & 2,167 & 1,930\\
+Summed quadratic change before integer rounding & $-0.025659$ & $-0.086837$\\
+Sum of rounding error bounds & $0.000324$ & $0.000421$\\\bottomrule
+\end{tabular}
+\end{center}
+The assignments differed on 859 pairs across 299 rows. The coupled integer solution improved the surrogate on every affected row. In 73 rows the isolated choice was worse than the starting point on the interacting objective. The values above are in reconstruction units, not nats.
+
+\panel{\key{Scope of exactness.} Every three-state row finished with no unresolved search nodes. This certifies the minimum of the rounded surrogate over the specified candidate list. It provides no guarantee for unseen text, continuous codebook fitting or end-to-end KL.}
+
+\topic{07}{One identity for certifying a discrete decision}{THE LOWER BOUND}
+Use a categorical pairwise table $F$, one option per group, with total storage $B(z)\le B_0$. Fix any reference assignment $r$ within the node domains. Index possible changes $i=(g,a)$ and use one-hot indicators $z_i$. The unchanged option has zero row in every array below. Let $d_i$ be the signed change of storage.
+
+Set $M_{ii}=2(F(r^{i})-F(r))$. For compatible switches $i,j$ from different groups, set
+\[
+ M_{ij}=F(r^{ij})-F(r^i)-F(r^j)+F(r).
+\]
+This accounts for each pair twice in $z\T Mz=2(F(z)-F(r))$. Entries between alternatives of the same group are irrelevant. Choose any factor $L$ satisfying $R_{ij}=M_{ij}-L_i\T L_j\ge0$ for compatible off-diagonals, writing the rows $L_i$ as vectors. Introduce any vector $y$ and a byte price $\lambda\ge0$. Define
+\[
+ c_i=M_{ii}-\|L_i\|^2+2L_i\T y+\lambda d_i,\quad m_g=\min_{i\in g}c_i,\qquad
+ \Phi=\|y\|^2+\lambda(B_0-B(r))-\sum_g m_g .
+\]
+\panel{\key{Certificate.} Write $i_g$ for the chosen option in group $g$. Then
+\[
+\begin{aligned}
+ 2(F(z)-F(r))+\Phi
+ &=\|L\T z-y\|^2+\sum_g(c_{i_g}-m_g)\\
+ &\quad+2\sum_{g<h}R_{i_g i_h}+\lambda(B_0-B(z)).
+\end{aligned}
+\]
+Every term on the right is nonnegative for a feasible assignment. The node lower bound is $F(r)-\Phi/2$.}
+
+\sub{Proof and interpretation}
+Expand the square. Its linear term cancels $2\sum_g L_{i_g}\T y$. Its diagonal terms cancel the norm debits in $c$. The pair remainders restore the original interactions. Finally $\sum_g d_{i_g}=B(z)-B(r)$, giving the stated identity. This is a translated quadratic minorant combined with a standard Lagrange price. One can choose a useful $y$ without solving its continuous dual exactly.
+
+\sub{An optional integer improvement}
+When $L$ is integer, coordinate $j$ of $L\T z$ lies on the lattice of multiples of the column gcd and inside the sum of groupwise coordinate ranges. Bound the square below by the sum of squared distances from $y_j$ to these one-dimensional intersections. Treat the zero column as the singleton zero. The Python checker recomputes this bound with arbitrary-precision arithmetic.
+
+\topic{08}{Which part of the search got faster?}{AUDIT AND REPRODUCTION}
+\sub{The factor can be built by rounding down}
+Process the switch rows in an order fixed at a node. At a positive integer pivot $L_{ik}$ in a new column, set each compatible later row coefficient to
+\[
+ L_{jk}=\left\lfloor\frac{M_{ij}-\sum_{a<k}L_{ia}L_{ja}}{L_{ik}}\right\rfloor .
+\]
+The other entries of the pivot row in later columns vanish. This guarantees the required inequality regardless of the sign of the numerator. The independent checker tests every compatible inequality directly. An insufficient witness leads to branching. The worst case remains exponential.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Rows & Original nodes & With translations & Reduction\\\midrule
+All 82,944 & 1,648,324 & 187,560 & 88.62\%\\
+One MLP output, block 1 & 1,490,299 & 59,263 & 96.02\%\\
+All remaining matrices & 158,025 & 128,297 & 18.81\%\\\bottomrule
+\end{tabular}
+\end{center}
+The second run kept the proposals and branch order and added translated bounds. It used 37,340 nonzero translation trials. The final packed file hash was identical. One hard projection accounts for most of the improvement. Node counts do not account for the extra work at a node, let alone deployment latency.
+
+\sub{A check anyone can run}
+The release contains an integer table from attention output row 266 of zero-based block 1. It was deliberately selected for the largest isolated-versus-coupled improvement in that matrix. Every option occupies 36 bytes, giving a 432-byte row. The generic checker verifies a 16-node search. Independent enumeration of all $3^{12}=531,441$ possibilities finds exactly one minimum.
+\begin{quote}\small\ttfamily
+cd price\\
+python price.py check gpt2-row.json gpt2-proof.json\\
+python enumerate\_row.py\\
+python test\_price.py 2000
+\end{quote}
+\panel{\key{Independent checks.} The 16-node row proof used zero translations and zero byte prices. A separate set of 2,000 small random tables had unequal byte costs, pair interactions and exact brute-force answers. All agreed. The tests exercised 423 nonzero translations and 1,592 nonzero byte prices and rejected four damaged proofs.}
+\note{The scalar price matters for differing file lengths. In the main experiment all options already have identical size, so the budget is satisfied by construction.}
+
+
+\topic{09}{Choose a codec for each output row}{THE EXTENSION}
+\sub{A larger menu has a weaker search guarantee}
+The six-state menu adds three shape choices to the paired grid. Search proceeds by local improvements over edits of at most three pairs. If a triple improves the cost, at least one of its pairs satisfies $d_i+d_j+2e_{ij}<0$, where $d_i$ is a one-switch change and $e_{ij}$ is the extra interaction counted once. Indeed, the three such expressions sum to twice the full triple change. This screens triples safely. We checked 98,880 edits on 160 synthetic rows. The resulting local certificate makes no claim of global six-state optimality.
+
+\sub{Encode the decision without a row index table}
+A \qk{} row and a six-state row have equal length at widths divisible by 256. For widths at least 768, the first three affine superblocks provide six binary16 scale fields. For each nonnegative pair $(a,b)$ require finite values, raw exponent of $a$ below 16 and exponent difference $\exp(b)-\exp(a)$ in $[-3,4]$. The two ten-bit fractions, a four-bit exponent and a three-bit difference need just 27 bits.
+
+\[
+ \underbrace{3\times2\times16}_{\text{six fields}}=
+ \underbrace{3\times(10+10+4+3)}_{\text{reversible scale data}}+
+ \underbrace{15}_{\text{row tag}}=96.
+\]
+Reserve a first word whose low 15 bits are all ones. Such a word cannot occur first in a valid six-state row. An ordinary half has exponent below 31, and an escaped half would require an invalid original exponent. Restore the six fields when loading a tagged affine row. If the restriction fails, that row cannot use this tagged representation. All 82,944 GPT-2 rows passed. A decoded row is exactly the chosen \emph{already quantized} row.
+
+\sub{An exact choice for the supplied costs}
+For each row choose the lower measured squared teacher-output residual, with its parent's bias and the same $0.12$ weight regularization. The matrix control gets the same two candidate arrays, sums the costs by matrix and chooses just once per matrix. This comparison changes only the assignment granularity.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Choice & Affine selections & Total fitting objective\\\midrule
+Whole affine parent & all & 211.622\\
+Whole six-state parent & none & 249.827\\
+By matrix & 43 of 48 & 208.776\\
+By row & 70,063 of 82,944 & 207.370\\\bottomrule
+\end{tabular}
+\end{center}
+\note{41 matrices contain both kinds of row. The native decoder restores affine fields at load and uses one byte per output row for dispatch. It may convert the same activation to two different dot-product formats. The storage identity does not eliminate this expense.}
+
+\topic{10}{What the primary test establishes}{PAIRED EVALUATION}
+The primary challenger \texttt{mixed} used the three-state menu and the coupled integer search. It improved on the direct \qs{} baseline in all 256 paired windows. Removing any one window left the ratio of mean KL between 0.27779 and 0.27970.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Method & KL & PPL & Top-1 & Last word\\\midrule
+FP32 teacher & 0 & 87.395 & 4,474 & 164\\
+Stock \qs{} & 0.067174 & 91.777 & 4,366 & 155\\
+Cholesky feedback with bias & 0.021242 & 89.507 & 4,445 & ---\\
+Tuned \qs{} (\texttt{two}) & 0.018778 & 88.317 & 4,451 & 164\\
+Isolated pairs (\texttt{local}) & 0.018820 & 88.289 & 4,452 & 164\\
+\textbf{Coupled pairs} & \textbf{0.018738} & 88.256 & 4,454 & 165\\
+Operand-fitted \qk{} & 0.016985 & 88.710 & 4,444 & 166\\\bottomrule
+\end{tabular}
+\end{center}
+\note{Top-1 counts are actual next tokens out of 16,384. Last-word exact counts are out of 545. A dash means the model was outside that task panel. The teacher is larger.}
+
+\sub{Against the tuned controls}
+Ratios below one favor the paired model. The secondary intervals use Bonferroni adjustment over the four named comparisons, with two-sided family level 95\%.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Denominator & KL ratio & Adjusted interval\\\midrule
+Cholesky feedback with bias & 0.8821 & 0.8568--0.9080\\
+Tuned four-bit base & 0.9979 & 0.9913--1.0045\\
+Isolated-pair allocator & 0.9956 & 0.9900--1.0014\\
+Operand-fitted affine & 1.1032 & 1.0717--1.1358\\\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{\key{The attribution test matters.} The coupled method took 0.000040 nats per prediction off its tuned base on average. Its advantage over the isolated-pair rule was also inconclusive. The affine control beat both. It would be misleading to credit the 72.11\% improvement over stock to mixed bit widths.}
+
+The hard optimization problem and the useful engineering result therefore differ. The certified solver made the chosen surrogate smaller. The most important improvement over the default came from better fitting and a better choice of representation.
+
+\topic{11}{The strongest fixed-size comparison}{THE ROW MODEL}
+The row model was selected on validation, where its KL was 0.01554. The other development choices included the retuned affine parent at 0.01592 and matrix-wide selection at 0.01597. We kept the original primary hypothesis and used a separate eight-comparison family to evaluate the extension.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Comparison model & KL & Ratio & Adjusted interval & Wins\\\midrule
+Tuned \qs{} & 0.018778 & 0.8576 & 0.8320--0.8837 & 210\\
+Operand-fitted \qk{} & 0.016985 & 0.9481 & 0.9248--0.9727 & 178\\
+Coupled pairs & 0.018738 & 0.8595 & 0.8332--0.8866 & 210\\
+Retuned affine parent & 0.016542 & 0.9736 & 0.9486--0.9980 & 156\\
+Shape choice only & 0.019120 & 0.8423 & 0.8158--0.8692 & 215\\
+Six-state parent & 0.019059 & 0.8450 & 0.8184--0.8720 & 215\\
+Isolated six-state & 0.019167 & 0.8402 & 0.8142--0.8668 & 214\\
+Matrix-wide selection & 0.016237 & 0.9918 & 0.9708--1.0111 & 128\\\midrule
+\textbf{Row selection} & \textbf{0.016105} & & & \\\bottomrule
+\end{tabular}
+\end{center}
+\note{Ratios divide row-model KL by control KL. Wins count the windows on which the row model has lower KL, out of 256. The all-$B$ alphabet ablation had KL 0.09045. Its failure is in the archive.}
+
+\sub{How far can the result be taken?}
+The row model cleared seven of eight adjusted comparisons. Its drop relative to stock was 76.03\% (descriptive 95\% interval 75.36--76.67\%). Compared with the stronger retuned affine parent it saved 2.64\% (adjusted interval 0.20--5.14\%). Against the matrix allocator the interval includes a loss, and the two traded wins evenly.
+
+Row selection attained 88.285 perplexity, compared with 88.494 for the affine parent, 88.208 for matrix selection and 91.777 for stock. The row model agreed with the teacher on 14,963 of 16,384 next-token choices. Matrix selection produced more correct next tokens, 4,479 versus 4,454.
+
+\panel{\key{Task screen.} Row selection answered 166 of 545 last words correctly, stock 155, affine 165 and matrix selection 166. Versus stock there were 28 gains and 17 losses. The paired difference was $+2.02$ percentage points with interval $[-0.37,4.40]$. This clears the stated two-point noninferiority screen. It leaves an improvement in task accuracy unconfirmed.}
+
+\input{external.tex}
+
+\topic{13}{A smaller practical model}{SEPARATE COMPACT EXPERIMENT}
+The main experiment deliberately held the FP32 vocabulary table fixed. For practical CPU use the table is too expensive. The compact experiment begins with a different frozen reference that quantizes the tied vocabulary, protects a low-dimensional component and assigns different formats to the transformer projections. The new model reuses those format decisions and the same allocated bytes.
+
+\sub{What changes}
+The stored model uses a single tied table for both input lookup and output logits. The body optimizer visits each quantized code, evaluates admissible changes in the local quadratic and updates correlated coordinates. With the real activation conversion included, $U$ replaces $X$ in the dot-product term of the fit. The control called \texttt{centered\_codes} has the same table and body format map but fits the body against floating-point inputs. The smaller entrant was chosen independently by a development threshold over ten decimal-MB caps.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Arm & Model bytes & KL & PPL & Hits\\\midrule
+Previous projected model &92,422,912 & 0.010308 & 88.056 & 317\\
+Floating-input code fit &92,422,912 & 0.007117 & 87.331 & 316\\
+Floating-input joint fit &92,422,912 & 0.007116 & 87.453 & 319\\
+\textbf{Runtime operand fit} &92,422,912 & \textbf{0.006804} & 87.850 & 318\\
+Smaller model &86,985,472 & 0.009738 & 87.754 & 315\\\bottomrule
+\end{tabular}
+\end{center}
+\note{Separate 256 WikiText-2 test windows beginning at 3000, 16,384 positions. The 1,024 LAMBADA examples begin at 2560. All offsets refer to the shuffled order. Comparisons to the 205.8 MB experiment across these two panels are inappropriate.}
+
+\panel{\key{Equal-size comparison.} The new runtime-operand fit reduced KL by 33.99\% versus the previous release (95\% interval 32.22--35.68\%). Against the same-table floating-input control the reduction was 4.39\%. This is the model included with the new CPU program.}
+
+\sub{A failed transfer is informative}
+On Qwen3-0.6B a separate Q5 experiment gave 0.054895 KL for operand-aware code fitting, worse than a 0.039611 Cholesky alternative. Direct use of the rounded operand is no universal remedy. We retained this trial when designing the four-bit transfer test on page 12.
+
+\input{runtime.tex}
+
+
+\topic{15}{A test that covers every common curve}{SUPPLEMENTARY MATHEMATICS}
+Revisit the older format-choice experiment on a fixed histogram. The eligible matrices are grouped into 12 transformer blocks with four projections each. At most three blocks may untie their projections. In units of $768^2$ weights the counts at nominal 3, 4 and 5 bits are fixed to $(15,115,14)$. These are the earlier kernel formats. This budget differs from the main experiment.
+
+\sub{Reduce a function class to a line envelope}
+Hold each $s_i$ equal to the archived mean isolated four-bit KL and suppose the price of a choice is $s_i f(b_i)+c_i$, where $f$ is any strictly decreasing common function. Let $X$ sum the $s_i$ assigned 3 and $Y$ sum those assigned 5. Remove the common four-bit total and divide by $f(4)-f(5)$. The complete scoring rule reduces to
+\[
+                 \min_{\text{feasible maps}} \{rX-Y\},\qquad
+                 r=\frac{f(3)-f(4)}{f(4)-f(5)}>0 .
+\]
+Every positive $r$ occurs for some such $f$. In particular the finite-rate quadratic gives $r=10571/2254$. A new common scale or a bit-independent constant cannot change this envelope.
+
+\panel{\key{Finite exclusion.} Exactly 1,593,900 distinct maps meet this older histogram and split constraint. The lower envelope over all $r>0$ contains just three supported maps, counting ties. The calibration winner of the format-specific table is absent. All three supported maps lost to that table winner on a subsequent 256-window test.}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Supported map & Held-out KL relative to table winner\\\midrule
+Low-ratio solution & $+9.58\%$\\
+Intermediate solution & $+4.18\%$\\
+High-ratio solution & $+3.95\%$\\\bottomrule
+\end{tabular}
+\end{center}
+The table winner had KL 0.066335. The envelope is an exhaustive statement about the specified score family. It is silent about a newly trained $s_i$, a different histogram or all possible models.
+
+\sub{How much must a competing exponent vary?}
+For the separate exponential score $s_i2^{\gamma_i(4-b_i)}$, the smallest radius $\max_i|\gamma_i-2|$ that makes the table winner optimal, allowing ties, is about $0.171482$. A single rival gives the lower bound. A matching vector and integer dynamic program certify attainability. The archive includes the polynomial root enclosure and tie check. Rationalizing an answer after observing it has no predictive force.
+
+\topic{16}{What was already known}{RELATED WORK AND SCOPE}
+\sub{Sensitivity, compensation and price}
+\arx{1911.03852}{HAWQ-V2} uses trace-weighted quantization sensitivity. \arx{2210.17323}{GPTQ} and \arx{2208.11580}{Optimal Brain Compression} develop second-order reconstruction and error compensation. \arx{2309.01885}{QuantEase} and \arx{2406.17542}{CDQuant} optimize quantized parameters by coordinate methods. \arx{2306.04879}{Inter-layer Hessians} treat dependencies across layers. \arx{2506.05664}{BAQ} and \arx{2611.35589}{closed-form Fisher allocation} further narrow the novelty of scalar bit pricing. \arx{2605.06675}{RateQuant} studies rate--distortion allocation for KV caches, a different object.
+
+\sub{Structured and hardware-aware choices}
+\arx{1811.08886}{HAQ} incorporates feedback from a hardware simulator. \arx{2504.19746}{FineQ} and \arx{2504.14152}{FGMP} pursue fine-grained mixed precision and hardware support. \arx{2302.07612}{Joint pruning and quantization}, \arx{2301.00774}{SparseGPT} and \arx{2502.16638}{GETA} cover joint or compatible pruning regimes. There is no pruning intervention in our primary test. \arx{2609.25916}{CASA} is directly relevant to the shortcomings of a single scalar sensitivity and the case for cross-layer refinement.
+
+\sub{The closest packing precedents}
+\arx{2501.01144}{BlockDialect} makes local mixed-format choices. \arx{2607.02893}{Variable Bit-width Quantization} learns per-group widths. \arx{2605.08692}{AAAC} explicitly uses an unused sign bit in a positive scale for a codebook selector. \arx{2612.20546}{Fisher-Hessian Based Mixed-Format Quantization} studies mixed formats. Embedding a choice in metadata, changing the code alphabet and using small groups all have substantial precedent.
+
+\panel{\key{Candidate contribution.} The specific result to scrutinize is the capacity-tight signed-scale construction, including both orientations of the three/five exchange, combined with a reversible equal-stride affine-row union and an exact integer check of the restricted pair objective. We found no basis for a broad first-ever claim. The mathematical note separately proposes a universal shape criterion.}
+
+\sub{Reproduction}
+The \href{https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11}{versioned kit} contains the pinned input revisions, frozen model digests, C++ kernels, optimizer and per-example statistics. Run \texttt{python recheck.py} on the archival copy before regenerating model files in a new directory. This checks archived calculations. Inference reproduction requires the upstream data and a rebuild.
+
+\note{The work uses public GPT-2 and Qwen3 checkpoints, GGML CPU kernels, WikiText-2, LAMBADA and English C4 validation. Results describe these procedures and sample sizes. They do not demonstrate general model superiority or a thermodynamic bound.}
+\input{energy.tex}
+\input{native.tex}
+\input{tangent.tex}
+\input{extension.tex}
+\input{confirmation.tex}
+\input{metertest.tex}
+\end{document}
+

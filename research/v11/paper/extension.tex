@@ -1,0 +1,28 @@
+\topic{20}{The four-matrix policy on the CPU}{A SECOND TIMING PANEL}
+We tested the policy selected in the finite-change paper on 48 different prompts. This comparison was designed after the timing study on page 14. We kept both sets of results. All eight arms on this page use the same v1.1.0 Linux program on the same AVX2 host. All pass an exact tokenizer check, including multiline prompts. The two file-size families still use different vocabulary representations.
+
+\sub{Design}
+Take the first 48 exactly round-tripping windows from test offset 4290 in the existing WikiText-2 permutation. Use 64 input tokens and 32 greedy output tokens, with the first generated token charged to prefill. Run three warmups per arm. For each set of eight prompts randomize a Latin square of all eight arms. Each arm occurs once in each position in the square. Hash the inputs, files and plan before timing. Keep every measured request. Use 50,000 paired prompt resamples for percentile intervals, seed 53603.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+File & Prefill ms & Cached tok/s & All tok/s & Total p95 ms\\\midrule
+Stock \qs &139.54&91.43&66.86&711.88\\
+Tuned affine &132.58&99.72&72.16&575.21\\
+Six modes &145.37&83.62&62.01&632.22\\
+Matrix &134.39&95.79&69.87&608.08\\
+Row &143.00&92.87&67.11&642.31\\
+Four mixed matrices &132.62&93.66&69.02&571.19\\\midrule
+Previous compact &173.30&124.33&75.72&738.50\\
+Runtime fit &170.32&138.22&81.09&532.23\\\bottomrule
+\end{tabular}
+\end{center}
+\note{Prefill reports a mean. Throughput uses sums. Total p95 is the 95th percentile of prefill plus cached decode, excluding model loading, tokenization and output display.}
+
+\sub{The primary comparison}
+The four-matrix policy divided by stock gave a cached rate ratio of 1.024 (95\% interval 0.957--1.096) and a p95 latency ratio of 0.802 (0.697--1.098). It passed the point screen at 1.05. A slowdown remains compatible with the observations.
+
+The compact runtime fit gave a cached rate ratio of 1.112 (0.983--1.264) and a p95 ratio of 0.721 (0.519--1.072) against the previous compact model. It passed the point screen here and missed it on the original panel. Differences in executable, prompts and host conditions prevent isolating the reason.
+
+\panel{\key{Decision.} Both estimates leave the direction of the throughput effect open. Report each timing panel separately. A faster point estimate is insufficient to establish energy savings.}
+

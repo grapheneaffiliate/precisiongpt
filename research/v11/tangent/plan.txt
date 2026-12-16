@@ -1,0 +1,25 @@
+Diagnostic, after the test panels and before computing block tangents.
+Use the first 24 windows in the frozen main study (WikiText-2 test offset
+4000, permutation seed 72, 64 predictions each). Stock, paired mixed and
+the original row policy. Each output is evaluated against the same FP32
+teacher and aligned to the archived end-to-end metric. This is a diagnostic
+on observed data and will not inform any policy selection.
+
+A block means four projections. At teacher activations form two sets of
+residuals. Weight uses the dequantized minus original weight and the exact
+bias change. Operator uses the result of the packed projection including
+rounded activations, minus the original projection. Add auxiliary continuous
+multipliers on these frozen residuals at the projection outputs in the
+teacher graph, one per block. The derivative at zero of the first path
+is the actual smooth directional derivative for the unpacked weight and
+bias change. The second path is a smooth diagnostic of a finite local
+operator error. It does not differentiate through integer conversion.
+
+Use forward-mode AD for all 12 blocks. Compute both the sum of individual
+teacher Fisher half-quadratics and the teacher Fisher half-quadratic of
+the summed logit response. Record the effect of each packed block alone,
+the final logit half-variance, and full teacher KL. Keep all observations,
+including bad predictions. Check reconstruction against the original CSV
+and direct joint tangents. Use 50000 paired resamples of the 24 windows
+(seed 630516), ratios of means and exploratory two-sided 95% limits.
+Do not extrapolate to unmeasured activation precisions or other models.

@@ -1,0 +1,20 @@
+Deployment extension written after completing the original two timing screens.
+The compact v1.0 CLI comparisons and failed gates stay separate. Do not pool,
+retune, drop observations after starting timing, or convert seconds into power.
+
+Test the new signed candidate, stock, affine, six, matrix, rows, projected
+and runtime_codes in v1.1.0 Linux AVX2 on four threads. First 48 exactly
+round-tripping test windows in the fixed permutation from offset 4290,
+including multiline text. Require identical token IDs in both implementations.
+Keep the same 64 input and 32 greedy output lengths, including stop tokens,
+as the 24-prompt benchmark. Three warmup requests per arm. Six independently
+shuffled Latin squares with 8 arms and 8 prompts each. Hash all weights and
+the design before timing. Record all times and IDs, never prompts or logits.
+Use the v1.1.0 tokenizer source on the original 24 + 24 contexts as well.
+
+Use 50000 paired resamples of complete requests, percentile 95% limits,
+seed 53603. The primary extension compares signed to stock. Compare the row,
+affine, six and matrix models with stock descriptively. Also compare
+runtime_codes with projected on this different build. No mixed-family claim
+between compact and full. Use p95 total latency point <= 1.05 times the
+respective controls as a screen, not a confidence statement. No power counter.

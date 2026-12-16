@@ -1,0 +1,479 @@
+\input{style.tex}
+\newcommand{\paperid}{06}
+\newcommand{\headname}{Rounding and information}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ph}{\Phi}
+\newcommand{\sbs}{\mathcal I}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bs}{B_s}
+\newcommand{\C}{\mathcal C}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\norm}[1]{\mathcal N(#1)}
+\linespread{1.115}
+\beginpaper
+\artitle{Unbiased rounding after normalization}{THEORY AND CODE \quad / \quad PROBABILITY GRIDS}{Unbiased rounding\\after normalization}
+A model has computed a probability vector $p$. We want to save a short record and read it back as a valid distribution. Even unbiased rounding of every unnormalized weight can introduce bias once we divide by the random total. One change to the sampling law repairs that bias. On a common log grid the repair has a sharp worst-case cost.
+
+\panel{\key{One equation.}\enspace Fix $p_i>0$, $\sum_i p_i=1$ and log step $d>0$. Let $Q$ take values on a translated normalized log grid. The worst translation gives
+\[
+\boxed{\ \sup_a\,\min_{\substack{\E Q=p\\ Q\in\cL_d(a)}}\E\KL(p\Vert Q)
+=\ph(d)-\sum_i p_i\ph(dp_i),\quad
+\ph(x)=\ln\frac{\sinh(x/2)}{x/2}.\ }
+\]
+Here $\ph(0)=0$. The same answer holds for the closest deterministic point, with the mean constraint removed. The two costs can differ at a given translation.}
+\sub{Three ways to use the result}
+\key{Store a distribution.} One random token and one uniform number select a shared rounding phase. The output has the intended mean after normalization. Pages 2--7 give the code, a direct proof and the worst cases.
+
+\key{Budget prediction error.} The right side is at most $d^2(1-\sum_i p_i^3)/24$. On a log span $w$ with $C$ levels this gives a justified $(C-1)^{-2}$ upper bound with an explicit coefficient. Pages 8 and 15--19 turn it into a finite packet and a conservative test.
+
+\key{Compute channel capacity.} The rounded vector is a posterior for a channel on a circle. Its worst forward loss is the right derivative at order zero of optimized Sibson information. Pages 9--14 give all positive orders and arbitrary prior masses or spacings.
+\panel[peach]{\textbf{Scope.} These are claims about storing a computed distribution. The separate weight, task and hardware experiments have other objectives. No part of this argument infers joules from a bit count.}
+
+\topic{01}{The normalization problem}{NOTATION}
+Use natural logs, $\KL(p\Vert q)=\sum_i p_i\ln(p_i/q_i)$, and $\norm{x}=x/\sum_i x_i$ on the positive orthant. We write $[n]=\{1,\ldots,n\}$ and $x(A)=\sum_{i\in A}x_i$. Given any vector of log offsets $a\in\mathbb R^n$, define
+\[
+\cL_d(a)=\big\{\norm{\exp(a-d k)}:k\in\Z^n\big\}.
+\]
+Adding the same integer to all codes leaves the probability unchanged. A translated grid matters when different tokens have different references. For an ordinary scalar log table take $a$ constant. Allowing arbitrary offsets makes every bound here safe for that special case.
+
+\sub{A counterexample to independent rounding}
+Consider weights $(1,2)$ and replace the second weight by 1 or 3 with equal probability. Before normalization its mean is 2. Afterwards, the mean of the first probability is $(1/2+1/4)/2=3/8$ instead of $1/3$. Reweight those two draws by their totals, 2 and 4. The first probability now has mean $1/3$.
+
+\panel{\key{Size bias.}\enspace Let a base experiment produce $V>0$ with $\E V=x$. Change its probability law by the density $\sum_i V_i/\sum_i x_i$. Then
+\[
+\E_{\rm changed}\norm{V}=\E\!\left[\frac{\sum_i V_i}{\sum_i x_i}\frac{V}{\sum_i V_i}\right]=\norm{x}.
+\]
+An equivalent procedure draws $I$ with law $\norm{x}$, then uses density $V_I/x_I$ relative to the base experiment.}
+
+This elementary change of measure will appear twice. First we analyze continuous phases, where the bias correction becomes a posterior. Later we apply it to exact integers so the result survives rounding the metadata.
+
+\sub{What an unbiased record buys}
+For any fixed vector $c$, $\E[c^\top Q]=c^\top p$. This includes a distillation cross-entropy against a fixed student and its gradient in the student logits. A single random token drawn from a fresh packet also has marginal law $p$. Multiple tokens drawn from the same packet share its noise and can be correlated. The statement gives no guarantee for arbitrary nonlinear operations, repeated adaptive training or a downstream model's accuracy.
+
+\topic{02}{The posterior is a grid point}{SAMPLER}
+Let $u_i=\{(a_i-\ln p_i)/d\}$, where braces take the fractional part. For $0\le t<1$ use the periodic density and its mixture
+\[
+ b_d(t)=\frac{d\,e^{d\{t\}}}{e^d-1},\qquad
+ f(t)=\sum_i p_i b_d(t+u_i).
+\]
+Draw $I$ with probabilities $p_i$, draw $U$ uniformly on $[0,1)$, and set
+\[
+ T=\left\{\frac{\ln(1+U(e^d-1))}{d}-u_I\right\}.
+\]
+The conditional density of $T$ given $I=i$ is $b_d(t+u_i)$. Its posterior is
+\[
+ q_i(t)=\frac{p_i b_d(t+u_i)}{f(t)}
+   =\frac{\exp(a_i-d k_i(t))}{\sum_j\exp(a_j-d k_j(t))},
+\quad k_i(t)=\left\lfloor\frac{a_i-\ln p_i}{d}+t\right\rfloor .
+\]
+The equality follows by removing the common factor $e^{dt}$. In particular,
+$\E_f q_i(T)=\int_0^1 p_i b_d(t+u_i)\,dt=p_i$.
+
+\sub{At most one state per distinct phase}
+Each coordinate drops once per turn. Between drops all numerators grow at the same rate and $q(t)$ is constant. There are at most $n$ distinct states on the circle. Simultaneous drops count once. Sampling needs one categorical draw and one uniform draw, plus a linear scan. Full enumeration needs a sort.
+
+\panel{\key{A fixed-width implementation.} For a shared scalar reference take $a_i=\ln p_{\max}$. If $C\ge2$ and $d\ge\ln(p_{\max}/p_{\min})/(C-1)$, then $0\le k_i(t)\le C-1$ for every $t\in[0,1)$. The common reference cancels in decoding. A flat source can use one state.}
+
+\note{The file \file{phase/loground.py}{phase/loground.py} implements the real-valued formulas in floating point. The exact-distribution implementation on pages 15--19 uses a different, integer ladder.}
+
+\topic{03}{Why a phase scan also finds the closest point}{FORWARD KL}
+The same states that support unbiased sampling contain a global minimizer of $\KL(p\Vert q)$ over the entire grid. First center the codes by subtracting their minimum. A minimum exists since the loss diverges if their maximum tends to infinity with one code fixed at zero and $p_i>0$.
+
+For $v_i=e^{a_i-d k_i}$ and $H(p)=-\sum_i p_i\ln p_i$, write
+\[
+\KL(p\Vert\norm{v})=
+ \min_{\lambda>0}\left\{\sum_i(\lambda v_i-p_i\ln v_i)
+ -1-\ln\lambda-H(p)\right\}.
+\]
+The minimizing scalar is $1/\sum_i v_i$. At a joint minimum increasing code $k_i$ by one has cost change
+\[
+ d p_i-\lambda(1-e^{-d})e^{a_i-d k_i}.
+\]
+It must be positive. Equality would give another choice with the same cost at $\lambda$ and a different total, so optimizing $\lambda$ again would strictly improve the joint optimum. Decreasing a single code gives the other strict inequality. Thus
+\[
+ k_i=\left\lceil\frac{a_i-\ln p_i}{d}+\frac1d\ln\frac{\lambda(1-e^{-d})}{d}\right\rceil .
+\]
+After a common shift this is one of the floor patterns on page 3. The scan gives a global optimizer. Under the coverage condition the finite grid contains it too.
+
+\sub{Cost of checking all the phases}
+Order the breakpoints. When atom $i$ drops, subtract $(1-e^{-d})v_i$ from $V=\sum v_i$ and subtract $dp_i$ from $\sum p_i\ln v_i$. Handle ties together. A sort and one pass suffice for both the minimum loss and one code vector. The cost is $O(n\log n)$ time and $O(n)$ memory.
+
+\panel{\key{A useful identity.} For $z_i=\ln(v_i/p_i)$ the forward loss is $\ln\E_p e^z-\E_p z$. Its value depends only on relative residuals. Minimizing an unnormalized per-coordinate error can select a different pattern.}
+
+
+\topic{04}{An independent certificate for the closest code}{GEOMETRY}
+For a proposed grid point $q$, define $F(t)=(e^{dt}-1)/(e^d-1)$. Multiplying the weights on a subset $A$ by $e^d$ and renormalizing changes forward KL by
+\[
+ \ln(1+(e^d-1)q(A))-dp(A).
+\]
+Consequently a necessary condition for $q$ to be optimal is
+\[
+\boxed{q(A)\ \ge\ F(p(A))\qquad\text{for every }A\subseteq[n].}
+\]
+
+\sub{Sufficiency for arbitrary integer moves}
+Any other point is proportional to $q_i e^{d m_i}$ with $m_i\in\Z_{\ge0}$ after subtracting a common integer. The sets $A_j=\{i:m_i\ge j\}$ are nested. Nonnegative increasing functions of the same variable have nonnegative covariance, by taking two independent copies and multiplying their differences. Apply this fact repeatedly to the increasing factors of $e^{d m}$ under $q$. This gives
+\[
+\E_q e^{d m}\ \ge\ \prod_{j=1}^{\max m}\big(1+(e^d-1)q(A_j)\big)
+\ \ge\ e^{d\,\E_p m}.
+\]
+After taking logs this is exactly the condition that no grid point improves the loss.
+
+\sub{A polynomial check and the vertices}
+Sort in increasing order of $q_i/p_i$. For fixed fractional mass $\sum p_i t_i$ with $0\le t_i\le1$, the smallest $\sum q_i t_i$ is a prefix with at most one fractional item, by exchange. The resulting curve lies above convex $F$ if every prefix does. Thus $n-1$ prefix tests after sorting suffice.
+
+The feasible $q$ form the convex hull of the vectors
+\[
+ q^\pi_{\pi_i}=F(P_i)-F(P_{i-1}),\qquad P_i=\sum_{j\le i}p_{\pi_j}
+\]
+for permutations $\pi$. Each is feasible since convex increments only increase if elements outside a subset precede its members. Conversely, to minimize any linear form, order its coefficients from largest to smallest. Summation by parts gives a nonnegative combination of prefix lower bounds plus a constant, and the displayed vector attains them simultaneously. This is the usual greedy argument for a base polytope.
+
+\topic{05}{The exact covering cost}{DETERMINISTIC CASE}
+Every optimal $q$ belongs to the polytope on page 5. Its vertices all have the same forward divergence. In fact
+\[
+ \ln\frac{q^\pi_{\pi_i}}{p_{\pi_i}}
+ =d(P_{i-1}+p_{\pi_i}/2-1/2)+\ph(dp_{\pi_i})-\ph(d).
+\]
+The weighted midpoint sum equals the integral of $x-1/2$ on $[0,1]$, which vanishes. It follows that the common cost is
+\[
+ R(p,d):=\ph(d)-\sum_i p_i\ph(dp_i).
+\]
+Convexity in $q$ gives the same upper bound throughout the polytope. For any vertex take $a_i=\ln q^\pi_i$. That vertex belongs to the translated grid and is optimal by page 5. Thus
+\[
+ \sup_a\,\min_{q\in\cL_d(a)}\KL(p\Vert q)=R(p,d).
+\]
+
+\sub{Where the slack goes}
+If $q=\sum_\pi w_\pi q^\pi$ and $w_\pi^{(i)}=w_\pi q_i^\pi/q_i$, direct cancellation gives a precise remainder,
+\[
+ R(p,d)-\KL(p\Vert q)=\sum_i p_i\KL(w\Vert w^{(i)}).
+\]
+A mixture of different vertices lies strictly below the bound. Since $p_i>0$, the only equality cases are the vertices. At a vertex the $n$ prefix changes, including the empty set and identifying the full set with it, are all tied optima.
+
+\panel{\key{Geometry.} The lower curve $F$ is the cumulative integral of $b_d$. In one representation a winning code is tested by ordered likelihood ratios. In another it is found by one shared rounding phase. Neither construction needs a local quadratic approximation.}
+\note{The linear optimization step is an instance of the classical greedy construction of Edmonds. The grid membership criterion and the equal divergence of the vertices are the facts specific to this application.}
+
+\topic{06}{Why the mean constraint costs no extra at worst}{BIAS AND RISK}
+Define $h(y)=y-1-\ln y$ and $M(t)=d\sum_i p_i(\{t+u_i\}-1/2)$. Since $\ln b_d(s)=d(\{s\}-1/2)-\ph(d)$, the loss at phase $t$ is
+\[
+ D(t)=\KL(p\Vert q(t))=\ln f(t)-M(t)+\ph(d).
+\]
+The functions $M$ and $f$ have the same jumps of size $-dp_i$, with ties aggregated. Off these jumps $M'=d$ and $f'=df$. If $G$ is the periodic mean-zero primitive of $f-1$, then $M=f-1-dG$. Indeed both sides have the same changes and mean. Also $\int fG=\int(G+G'G)=0$. Therefore
+\[
+ \E_f D=\ph(d)-\int_0^1 f(t)h(f(t))\,dt .
+\]
+
+\sub{The jump intervals give the sharp remainder}
+On each rising segment $f'(t)=d\,f(t)$. Integrate with $y=f(t)$, then regroup the endpoints at the drops. Write $b_i$ for the height just after the drop for atom $i$. Split any tied jump into adjacent drops in an arbitrary order. For every such order,
+\[
+\boxed{\ \E_f D+\frac1d\sum_i\int_{b_i}^{b_i+dp_i} h(y)\,dy=\ph(d).\ }
+\]
+For a fixed width $s>0$, the integral of $h$ is minimized when $h(b)=h(b+s)$, equivalently $b=s/(e^s-1)$. The derivative in $b$ is $s-\ln(1+s/b)$, strictly increasing from a negative value to a positive one. Inserting this $b$ gives the minimum $s\ph(s)$, using the primitive $y^2/2-y\ln y$.
+
+It follows that $\E_f D\le R(p,d)$ for every translation. The closest deterministic point is a lower bound on the expected cost of any law. The vertex example on page 6 therefore forces the same worst cost even over all laws with mean $p$. This also proves the result on page 1. It does not require the phase sampler to minimize expected forward loss separately at each translation.
+
+\topic{07}{A finite-rate law with no fitted scale}{RATE ALLOCATION}
+For $x>0$, $\ph'(x)=\tfrac12\coth(x/2)-1/x$ lies between zero and $x/12$. For the upper inequality put $y=x/2$ and expand
+$(1+y^2/3)\sinh y-y\cosh y$. Every coefficient is nonnegative. Positivity follows also from strict convexity of the log moment generating function of a uniform variable on $[-1/2,1/2]$. Consequently
+\[
+ R(p,d)=\sum_i p_i\int_{dp_i}^{d}\ph'(x)\,dx
+ \ \le\ \frac{d^2}{24}\left(1-\sum_i p_i^3\right).
+\]
+The leading coefficient is sharp as $d\to0$. The next term is $-d^4(1-\sum_i p_i^5)/2880$. The expansion is for small steps. The inequality holds for every positive step.
+
+\sub{A concrete instance of the cubic model}
+Partition a source into groups with exact masses $P_g$, conditionals $p^g$ and log spans $w_g$. Encode a group on $C_g\ge2$ levels with step $w_g/(C_g-1)$. With exact group masses the chain rule gives for the phase optimizer, or in expectation for the unbiased sampler,
+\[
+ \boxed{\ \E\KL(p\Vert Q)\le \sum_g\frac{s_g}{(C_g-1)^2},\qquad
+ s_g=\frac{P_g w_g^2}{24}\left(1-\sum_i(p_i^g)^3\right).\ }
+\]
+Flat groups cost zero. The decoder can use a constant level within such a group. The coefficient uses three directly observed properties of the source. It involves no calibration run at another precision.
+
+In a continuous relaxation $C_g=2^{b_g}$, rate $\sum_g m_g b_g$ gives the familiar cubic $x_g^3+\sqrt{s_g}\,x_g^2=m_g\sqrt{s_g}/(2\lambda)$ for the square roots of the allocated bounds, with a rescaled multiplier. Our implementation optimizes integer alphabet sizes and counts metadata directly.
+
+\panel[peach]{The guarantee concerns \textbf{normalized prediction vectors}. Applying the same curve to perturbed network weights would require a separate transfer theorem. Page 17 proves a bound on the actual finite representation for every draw.}
+
+
+\topic{08}{The sampler minimizes reverse loss}{A FIXED GRID}
+For any fixed $p,d,a$ the phase sampler on page 3 minimizes $\E\KL(Q\Vert p)$ over \emph{all} grid-valued laws with mean $p$. This time the order of the arguments matters. Consider the homogeneous perspective
+\[
+ A(x)=\sum_i x_i\ln(x_i/p_i)-X\ln X,\qquad X=\sum_i x_i.
+\]
+It equals $X\KL(\norm{x}\Vert p)$ and satisfies $\partial_{ij} A=-1/X$ for distinct coordinates. Increasing coordinates outside a set reduces the cost of multiplying that set by $e^d$.
+
+\sub{A lower supporting plane}
+Write $c=e^d$. The phase states, read backwards, are normalizations of a vector $v$ on the grid of unnormalized weights, followed by multiplying its coordinates by $c$ in a fixed order, ending at $cv$. Split ties into individual changes. For prefixes $S_j$ let $v_S$ denote multiplication on $S$ and define
+\[
+ \beta_{\pi_j}=\frac{A(v_{S_j})-A(v_{S_{j-1}})}
+ {(c-1)v_{\pi_j}}.
+\]
+Homogeneity and telescoping give $\beta^\top v=A(v)$. By the negative mixed derivatives, adding just the coordinates of any subset in this order has increments at least as large as in the full chain. Thus $A(v_S)\ge\beta^\top v_S$ for all subsets, with equality on the chain.
+
+For arbitrary integer exponents subtract the minimum by homogeneity. Multiply by $c$ in rounds, using the nested subsets $\{i:m_i\ge j\}$ in round $j$. The updated entries start the round at $c^{j-1}v_i$, and every other entry is at most that multiple of its own base value. The increment is at least the one computed from the fully scaled vector $c^{j-1}v$, so the plane inequality telescopes over all rounds.
+
+Therefore $\KL(q\Vert p)\ge\beta^\top q$ everywhere on the grid. Every unbiased law costs at least $\beta^\top p$. The posterior law is supported on chain points and has mean $p$, so it attains the bound.
+
+\note{This proof uses a greedy lower support construction and homogeneity. It applies to other differentiable homogeneous costs with nonpositive mixed derivatives.}
+
+\topic{09}{A channel on the circle}{INFORMATION}
+Let input $i$ have prior $p_i$ and density $W_i(t)=b_d(t+u_i)$ on the output circle. Each input specifies the location of one discontinuity. The mutual information of this channel is $\E_f\KL(q(T)\Vert p)$. Page 9 identifies it with the minimum expected reverse loss on a particular grid. As $a$ varies, all phase locations are possible for a fixed $p$.
+
+For $s>0$, $s\ne1$, use Sibson's information
+\[
+ \sbs_s(p,W)=\frac{s}{s-1}\ln\int_0^1
+ \left(\sum_i p_i W_i(t)^s\right)^{1/s}dt .
+\]
+Use Shannon mutual information at $s=1$. Write
+\[
+ B_s(x)=\frac{\ph(sx)-s\ph(x)}{s-1},
+ \qquad B_1(x)=x\ph'(x)-\ph(x).
+\]
+$B_s(x)$ is the order-$s$ R\'enyi divergence of $b_x$ from the uniform density. Direct integration, or cancellation of the exponential normalizers, gives $b_d^s=e^{(s-1)B_s(d)}b_{sd}$.
+
+\sub{The same channel as a finite matrix}
+Order the distinct drop locations $t_j$ on the circle, merging ties, and let $\ell_j$ be the length of the following interval. The density in interval $j$ is proportional to $e^{dt}$ for every input. The exact position within that interval gives no further information about the input. The equivalent matrix is
+\[
+ W_{ij}^{\rm disc}
+ = \frac{e^{d\{t_j-t_i\}}\big(e^{d\ell_j}-1\big)}{e^d-1}.
+\]
+The equivalence for all orders follows by factoring the common conditional density inside each integral. In this representation $t_i$ denotes the drop of input $i$, so $t_i=-u_i$ modulo one.
+
+\panel{\key{Questions.}\enspace How much information can this channel carry if the locations are fixed? If instead the input masses are fixed? If just the number of inputs is fixed? The next three pages solve these problems in order.}
+
+\topic{10}{Capacity for any prescribed spacing}{FIXED LOCATIONS}
+Let $s>0$ and let $\alpha_j$ be the masses of the intervals under $f_s=\sum_i p_i b_{sd}(\cdot+u_i)$. Define
+\[
+ g(x)=x e^{-B_s(dx)},\qquad G=\sum_jg(\ell_j),\qquad
+ \omega_j=g(\ell_j)/G .
+\]
+For $D_t(v\Vert w)=\ln(\sum_i v_i^t w_i^{1-t})/(t-1)$, extended at one, the exact identity is
+\[
+ \boxed{\sbs_s=B_s(d)+\ln G-D_{1/s}(\alpha\Vert\omega).}
+\]
+Indeed the integral of $f_s^{1/s}$ on interval $j$ is $\alpha_j^{1/s} g(\ell_j)^{1-1/s}$ by direct integration. At $s=1$ the identity follows by taking the limit. All masses may be taken positive.
+
+\sub{The apparent relaxation is attainable}
+The maximizing target is $\alpha=\omega$. On consecutive intervals prescribe exponential pieces of slope $sd$ in log density and masses $\omega_j$. Their left and right heights are
+\[
+ L_j=\omega_j\frac{sd}{e^{sd\ell_j}-1},\qquad
+ H_j=e^{sd\ell_j}L_j .
+\]
+Take $p_j=(H_{j-1}-L_j)/(sd)$ cyclically. These values sum to one. To see that they are positive, put $x=d\ell_j$ and $A_s(x)=(\ph(sx)-\ph(x))/(s-1)$, using $x\ph'(x)$ at one. Then
+\[
+ \ln(GL_j)=s(-x/2-A_s(x)),\quad
+ \ln(GH_j)=s(x/2-A_s(x)).
+\]
+Since $|\ph'|<1/2$, every $L_j<1/G<H_j$. The density with these jumps equals $f_s$. The difference satisfies $y'=sd\,y$ across the entire circle without jumps, so periodicity forces zero. Hence the exact capacity for these locations is $B_s(d)+\ln G$ and the optimal prior is explicit.
+
+\note{The gap is a R\'enyi divergence in the order $1/s$. The usual equal-spacing calculation alone would not prove optimality at arbitrary spacings.}
+
+\topic{11}{The best locations for fixed input masses}{FIXED PRIOR}
+For the drop of $f_s$ at input $i$ let its heights be $H_i^-,H_i^+$ before and after. Split ties into successive drops. Put $r_i=\ln(H_i^-/H_i^+)/(sd)>0$. The sum of $r_i$ is one by periodicity. The difference of heights is $sd p_i$. Integrals on the rising pieces can be regrouped by the two endpoints of each drop, as on page 7. The virtual interval from $H_i^+$ to $H_i^-$ then has length $r_i$ and mass $p_i$.
+
+Thus page 11's identity also holds with $(\alpha,\ell)=(p,r)$. Optimize first over all $r$ in the simplex. At $s>1$ maximize $\sum_i p_i^{1/s}g(r_i)^{1-1/s}$. At $s<1$ minimize it. At $s=1$ maximize $\sum_i p_i\ln(g(r_i)/p_i)$. The increasing, strictly concave $g$ proved on page 13 gives a unique interior optimum in all cases. The derivative at zero forces an interior solution for $s>1$, and the other objectives diverge at the boundary. Stationarity reduces to
+\[
+ p_i\propto\frac{g(r_i)}{g'(r_i)^s}
+ =r_i \exp\big((s+1)\ph(sd r_i)-s\ph((s-1)d r_i)\big).
+\]
+Use the even extension of $\ph$ here. The right side is strictly increasing, so a scalar normalization and monotone inversions suffice.
+
+\sub{Construct the locations}
+Set $H_i^+=sd p_i/(e^{sd r_i}-1)$ and $H_i^-=e^{sd r_i}H_i^+$. Write $p_i=Cg(r_i)/g'(r_i)^s$ and $x=d r_i$. By differentiating $g$ and substituting,
+\[
+ \tfrac1s\ln(H_i^\pm/C)=\mp x/2+\ph(sx)-\ph((s-1)x).
+\]
+Both sides use the after height for the upper sign. Since $|\ph'|<1/2$, every drop straddles $C$. For any cyclic order place consecutive inputs at distances $\ln(H_{i+1}^-/H_i^+)/(sd)$. These are positive and sum to one. The uniqueness argument on page 11 realizes the relaxed optimum.
+
+\note{At $s=1$ this gives the sharp worst reverse cost over all grid translations under the mean constraint. The solver in \file{phase/channel.py}{channel.py} returns the value, the gaps and the $r_i$.}
+
+\topic{12}{One formula for all positive orders}{FREE LOCATIONS AND PRIOR}
+For $t=dx/2$ and $s\ne1$, $g(x)$ is a positive constant times
+$\big(\sinh(t)^s/\sinh(st)\big)^{1/(s-1)}$. Its log derivative in $t$ is $s(\coth t-\coth(st))/(s-1)>0$. Differentiating once more and adding the square of that derivative gives
+\[
+ \frac{(s-1)^2}{s}\frac{g_{tt}}{g}
+ =\big(\coth t-s\coth(st)\big)^2-(s-1)^2<0.
+\]
+Indeed the derivative of $y\coth y$ lies strictly between zero and one on $y>0$. The lower inequality follows from $\sinh(2y)>2y$, the upper from $1-e^{-2y}<2y$. Integrate between $t$ and $st$. Dividing first and taking $s\to1$ gives strict concavity there as well. Positivity of the first derivative also persists by its explicit limit.
+
+Jensen's inequality gives $\sum_jg(\ell_j)\le n g(1/n)$. One can pad missing intervals with zeros since $g(0)=0$. Equality requires all $n$ gaps equal. Page 11 gives a uniform maximizing prior. Define the sharp free-prior forward radius
+\[
+ R_n(d)=\ph(d)-\ph(d/n)=\ln\frac{\sinh(d/2)}{n\sinh(d/(2n))}.
+\]
+This maximizes page 6 over $p$ because $x\ph(dx)$ is strictly convex for positive $x$. Combining the results yields
+\panel{\key{Capacity theorem.}\enspace At most $n$ input locations on the circle give
+\[
+\boxed{\ \C_{s,n}(d)=B_s(d)-B_s(d/n)
+ =\frac{R_n(sd)-sR_n(d)}{s-1}.\ }
+\]
+At $s=1$, $\C_{1,n}(d)=dR'_n(d)-R_n(d)$. At $s\downarrow0$, $\C_{s,n}(d)/s\to R_n(d)$. Equal spacing and a uniform prior work for every positive order.}
+The optimum finite matrix is circulant. A row is a normalized geometric progression. $R_n$ is the divergence from uniform to that row and $\C_{1,n}$ is the divergence in the other direction.
+
+\topic{13}{Why order zero sees forward rounding loss}{THE CONNECTION}
+Let $\C_s(p,d)$ denote the maximum over phases for a \emph{given} positive prior $p$. For a fixed constellation, all conditional log densities are bounded uniformly in phases. As $s\downarrow0$, expansion of the log moment gives
+\[
+ \frac1s\ln\sum_i p_i W_i(t)^s=\sum_i p_i\ln W_i(t)+O(s),
+\]
+uniformly. For example, the second derivative of the log moment is a variance bounded by $d^2/4$. Therefore
+\[
+ \lim_{s\downarrow0}\frac{\sbs_s}{s}=
+ -\ln\int\prod_i W_i(t)^{p_i}\,dt
+ =-\ln\E_f \exp\{-\KL(p\Vert q(T))\}.
+\]
+The second equality follows directly from Bayes' formula. By Jensen this is at most $\E_f\KL(p\Vert q(T))\le R(p,d)$. At a vertex translation from page 6 every sampled point has divergence at least $R(p,d)$. Page 7 bounds the mean by the same number, forcing equality on the support. The limit is uniform in the phases, so it passes through the maximum.
+\[
+ \boxed{\ \lim_{s\downarrow0}\C_s(p,d)/s=R(p,d).\ }
+\]
+
+\sub{Two endpoints of the same optimization}
+The slope at zero gives the worst distance to the closest point, and the same worst expected forward loss under the mean constraint. At order one the value gives the worst attainable minimum expected reverse loss under that constraint. For uniform $p$ the two values come from the same equally spaced constellation.
+
+\panel{\key{A two-outcome check.} Put $p=(1/2,1/2)$ and $d=2\ln3$. The two worst-case reconstructions are $(3/4,1/4)$ and its reversal. The forward cost is $\ln(2/\sqrt3)\simeq0.143841$ nats. The reverse cost is $(3/4)\ln(3/2)+(1/4)\ln(1/2)\simeq0.130812$ nats. The equal mixture has mean $p$.}
+
+\note{The channel measures distinguishability of phases. Its capacity is unrelated to the file's physical byte count or a machine's power draw.}
+
+
+\topic{14}{Rational rounding for a real file}{ANY POSITIVE TABLE}
+Ideal exponentials and exact group sums do not generally fit in a file. We can keep the mean identity when the stored table has small irregularities. Suppose $0<L_i\le x_i\le H_i$ are rational. Put $\pi_i=(x_i-L_i)/(H_i-L_i)$ for a nonconstant pair. For a shared base threshold $U$ uniform on $[0,1)$ choose
+\[
+ V_i(U)=\begin{cases}
+ H_i& U<\pi_i,\\
+ L_i& U\ge\pi_i .
+ \end{cases}
+\]
+Constant pairs stay fixed. As $\E V_i=x_i$, page 2 applies directly. Instead of accepting or rejecting a whole record, do the following.
+
+\begin{enumerate}
+\item Draw $J$ in proportion to the positive rational weights $x_i$.
+\item For $J$ with distinct endpoints choose the interval $[0,\pi_J)$ with probability $\pi_J H_J/x_J$ and $[\pi_J,1)$ otherwise. A constant pair uses $[0,1)$. Draw uniformly within the chosen interval.
+\item Use this same threshold for every entry and store the selected indices. After normalization $\E Q_i=x_i/\sum_jx_j$ exactly.
+\end{enumerate}
+The interval choice in step 2 gives density $V_J/x_J$. This proves step 3. For a geometric ladder the substitution $U=(e^{dt}-1)/(e^d-1)$ recovers the previous sampler. Indeed for fractional coordinate $u_i$ the switch occurs at $(e^{d(1-u_i)}-1)/(e^d-1)$.
+
+\sub{No finite precision decision at a threshold}
+All branch probabilities in steps 1 and 2 are rational. Scale the endpoints to integers, and sample an integer below the relevant denominator by uniform bits and rejection. In step 3 enclose the uniform location by a dyadic interval of width $2^{-64}$ before rescaling to the selected interval. Whenever a comparison is ambiguous, extend this same binary expansion by 64 bits and compare again using integers. Each comparison terminates almost surely. With finitely many thresholds the expected number of extra words is finite.
+
+\note{Exactness assumes independent fair random bits. The published seeds make the examples reproducible, with the usual limitations of pseudorandom generators. Decoder inspection via binary64 is a convenience. The mathematical output is rational.}
+
+\topic{15}{What the bytes represent}{PGR3}
+The packet uses a 16-byte little-endian header and exactly $n$ further bytes. We reuse the fixed rank groups, deterministic Huffman labels in vocabulary order and integer radix packing from note 05. The new magic is \texttt{PGR3}, version 3. Every group stores a positive binary64 mass, a binary64 factor $\rho\in(0,1]$ and a one-byte alphabet index. These 17 bytes per group, the labels and final padding all come out of the $n$ bytes.
+
+\sub{The conditional table}
+Choose the alphabet sizes $C_g\ge2$ from the published menu by using page 8's coefficients and the exact integer lengths $\lceil\log_2(C_g^{m_g})\rceil$. Table setup uses a proposed factor near $e^{-w_g/(C_g-1)}$ and checks coverage with integers. For $B=2^{256}$ the actual decoder uses
+\[
+ V_0=B,\qquad V_{j+1}=\lfloor\rho V_j\rfloor,\quad j<C_g-1 .
+\]
+If every entry is equal use $\rho=1$. For positive source weights $y_i$ in one group, bracket $x_i=B\, y_i/\max_j y_j$ by adjacent ladder entries. Draw the indices by page 15. The expected normalized conditional is exactly $y_i/\sum_j y_j$.
+
+\sub{The mass table}
+Interpret each original binary64 entry as an exact dyadic rational and normalize the vector in rational arithmetic. In each group bracket the exact mass $P_g$ between its neighboring binary64 numbers, or use it directly if representable. Draw all group masses together by another application of page 15, independently of the conditional choices. The stored masses need not sum to one before decoding. Their normalized mean is exactly $P$. Thus the complete reconstructed distribution has exactly the source mean.
+
+\panel{\key{Exact use.} A decoder can choose a group proportional to its stored dyadic mass and then choose a token proportional to its integer ladder value. Neither choice requires a floating-point exponential. See \file{phase/martingale.py}{martingale.py}, function \texttt{categorical}.}
+
+The current implementation accepts 2,048 to 1,048,576 positive entries with total near one and log span at most 100. It requires normal group brackets and a feasible schedule. The design favors auditability over encoding speed.
+
+\topic{16}{A bound for every possible draw}{FINITE REPRESENTATION}
+In one group let $R\ge1$ be the largest adjacent ratio of its actual ladder. For any shared threshold $u$, define $r_i=V_i(u)/x_i$. Where the high endpoint is selected, $x_i/H_i\ge u+(1-u)/R$. Where the low endpoint is selected, $x_i/L_i\le1-u+uR$. Combining them yields
+\[
+ \frac{\max_i r_i}{\min_i r_i}\le
+ \frac{1-u+uR}{u+(1-u)/R}=R .
+\]
+The two normalized laws $p$ and $q_i=p_i r_i/\bar r$, where $\bar r=\E_p r$, have log likelihood ratio span at most $\ln R$. Hoeffding's lemma applied in either direction gives the simple bound $(\ln R)^2/8$.
+
+\sub{A tighter finite scan}
+Both divergences admit a second bound, valid for each fixed draw,
+\[
+\begin{split}
+ \KL(p\Vert q)&=\ln\bar r-\E_p\ln r,\\
+ \KL(q\Vert p)&=(\E_p[r\ln r]-\bar r\ln\bar r)/\bar r,\\
+ \max\{\KL(p\Vert q),\KL(q\Vert p)\}&\le\frac{R^2}{2}\Var_p(r).
+\end{split}
+\]
+In fact $r_i\ge1/R$ and $\bar r\ge1/R$. Use the second derivatives $1/x^2$ and $1/x$ of $-\ln x$ and $x\ln x$ and take expectations in the second-order Taylor bound. The variance can change only at the finitely many switching thresholds. Take the maximum over these states and use the better of the two proven bounds.
+
+\sub{Include errors in the mass table}
+Each binary64 bracket around a normalized group mass is within relative error $2^{-52}$ of its ideal mass because the brackets are normal. Thus the log-ratio span is below $2^{-50}$, the group KL is at most $2^{-100}$, and each realized normalized mass is at most $(1+2^{-50})P_g$. If $b_g$ bounds both conditional divergences, then the chain rule gives
+\[
+ \boxed{\max\{\KL(p\Vert Q),\KL(Q\Vert p)\}\le
+ 2^{-100}+(1+2^{-50})\sum_g P_g b_g .}
+\]
+This is a bound on every packet the encoder can produce for the given source. It holds even when the surrogate used to select the alphabets is loose.
+
+\topic{17}{How the verifier avoids a combinatorial search}{EXACT ARITHMETIC}
+Write the exact group source as positive integers $y_i$ with total $Y$ and peak $M$. If $v_i$ is the chosen ladder value and $B=2^{256}$, then $r_i=Mv_i/(B y_i)$. For any positive integer $D$,
+\[
+ \Var_p(r)\le\frac{M^2}{D B^2Y^2}
+ \left(Y\sum_i\left\lceil Dv_i^2/y_i\right\rceil-D\Big(\sum_i v_i\Big)^2\right).
+\]
+Take $D$ to be the smallest power of two strictly greater than $Y$. Begin at the high choices, sort the rational thresholds in increasing order, and update the two sums at each switch. For ties we may also include intermediate states, which can only enlarge the upper bound. Sorting uses coarse integer bins with exact comparisons within each bin and an exact adjacent-order check.
+
+Each group of $m$ tokens has at most $m+1$ states to check. Their total is linear in the vocabulary size after sorting. Summing the separate worst cases is safe even if choices in different groups are coupled. There is no product enumeration. A direct check verifies that each saved packet's indices can all arise from one shared threshold per group. It also checks the mass brackets and the intersection of their allowed threshold intervals.
+
+\sub{Which parts need trust}
+The bound reads back the packet, reconstructs the ladder with integers, checks that it covers the given source, and uses its actual adjacent ratios. The directed log check uses the upper series bound from note 05 on a rational scaled to $[1,2]$. The certificate needs neither the best bit allocation nor a close fit to the cubic. It is conditional on the header, ratio table and source being as specified, and on the encoder using the stated common threshold rule.
+
+\panel{\key{Reproduction.} \file{phase/envelope.py}{envelope.py} computes the two envelopes. \file{phase/study.py}{study.py} checks the archived records. \file{phase/check_packet.py}{check\_packet.py} uses exact rationals to enumerate 13,831 atoms in 1,600 small examples, and exercises threshold refinement, 1,920 variance comparisons, 20 round trips and 60 invalid inputs.}
+
+\topic{18}{The test that could disprove the practical claim}{DESIGN}
+\sub{Decision fixed before reading scores}
+The \href{https://github.com/grapheneaffiliate/precisiongpt/tree/711993f17bcbb69925aafdcfbb3c8d9aa42a42fc/research/v11/phase}{public commit 711993f} records the encoder, numerical tests and analysis rules. This secondary question arose while the evaluation of note 05 was running. The primary scores were still unseen at the lock. Both studies use the \emph{same} 64 GPT-2 and 32 Qwen3 vectors. They do not represent independent replications.
+
+For each source we ask whether every possible stochastic output beats \emph{every} single shared scalar table of 256 probability values in forward KL. The competing table may use any real centers for free and be changed for each context. Compare the upper bound on page 17 with the lower certificate in note 05. There is no statement about arbitrary group or vector quantizers.
+
+\sub{One more independent entropy check}
+The solver in note 05 proposes the fee and the potentials for the best-possible shared table bound. Python checks all the required inequalities. Here the term $\sum_i w_i\ln w_i$ for integer source masses is bounded below a second way. For $e=\lfloor\log_2 w_i\rfloor$, $j=\lfloor w_i2^{18-e}\rfloor$ and $t=j2^{e-18}$ apply
+\[
+ w_i\ln w_i\ge w_i(1+\ln t)-t .
+\]
+Use a downward integer bound on $\ln t$ and include the same source continuity correction. Every packet upper bound is rounded up, and every comparator lower bound down, to units of $2^{-48}$ nats.
+
+\sub{What qualifies}
+Every individual difference must be strictly favorable. On each model the ratio of the means must also be under $1/2$ with a one-sided 97.5th percentile under $1/2$ across 50,000 paired context resamples. The bootstrap is descriptive on reused windows. Deterministic separation for a given vector is a different claim from population performance. A missed bound is inconclusive.
+\note{One saved draw per context illustrates actual output. No random seed enters the every-draw bound except through the check that each example belongs to the claimed encoder.}
+
+
+\input{phaseresults.tex}
+\topic{20}{Trying to break the formulas}{REPRODUCIBILITY}
+The proofs concern every allowed input. These numerical checks exercise the formulas and code. All counts include failures by design. The saved runs had no failed assertion.
+
+{\small
+\begin{tabular}{@{}p{.24\linewidth}p{.70\linewidth}@{}}
+\toprule
+File & Check\\ \midrule
+\file{phase/checks.py}{checks.py} & In 200 instances with two to six outcomes, check 1,458,200 normalized grid points for the closest-code criterion and the reverse supporting plane. The plane is recovered by a linear solve through the sampled states.\\[5pt]
+& Check 1,000 jump identities, 1,000 forward equality constructions and 32 reverse equality constructions, plus 1,000 finite grids and 40 degenerate cases.\\[5pt]
+\file{phase/verify_channel.py}{verify\_channel.py} & Evaluate nine orders from 0.07 to 11. Compare 324 direct continuous quadratures with the finite matrices, 324 optimal priors, 324 unrestricted optima, 54 optimal spacings with prescribed masses, 5,184 perturbations and 80 low-order slopes.\\[5pt]
+& For $p=(.09,.41,.50)$ and $d=2.1$, enumerate 31,374 spacing triples over those nine orders on a mesh of $1/85$. None exceeds the continuous optimum.\\
+\bottomrule
+\end{tabular}}
+
+\sub{A small example you can run}
+From the \texttt{phase} directory, with NumPy installed, run
+\begin{verbatim}
+import numpy as np
+from loground import plan, radius, witness
+from channel import capacity
+p = np.array([.5, .5])
+d = 2*np.log(3.)
+law = plan(p, d, witness(p, d))
+print(law.forward, law.weights)
+print(radius(p, d), capacity(2, d))
+\end{verbatim}
+The two states each have weight $1/2$. Their forward divergences are both $0.143841$ nats to six decimals. The channel call gives $0.130812$ nats.
+
+\panel[peach]{\textbf{Precision.} The derivations are in real arithmetic. The channel checks use binary64 tolerances. The packet's base choices, the mass correction, the rational variance bound and the certified inequalities use integers.}
+
+\topic{21}{What appears distinctive}{RELATED WORK}
+{\small
+\key{Rounding.} Stochastic rounding has a long history. Croci et al., \href{https://doi.org/10.1098/rsos.211631}{\emph{Stochastic rounding}}, 2022, review implementations and numerical error. See also \arx{2610.01889}{\emph{Stochastic Rounding in Low-Precision Transformer Inference}} for arithmetic inside a network. Luo, Gabrys and Farnoud, \arx{2611.33811}{\emph{Quantization and Codebook Stability of Euclidean and KL Lattice Quantizers}}, analyze shifted and scaled grids in the simplex. Our grid is a translated integer lattice in \emph{log weights} with common normalization.
+
+\key{Polyhedra.} Edmonds, \href{https://doi.org/10.1007/3-540-36478-1_2}{\emph{Submodular Functions, Matroids, and Certain Polyhedra}}, and Bach, \arx{1111.6453}{\emph{Learning with Submodular Functions}}, Proposition 3.2, give the classical greedy framework. Ordered relative likelihood curves and base polytopes also appear in thermomajorization. See Meroi et al., \arx{2610.35433}{\emph{Population Capacity and the Geometry of Thermomajorization}}. We use those mathematical tools without assuming thermal operations on a computer.
+
+\key{Information.} Sibson, \href{https://doi.org/10.1007/BF00537520}{\emph{Information radius}}, 1969, introduced the underlying information radius. See Nakibo\u glu, \arx{1608.02424}{\emph{The R\'enyi Capacity and Center}}, and Aishwarya and Madiman, \arx{2005.00876}{\emph{Conditional R\'enyi entropy and the relationships between R\'enyi capacities}}. Wrapped exponential laws are classical circular distributions. Our choice of orientation is a reflection of a wrapped decreasing exponential.
+
+\key{Scope of the priority search.} We checked related work on probability quantization, stochastic rounding, lattices, group budgets and information radii. Searches over titles and abstracts can miss a result under different terminology. An index rate limit also interrupted part of the wider search. We have not established priority.}
+\sub{Claims for independent review}
+\textbf{First}, the exact covering formula for each positive $p$, including the equality between the deterministic and mean-preserving worst cases. \textbf{Second}, the supporting-plane proof of reverse optimality together with the capacity and prior formulas for the wrapped exponential channel. \textbf{Third}, their application to an exact-length probability record with an every-draw certificate. We make no priority claim for the elementary change of measure, a standard greedy construction or a generic dual optimizer.
+\end{document}
+

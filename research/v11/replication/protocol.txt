@@ -1,0 +1,25 @@
+Locked replication on a new corpus, designed after the initial WikiText-2
+row-level outcome. No model, code, preprocessing or weight changes between
+the two evaluations. The question is whether the fixed row assignment transfers
+to other documents at the same 205805888-byte length. Treat the simultaneous
+intervals in this new corpus as a separate family. Make no pooled claim.
+
+Data. First English C4 validation shard, allenai/c4 revision
+1588ec454efa1a09f29cd18ddd04fe05fc8653a2. Randomly permute records with NumPy
+default_rng(21752). Take the first 512 unique text hashes whose GPT-2 token
+length is >=65. Select one window of 65 consecutive tokens in each document
+using a fresh default_rng(21753) in that order. Keep records in a manifest
+with record indices, start positions and hashes. Never include raw C4 text
+or token strings in published results. Rebuild public inputs from upstream.
+
+Batch one, 4 threads, same frozen teacher, tokenizer, FP32 residual computation
+and actual packed CPU kernels. All 64 predictions, forward KL in nats per
+next token, perplexity, top-1, teacher agreement, every arm at the same IDs.
+Do not refit on C4. Compare rows to each of [affine, matrix, six] as the
+three primary family contrasts. Replication requires all upper Bonferroni
+two-sided 95% ratio endpoints below 1. Resample complete documents in
+pairs, 50,000 draws, seed 951203. Also compare descriptively with stock,
+two, mixed and Koperand. Flag any PPL ratio upper two-sided 95% endpoint
+above 1.01 vs either parent. Evaluate the same weights on all 512 documents.
+No speed, task or energy conclusions from these contexts. Results apply
+only to this validation shard and preprocessing.

@@ -1,0 +1,272 @@
+\input{style.tex}
+\newcommand{\paperid}{03}
+\newcommand{\headname}{Finite changes}
+\linespread{1.055}
+\beginpaper
+\artitle{Which rows changed the answer?}{FINITE DIFFERENCES \quad / \quad A DECISION TEST}{Which rows changed the answer?}
+A quantized neural network contains discontinuous rounding operations. Replacing a representation changes both its own output and the inputs that reach every later layer. A derivative at the original model can miss both effects. We ask two distinct questions. Can a finite change in teacher divergence be assigned exactly to the operators that changed? Can this assignment tell us which operators to replace next?
+
+\panel{\key{An exact accounting identity.} Let $p$ be the teacher and $a,b$ the softmax outputs of models $A,B$ at the same token. Set $L_i=(b_i-a_i)/(\ln b_i-\ln a_i)$, taking the common probability when equal, and $\ell=L/(\mathbf 1\T L)$. For a finite computation graph with local changes $s$, secant matrix $J$ and logit selector $E$, we obtain
+\[
+ \boxed{\quad \KL(p\Vert b)-\KL(p\Vert a)=
+               \big\langle (I-J)^{-\mathsf T}E\T(\ell-p),\,s\big\rangle .\quad}
+\]
+A reverse traversal computes the vector on the right. There is no matrix inversion in the implementation.}
+
+\sub{What it buys}
+The identity works at finite displacement, even when a selected kernel changes the activation type. Compare two actual endpoint executions, then evaluate each changed layer on the other endpoint's input. In one reverse sweep, charge the local changes to their output rows. The signed charges sum to the change in the objective. Pages 5--8 show exactly how close the explicit head formula comes to the best possible one-sided guarantee, with a sharp bound attained on three outcomes. Pages 15--18 give an iterative alternative that remains exact at every stop.
+
+\sub{What it cannot buy}
+Many secant maps have the same action on a single displacement. Choosing another convention can change individual charges without changing their sum. A one-block intervention generally follows a third trajectory. Its effect is not fixed by two endpoints. We use a comparison against all twelve actual one-block switches to test this gap directly.
+
+\sub{Why the logarithmic mean appears}
+The scalar logarithmic mean is the commuting specialization of the integral $\int_0^1 A^t X B^{1-t}\,dt$ on diagonal entries. It also appears in entropy transport. Here the relevant fact is elementary. It converts a log-probability difference into a probability difference. It neither implies physical energy dissipation nor requires noncommutative geometry.
+
+\note{The test uses the two equal-size parent models from the companion four-bit experiment. All KL units in this note are natural logarithms per prediction. A separate paper treats continuous allocation in bits.}
+
+\topic{02}{A finite gradient of log-sum-exp}{THE OUTPUT LAYER}
+Write $a=\mathrm{softmax}(z_A)$, $b=\mathrm{softmax}(z_B)$, $\delta=z_B-z_A$, and let $\psi(z)=\ln\sum_i\exp z_i$. Denote the normalizer change by $\Delta\psi$. Then
+\[
+ \ln b-\ln a=\delta-\Delta\psi\,\mathbf 1 .
+\]
+Multiplying coordinatewise by $L$ gives exactly $b-a$. Its sum vanishes, so the normalizer satisfies
+\[
+                  \boxed{\quad\Delta\psi=\ell\T\delta.\quad}
+\]
+This is an exact chain rule for a finite step. In particular $\ell$ is a probability vector, it is symmetric in the endpoints and it reduces to $a$ as $b$ approaches $a$. The projection onto the constant-logit direction is eliminated automatically.
+
+\sub{Two consequences}
+For any target distribution $p$, subtract the two KLs. Their common entropy term cancels, leaving $\Delta\psi-p\T\delta=(\ell-p)\T\delta$. This formula remains valid if $p$ is an empirical one-hot target, in which case the cost is the change of negative log likelihood. Choosing $p=a$ gives the full, finite forward KL from $A$ to $B$.
+
+Substitution also gives a symmetric positive semidefinite secant for any softmax layer, including a causal attention row on its common unmasked support.
+\[
+ b-a=H_L\delta,\qquad
+ H_L=\operatorname{diag}(L)-\frac{LL\T}{\mathbf 1\T L},
+ \qquad v\T H_L v=\sum_i L_i(v_i-\ell\T v)^2 .
+\]
+At coincident endpoints this is the familiar categorical Fisher matrix. At finite separation the quadratic form $\delta\T H_L\delta$ is the sum of \emph{both} directed KLs, because $\mathbf1\T(b-a)=0$. A factor of one-half generally fails to recover either direction exactly.
+
+\panel{\key{A directional factorization.} Write $r_i=\ln(b_i/a_i)$ and $w_i=a_i\int_0^1(1-t)e^{t r_i}dt$. Then
+\[
+ \KL(a\Vert b)=\sum_i w_i r_i^2,\qquad
+ w_i(a,b)+w_i(b,a)=L_i .
+\]
+Taylor's integral remainder gives the first equality after summing $a_i(e^{r_i}-1-r_i)$. Substituting $1-t$ in the reverse integral gives the second.}
+
+\note{Compute $L_i$ with the larger log-probability and the stable expression $-\operatorname{expm1}(-d)/d$ for $d=|\ln b_i-\ln a_i|$. Use one for this factor at zero and zero mass on shared masked positions.}
+
+
+\topic{03}{From a changed operator to a changed loss}{THE GRAPH}
+Consider an acyclic graph in topological order. Stack the differences of all node outputs into $\Delta h$. At a node the two operators $f_A,f_B$ receive their own parent vectors $x,y$. Separate the local switch and propagated input terms by
+\[
+\begin{aligned}
+ s&=\tfrac12\left[f_B(x)-f_A(x)+f_B(y)-f_A(y)\right],\\
+ u&=\tfrac12\left[f_A(y)-f_A(x)+f_B(y)-f_B(x)\right].
+\end{aligned}
+\]
+This is the two-factor average over the two possible orders of change. The identity $f_B(y)-f_A(x)=s+u$ is exact. If the operator is shared, $s=0$. If its inputs agree, $u=0$. No straight-through derivative appears in either calculation.
+
+\sub{The smallest correction to a proposed map}
+Let $d=y-x$. For any proposed linearization $J_0$ and $d\ne0$ choose
+\[
+                 J=J_0+(u-J_0d)\,\frac{d\T}{d\T d}.
+\]
+Then $Jd=u$. This is the classical rank-one good Broyden update in the rectangular setting. Among corrections with the specified action it has minimum Frobenius norm. Each row follows by projecting onto one affine hyperplane, with the nullspace orthogonal to $d$. For $d=0$ use $J_0$. In the implementation linear layers apply this rule separately to every token.
+
+Stack the node maps into a strictly block-lower-triangular matrix $J$. Constants such as inputs are fixed. Consequently
+\[
+ (I-J)\Delta h=s,\qquad \delta=E\Delta h,\qquad
+ g=E\T(\ell-p)+J\T g .
+\]
+The first two equations telescope. The last is solved in reverse node order since $J$ is nilpotent. Multiplying the first by $g\T$ proves the identity on page 1. A contribution is $g_j\T s_j$ at node $j$. For a vector of channels, the coordinatewise products sum to this same scalar.
+
+\panel{\key{Reversal check.} Swapping $A$ and $B$ leaves $\ell$ unchanged, sends $d,u,s$ to their negatives and preserves the rank-one correction when $J_0$ is symmetric in the endpoints. Each signed contribution must then change sign. The implementation tests this separately from checking the total.}
+
+\note{Two endpoint executions and one reverse traversal are required. The symmetric local terms additionally require cross-evaluation of changed projections, and the backward pass uses floating-point matrices. These are offline costs.}
+
+
+\topic{04}{Secants for real transformer operations}{IMPLEMENTATION}
+\sub{Layer normalization}
+Let $C=I-\mathbf1\mathbf1\T/d$ be the centering projection in $d$ channels. Set $v=Cx$, $w=Cy$, $\sigma=(\|v\|^2/d+\epsilon)^{1/2}$ and $\tau=(\|w\|^2/d+\epsilon)^{1/2}$. Define
+\[
+ S=\tfrac12\left[(1/\sigma+1/\tau)I-
+      \frac{(v+w)(v+w)\T}{d\,\sigma\tau(\sigma+\tau)}\right].
+\]
+Then $w/\tau-v/\sigma=S\,C(y-x)$. To verify it, use the midpoint product identity and $\tau^2-\sigma^2=(v+w)\T(w-v)/d$. The shared learned gain multiplies this map on the left. A shared offset cancels. No dense $d\times d$ matrix is needed.
+
+\sub{Attention and nonlinearities}
+For corresponding endpoint products, use the exact identity
+$\Delta(UV)=\bar U\,\Delta V+\Delta U\,\bar V$, with arithmetic averages at the endpoints. Apply it to the score and value products, using the logarithmic-mean softmax action from page 2 on the common causal support. For a scalar activation use its divided difference and the analytic derivative at equal inputs. Shared residual additions have two identity actions.
+
+\sub{Quantized projections}
+A packed projection operates on rounded inputs, so the dequantized weight matrix is not its derivative. Use the mean of the two dequantized matrices as $J_0$, and compute the switch and input effects from all four actual packed calls. For any incoming adjoint $g$, the action can be evaluated without materializing a correction:
+\[
+ J\T g=J_0\T g+\frac{g\T u-(J_0\T g)\T d}{\|d\|^2}\,d.
+\]
+The same repair handles finite-precision arithmetic at the shared normalization, addition, attention and output operations. The attention correction is per sequence and the projection correction per token. The shared vocabulary and other fixed tensors are checked for equality.
+
+\panel{\key{A limit on interpretation.} Small input displacements can cross a rounding boundary. The exact secant can then be large. Different initial maps or different groupings can yield different signed scores. The measured sum remains a check of accounting. It does not certify a unique cause.}
+
+
+\input{frontier.tex}
+\input{locality.tex}
+
+\topic{09}{How much of a ranking is determined?}{IDENTIFIABILITY}
+Every admissible secant agrees on the observed displacement. For a proposed subset of switches this need no longer hold. The following calculation isolates exactly the part of the subset score left undetermined by a single node's secant equation.
+
+Write $r=E\T(\ell-p)$, $v=(I-J)^{-1}m s$ for a diagonal mask $m$, and $g=(I-J)^{-\mathsf T}r$. The predicted change is $A_J(m)=r\T v$. At node $i$ let $d$ be the observed displacement of its input, $v_{\rm in}$ the corresponding components of $v$, and $g_i$ its output adjoint. Keep the rest of the graph fixed. Allow any local correction $D$ with $Dd=0$ and $\|D\|_F\leq\rho$. Set $P=I-dd\T/\|d\|^2$ if $d\ne0$ and $P=I$ otherwise.
+
+\panel{\key{Sharp single-node uncertainty.} With $D$ inserted only at node $i$,
+\[
+ \boxed{\quad\max_D |A_{J+D}(m)-A_J(m)|
+       =\rho\,\|g_i\|_2\,\|P v_{\rm in}\|_2 .\quad}
+\]
+For a comparison between two masks use their difference in place of $m$. The formula is exact for a finite radius.}
+
+\sub{Proof}
+Acyclicity prevents a path from reentering node $i$. Its input response and its downstream adjoint are therefore unchanged when its local map changes. The score difference is exactly $g_i\T D v_{\rm in}=g_i\T D P v_{\rm in}$. Cauchy--Schwarz proves the bound. When both factors are nonzero, take $D$ proportional to either sign of $g_i(Pv_{\rm in})\T$ at radius $\rho$. This also proves attainability of every intermediate value by scaling. For a block-diagonal tokenwise map with one Frobenius budget, the corresponding sharp factor is the Euclidean norm of the list of tokenwise products.
+
+\sub{A direct falsifier of a ranking claim}
+For the full switch $v=\Delta h$ and the projected factor vanishes. For a partial switch with both factors nonzero, a large enough admissible correction can reverse the predicted sign while leaving both endpoints and the accounting equation untouched. One cannot infer a unique counterfactual ranking from conservation alone. A restriction on the map, a radius or an actual intervention supplies additional information.
+
+\note{The calculation changes a mathematical attribution convention. It does not perturb any model weights. With several free nodes on the same path their effects can multiply. Summing single-node radii then gives only a first-order statement.}
+
+\topic{10}{A discrete decision with a resource limit}{OPTIMIZATION}
+For each of 82,944 output rows, let $z_i=1$ choose the six-mode encoding $B$, and $z_i=0$ choose the affine encoding $A$. Each uses the same bytes and its own fitted bias. A reversible header carries the row choice. A matrix using both encodings needs two types of activation quantization. Let $k$ bound how many matrices can be mixed. This is a count of affected matrices, a proxy for work with no fixed conversion to time or energy.
+
+Let $\hat a_i$ be the mean signed charge for replacing $A$ with $B$, $s_i'$ its sample standard error over calibration windows and $r_i$ the choice of an existing local reconstruction policy. Use the box $|a_i-\hat a_i|\leq\beta s_i'$. We minimize the largest possible additive disadvantage relative to $r$. For any fixed map $z$,
+\[
+ \max_{a\text{ in box}} \sum_i a_i(z_i-r_i)
+   =\sum_i \big[\hat a_i(z_i-r_i)+\beta s_i'|z_i-r_i|\big]
+   =\sum_i c_i(z_i-r_i),
+ \qquad c_i=\hat a_i+\beta s_i'(1-2r_i).
+\]
+The last equality uses the binary anchor. Even if the anchor exceeds the cap, it remains a valid fixed comparator.
+
+\panel{\key{The exact value of mixing one matrix.} With $g$ indexing matrices, put
+\[
+   V_g = \tfrac12\left(\sum_{i\in g}|c_i|-\left|\sum_{i\in g}c_i\right|\right).
+\]
+Start every matrix at its cheaper tied assignment. Split up to $k$ matrices with the largest positive $V_g$, and choose $B$ precisely where $c_i<0$ within them.}
+
+\sub{Proof and practical calculation}
+Ignoring the constant from the anchor, the tied cost is $\min(0,\sum_{i\in g}c_i)$ and the free cost is $\sum_{i\in g}\min(0,c_i)$. Their difference is $V_g$. The gains add independently, so selecting the largest feasible gains is optimal. For numerical stability compute the smaller of the total positive charge and the absolute total negative charge. The search takes one pass over the rows and a sort of the matrix totals.
+
+\textbf{Verification.} Complete enumeration of 461,540 candidate maps across 1,200 generated small problems, including ties and zero radii, found the same optima as \file{secant/policy.py}{policy.py}.
+
+\note{The box defines sensitivity to a choice of scores. It is not a simultaneous confidence region. The optimum refers only to this additive objective. Testing the learned assignment on unseen text is essential.}
+
+
+\topic{11}{What the accounting predicts on real text}{INTERVENTIONS}
+\sub{One complete comparison}
+Use the two frozen parents on 64 shuffled WikiText-2 raw validation windows of 64 input tokens each, starting at offset 768. Average over the full next-token distribution at each position. Mean teacher KL was 0.01530379 for affine $A$ and 0.01727477 for six-mode $B$. For each window, 82,944 signed row charges reconstructed the change to within $3.67\cdot10^{-14}$ nats per token. The largest single-position head residual was $1.42\cdot10^{-12}$. Reversing endpoints on the first window negated the charges to within $1.85\cdot10^{-18}$.
+
+\sub{A prediction test that can fail}
+Starting from $A$, actually replace all four projections in one transformer block by $B$, including the associated biases. Repeat separately for every block on the same prompts. Negative changes improve the result. The numbers below are in millionths of a nat per prediction.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Block & 0 & 1 & 2 & 3 & 4 & 5\\\midrule
+Signed prediction & $-20$ & 12 & 145 & 40 & 81 & 279\\
+Measured change &263&$-64$&66&$\mathbf{-335}$&$-37$&236\\\midrule
+Block & 6 & 7 & 8 & 9 & 10 & 11\\\midrule
+Signed prediction & $\mathbf{-89}$ & 229 & 249 & 261 &374&411\\
+Measured change &$-81$&204&348&270&189&402\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Scoring method & Correct signs & Spearman & Pick & Actual rank\\\midrule
+Signed secant &8/12&0.650&6&2\\
+Reconstruction with ridge, original 128 windows &8/12&0.783&3&1\\
+Reconstruction alone, same 64 windows &9/12&0.755&3&1\\\bottomrule
+\end{tabular}
+\end{center}
+The signed prediction preferred block 6. Its true gain was less than a quarter of block 3's. This test gives no basis for preferring the signed ranking.
+
+\panel[peach]{\key{A quantitative limit on every conserving method.} Write $v_i$ for the twelve true changes and $\Delta$ for the change with all blocks replaced. Any scores $u_i$ summing to $\Delta$ satisfy
+\[
+ \max_i|u_i-v_i|\ \geq\ \frac{|\Delta-\sum_i v_i|}{12}.
+\]
+This follows by the triangle inequality and is sharp by equal redistribution. Here $\Delta=0.00197098$ and $\sum_i v_i=0.00146049$. Even the best conserving assignment must miss at least one change by $4.25\cdot10^{-5}$ nats per prediction.}
+
+
+\topic{12}{Which decision survived development?}{MODEL SELECTION}
+Compute charges on the 64 calibration windows. Use a separate panel of 64 WikiText-2 raw validation windows at offset 2080 for development. Evaluate every proposed map, without revising the stored parent encodings. These scores selected a challenger, so they give an optimistic view of its quality.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Uncertainty multiplier $\beta$ & $k=0$ & $k=4$ & $k=48$\\\midrule
+0 & 0.015908 & 0.015634 & 0.026081\\
+0.5 & 0.015935 & 0.017386 & 0.024273\\
+1 & 0.015935 & 0.016718 & 0.021608\\
+2 & 0.015935 & 0.015848 & 0.016753\\
+3 & 0.015935 & \textbf{0.015384} & 0.015496\\\bottomrule
+\end{tabular}
+\end{center}
+\note{Mean teacher KL in nats per prediction. $k=0$ ties every matrix internally. $k=4$ permits four mixed matrices. $k=48$ permits every output row to choose independently. Multiple policies produced identical tied choices.}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Additional fixed comparison & Development KL\\\midrule
+Original affine parent $A$ & 0.016473\\
+Original six-mode parent $B$ & 0.017478\\
+One local choice per matrix & 0.015935\\
+One local choice per row & 0.015858\\\midrule
+Local reconstruction, four matrices released & 0.015758\\
+Signed choice tied across each transformer block & 0.016172\\
+Signed block choice with four matrices released & 0.016065\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The winning policy}
+Among fifteen settings and three further proposed alternatives, the lowest KL came from $\beta=3$, $k=4$. It mixed the fused query, key and value matrices in zero-based blocks 5, 6, 7 and 8. It used 11,992 rows from $B$ and changed 2,765 decisions relative to the original reconstruction map. This is a selected result. The unconstrained direct rule, using negative charges with no protection from uncertainty, was worse than either parent.
+
+\panel{\key{A precommitted next step.} Before scoring any challenger on the next documents, serialize the development winner, reload it, verify its bytes and freeze the hashes of the model, data selections and inference protocol. The confirmation rule must pass all four comparisons together.}
+
+\input{followup.tex}
+
+\topic{14}{How much does the explicit rule cost?}{OUTPUT GEOMETRY}
+We checked the geometric result on actual model outputs separately from the policy test. For the first eight of the 64 calibration windows, use all 512 prediction positions and 50,257 vocabulary entries. At each position compare the affine and six-mode parents. Solve the scalar Chernoff equation by 44 bisection steps in double precision. The teacher cancels from this calculation.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Quantity, nats & Mean & Median & Maximum\\\midrule
+Chernoff information $C$ & 0.00752931 & 0.00517277 & 0.08864980\\
+Exact excess $E$ & 0.00001279 & 0.00000362 & 0.00062270\\
+Observed geometric midpoint upper bound & 0.00001555 & 0.00000452 & 0.00070521\\
+Sharp envelope given $R,C$ & 0.00016343 & 0.00006351 & 0.00372829\\
+Sharp envelope given $R$ alone & 0.00931501 & 0.00073223 & 2.72355454\\
+Simple quartic upper bound & 0.03600969 & 0.00075491 & 15.56599193\\\bottomrule
+\end{tabular}
+\end{center}
+\note{The midpoint upper bound is $\KL(\ell\Vert g_{1/2})$. The sharp bounds are worst cases over a class of distributions, so the midpoint expression can be tighter on an observed pair. The $R,C$ column uses the actual solved value of $C$ to evaluate the envelope.}
+
+\sub{Interpretation}
+The excess summed to 0.170\% of the summed minimax value. The largest single-position relative excess was 1.09\%. The worst absolute log ratio reached 16.37 nats even though the median was 1.37. This explains why the uniform quartic guarantee can be loose. These 512 positions are correlated calibration observations. They establish neither held-out performance nor a safe decision threshold for the internal graph.
+
+\sub{Checks independent of model inference}
+\file{secant/geometry.py}{geometry.py} checks the output identities on 5,376 random distribution pairs, the unconstrained bound on ten equality examples and the two signs of the attainable radius on 1,024 acyclic graphs. \file{secant/frontier.py}{frontier.py} checks the two-constraint bound on a further 5,120 random pairs and constructs 88 ternary examples that attain it to numerical tolerance. The equations on pages 5--9 supply the proofs.
+
+\panel{\key{A useful low-cost test.} When a specific pair of probabilities is available, compute the normalized logarithmic and geometric means. If their directed KL is already small enough for the application, the upper bound on the excess is established without solving for $t_*$.}
+
+
+\input{span.tex}
+\input{bracket.tex}
+\topic{19}{Related work and verification}{WHAT TO SCRUTINIZE}
+\sub{Which parts have precedents?}
+The normalized weights appear in the Sato--Vartia price index. See \href{https://doi.org/10.2307/1924029}{Sato (1976)}. See \href{https://doi.org/10.2478/jos-2019-0014}{Bia\l ek (2019)} for the index and \href{https://doi.org/10.1016/j.jeconom.2009.11.004}{Fattore (2010)} for axiomatic work on related indices. 
+The log-mean identity is elementary. \arx{1102.5238}{Maas (2011)} uses this mean in entropy gradient flows for finite Markov chains. We only use scalar probability vectors. \arx{2207.03745}{Nielsen (2022)} develops the Chernoff point of the likelihood-ratio exponential family and its KL interpretation. The bound at $B=\infty$ recovers the scalar Specht ratio of reverse arithmetic--geometric mean inequalities. See \href{https://doi.org/10.1186/s13660-020-02337-5}{Karim, Ali and Mushtaq (2020)} for the ratio and its history.
+
+Finite-difference propagation, divided differences and completeness have a substantial literature. \arx{1704.02685}{DeepLIFT} uses a chain rule and a sum-to-difference property. \arx{1703.01365}{Integrated Gradients} integrates along a path. Our two-input split averages the two orders as in the two-player Shapley value. The least-change secant correction goes back to \href{https://doi.org/10.1090/S0025-5718-1965-0198670-6}{Broyden (1965)}. These mechanisms can all yield exact sums. Their decompositions need not agree.
+
+\arx{2008.09072}{Sabih, Hannig and Teich (2020)} study attribution for quantization and pruning. \arx{2610.27393}{Zhang et al. (2026)} examine how a few interventions can correct estimates of activation patching effects. The decision study here uses two actual packed endpoints and then tests full replacements. The box optimization is a basic robust linear objective with a cardinality constraint.
+
+\panel{\key{Strongest candidate contribution.} We found a closed expression for the joint log-ratio and Chernoff-information envelope on page 6. Both constraints are active in part of the range. Pages 15--18 add sharp span bounds for an entire class of interrupted solvers. We have not established priority. The sharpness argument is independent of the success or failure of any neural allocator.}
+
+\sub{Where to check the claims}
+The \href{https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11/secant}{finite-change archive} includes formulas as runnable code, window identifiers, per-row means and errors, all 12 intervention panels, 18 development policies and the follow-up measurements. The \href{https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11}{reproduction guide} separates the short numerical checks from training and inference. Run \texttt{python recheck.py} on the archive. Use a separate fresh run directory to repeat inference.
+
+\note{All estimates concern a specified model, tokenizer, corpus selection, inference path and calibration procedure. The studies are from the same project. A prospective internal test is distinct from a third-party replication. No rights in the source checkpoints are transferred.}
+\end{document}

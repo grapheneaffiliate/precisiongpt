@@ -1,0 +1,510 @@
+{
+  "model": "49e8e2a54e1ffdac5a12b1d1aaf6663dc3c7b9e56b24882230ed433d4d9c3d9f",
+  "projection": {
+    "h.0.attn.c_attn.weight": {
+      "flips": 217237,
+      "changed": 144416,
+      "ratio": 0.08161530643701553,
+      "rejected": 0,
+      "pred": 0.4208340973833585,
+      "delta": 0.4208340959645635,
+      "scale_change": 0.8137980699539185,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.0.attn.c_proj.weight": {
+      "flips": 126890,
+      "changed": 85341,
+      "ratio": 0.1446889191865921,
+      "rejected": 0,
+      "pred": 0.025565976250879037,
+      "delta": 0.025565976184712985,
+      "scale_change": 0.26790785789489746,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.0.mlp.c_fc.weight": {
+      "flips": 333126,
+      "changed": 231498,
+      "ratio": 0.09812164306640625,
+      "rejected": 0,
+      "pred": 0.43098545841098657,
+      "delta": 0.4309854585342078,
+      "scale_change": 0.3601208031177521,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.1.attn.c_attn.weight": {
+      "flips": 289915,
+      "changed": 206006,
+      "ratio": 0.11642230302095413,
+      "rejected": 0,
+      "pred": 0.29617630547605794,
+      "delta": 0.29617630572602477,
+      "scale_change": 0.3059999942779541,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.1.attn.c_proj.weight": {
+      "flips": 134232,
+      "changed": 94491,
+      "ratio": 0.1602020263671875,
+      "rejected": 0,
+      "pred": 0.12100082229679701,
+      "delta": 0.12100082382662501,
+      "scale_change": 0.1997414231300354,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.1.mlp.c_fc.weight": {
+      "flips": 409317,
+      "changed": 283141,
+      "ratio": 0.12001080065965652,
+      "rejected": 0,
+      "pred": 0.10889719070748499,
+      "delta": 0.10889719079515287,
+      "scale_change": 0.33263033628463745,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.2.attn.c_attn.weight": {
+      "flips": 296756,
+      "changed": 210897,
+      "ratio": 0.1191864013671875,
+      "rejected": 0,
+      "pred": 0.5525533114846592,
+      "delta": 0.5525533128266059,
+      "scale_change": 0.13884195685386658,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.2.attn.c_proj.weight": {
+      "flips": 108329,
+      "changed": 75411,
+      "ratio": 0.1278533935546875,
+      "rejected": 0,
+      "pred": 0.06660300297288058,
+      "delta": 0.0666030028006189,
+      "scale_change": 0.16897070407867432,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.2.mlp.c_fc.weight": {
+      "flips": 418604,
+      "changed": 281246,
+      "ratio": 0.11920759081840515,
+      "rejected": 0,
+      "pred": 0.3561549709583528,
+      "delta": 0.35615497217251507,
+      "scale_change": 0.5679141283035278,
+      "origin": [
+        2,
+        1,
+        1
+      ]
+    },
+    "h.3.attn.c_attn.weight": {
+      "flips": 274701,
+      "changed": 190009,
+      "ratio": 0.10738175362348557,
+      "rejected": 0,
+      "pred": 0.7292724285489174,
+      "delta": 0.7292724300190623,
+      "scale_change": 0.11744168400764465,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.3.attn.c_proj.weight": {
+      "flips": 82737,
+      "changed": 54328,
+      "ratio": 0.0921088308095932,
+      "rejected": 0,
+      "pred": 0.06448157133880478,
+      "delta": 0.06448157129652343,
+      "scale_change": 0.17606279253959656,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.3.mlp.c_fc.weight": {
+      "flips": 369708,
+      "changed": 249718,
+      "ratio": 0.10584428906440735,
+      "rejected": 0,
+      "pred": 0.2337463133798932,
+      "delta": 0.23374631319812073,
+      "scale_change": 0.3367578685283661,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.4.attn.c_attn.weight": {
+      "flips": 254033,
+      "changed": 172344,
+      "ratio": 0.0973985493183136,
+      "rejected": 0,
+      "pred": 0.8944752586108897,
+      "delta": 0.8944752554933475,
+      "scale_change": 0.11578590422868729,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.4.attn.c_proj.weight": {
+      "flips": 82912,
+      "changed": 56155,
+      "ratio": 0.0952063649892807,
+      "rejected": 0,
+      "pred": 0.08740652161145356,
+      "delta": 0.08740652215081537,
+      "scale_change": 0.46111491322517395,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.4.mlp.c_fc.weight": {
+      "flips": 360378,
+      "changed": 239906,
+      "ratio": 0.10168541967868805,
+      "rejected": 0,
+      "pred": 0.21565229584468798,
+      "delta": 0.21565229535019492,
+      "scale_change": 0.3187822699546814,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.5.attn.c_attn.weight": {
+      "flips": 240197,
+      "changed": 163400,
+      "ratio": 0.09234393388032913,
+      "rejected": 0,
+      "pred": 0.9383057849687767,
+      "delta": 0.9383057841435289,
+      "scale_change": 0.10054938495159149,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.5.attn.c_proj.weight": {
+      "flips": 80581,
+      "changed": 54449,
+      "ratio": 0.0923139750957489,
+      "rejected": 0,
+      "pred": 0.0847607116015793,
+      "delta": 0.08476071117201094,
+      "scale_change": 0.22244180738925934,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.5.mlp.c_fc.weight": {
+      "flips": 314730,
+      "changed": 214176,
+      "ratio": 0.0907796248793602,
+      "rejected": 0,
+      "pred": 0.7150774696969544,
+      "delta": 0.7150774680099052,
+      "scale_change": 0.3931378424167633,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.6.attn.c_attn.weight": {
+      "flips": 237717,
+      "changed": 159117,
+      "ratio": 0.0899234339594841,
+      "rejected": 0,
+      "pred": 0.8278047007748868,
+      "delta": 0.8278047000535108,
+      "scale_change": 0.10051582753658295,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.6.attn.c_proj.weight": {
+      "flips": 85483,
+      "changed": 55981,
+      "ratio": 0.0949113667011261,
+      "rejected": 0,
+      "pred": 0.11468657450320081,
+      "delta": 0.11468657369491439,
+      "scale_change": 0.5144563913345337,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.6.mlp.c_fc.weight": {
+      "flips": 354609,
+      "changed": 233849,
+      "ratio": 0.09911812841892242,
+      "rejected": 0,
+      "pred": 0.21350027695963555,
+      "delta": 0.21350027668011792,
+      "scale_change": 0.39904287457466125,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.7.attn.c_attn.weight": {
+      "flips": 266879,
+      "changed": 174753,
+      "ratio": 0.0987599715590477,
+      "rejected": 0,
+      "pred": 0.2660460055909324,
+      "delta": 0.26604600659191446,
+      "scale_change": 0.10590168088674545,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.7.attn.c_proj.weight": {
+      "flips": 87767,
+      "changed": 55325,
+      "ratio": 0.0937991663813591,
+      "rejected": 0,
+      "pred": 0.12055834794467288,
+      "delta": 0.12055834912752139,
+      "scale_change": 0.5779432654380798,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.7.mlp.c_fc.weight": {
+      "flips": 317446,
+      "changed": 208647,
+      "ratio": 0.08843612670898438,
+      "rejected": 0,
+      "pred": 0.6087742674364801,
+      "delta": 0.6087742675152366,
+      "scale_change": 0.421597421169281,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.8.attn.c_attn.weight": {
+      "flips": 225267,
+      "changed": 150507,
+      "ratio": 0.0850575789809227,
+      "rejected": 0,
+      "pred": 0.752887329670158,
+      "delta": 0.7528873276379113,
+      "scale_change": 0.09695234894752502,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.8.attn.c_proj.weight": {
+      "flips": 84691,
+      "changed": 56412,
+      "ratio": 0.09564208984375,
+      "rejected": 0,
+      "pred": 0.21449138554291228,
+      "delta": 0.21449138625991288,
+      "scale_change": 0.6455128788948059,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.8.mlp.c_fc.weight": {
+      "flips": 308290,
+      "changed": 203582,
+      "ratio": 0.08628930151462555,
+      "rejected": 0,
+      "pred": 0.5825150763518168,
+      "delta": 0.5825150764862482,
+      "scale_change": 0.4665362238883972,
+      "origin": [
+        2,
+        1,
+        1
+      ]
+    },
+    "h.9.attn.c_attn.weight": {
+      "flips": 222723,
+      "changed": 148414,
+      "ratio": 0.08387473970651627,
+      "rejected": 0,
+      "pred": 0.8133810185805492,
+      "delta": 0.8133810187151467,
+      "scale_change": 0.12736628949642181,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.9.attn.c_proj.weight": {
+      "flips": 82277,
+      "changed": 55320,
+      "ratio": 0.0937906876206398,
+      "rejected": 0,
+      "pred": 0.22637377794312952,
+      "delta": 0.2263737787417068,
+      "scale_change": 0.6696110367774963,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.9.mlp.c_fc.weight": {
+      "flips": 306162,
+      "changed": 200903,
+      "ratio": 0.08515378832817078,
+      "rejected": 0,
+      "pred": 0.5819526654670717,
+      "delta": 0.5819526651176637,
+      "scale_change": 0.43644511699676514,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.10.attn.c_attn.weight": {
+      "flips": 220966,
+      "changed": 147029,
+      "ratio": 0.08309201896190643,
+      "rejected": 0,
+      "pred": 0.8371258933821261,
+      "delta": 0.8371258933694543,
+      "scale_change": 0.17910727858543396,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.10.attn.c_proj.weight": {
+      "flips": 85870,
+      "changed": 58777,
+      "ratio": 0.0996517613530159,
+      "rejected": 0,
+      "pred": 0.36548127149545223,
+      "delta": 0.3654812717471867,
+      "scale_change": 0.4074409008026123,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.10.mlp.c_fc.weight": {
+      "flips": 310378,
+      "changed": 201989,
+      "ratio": 0.08561410009860992,
+      "rejected": 0,
+      "pred": 0.6128596958936757,
+      "delta": 0.6128596960197055,
+      "scale_change": 0.5271542072296143,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.11.attn.c_attn.weight": {
+      "flips": 217431,
+      "changed": 145976,
+      "ratio": 0.08249692618846893,
+      "rejected": 0,
+      "pred": 0.9665294314765773,
+      "delta": 0.9665294318136735,
+      "scale_change": 0.34405001997947693,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.11.attn.c_proj.weight": {
+      "flips": 93816,
+      "changed": 68606,
+      "ratio": 0.1163160502910614,
+      "rejected": 0,
+      "pred": 1.7460781413752775,
+      "delta": 1.7460781386891915,
+      "scale_change": 0.4459749758243561,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    },
+    "h.11.mlp.c_fc.weight": {
+      "flips": 324878,
+      "changed": 213571,
+      "ratio": 0.09052319079637527,
+      "rejected": 0,
+      "pred": 0.14521021230475867,
+      "delta": 0.14521021187317226,
+      "scale_change": 0.576856791973114,
+      "origin": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "check": 3.6558208194037434e-07
+}

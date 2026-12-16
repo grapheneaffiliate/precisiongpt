@@ -1,0 +1,18 @@
+Cross-runtime check following the fixed WikiText-2 experiment.
+The 8-context validation probe showed stock Q4_0 matched the previous executable
+bit-for-bit but exceeded the intended 1e-4 mean KL parity check vs eager PyTorch.
+An assertion failure in native_check.py is kept as evidence. Treat each CLI as
+an independent inference path. This precision check cannot use new training.
+
+Use --verify, 63 prefill IDs plus one cached ID, only the last logit vector.
+Test the same fixed weights on the final positions of all 256 WikiText windows
+from the main study. Each platform uses its own native FP32 teacher. Evaluate
+stock, mixed, affine, six, matrix and rows. Use the same signed statistic and
+paired window bootstrap (seed 920051, 50000 draws). Descriptive only. Do not
+assume 256 positions resolve small rankings among calibrated candidates.
+Separately compare projected, runtime_codes and slim87 on the corresponding
+last positions of all 256 windows in the compact study at its own offset.
+Record CLI, tokenizer, model, protocol, input and output hashes. No prompts,
+logits, text, VM paths or environment variables are included in the publishable
+data. This is a subset of the earlier positions and provides no fresh sample.
+Wine means the Windows executable under Wine on Linux.

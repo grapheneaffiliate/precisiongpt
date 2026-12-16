@@ -1,0 +1,30 @@
+\topic{18}{Numerical checks on the downloads}{SOFTWARE VALIDATION}
+\sub{A strict parity test failed}
+On eight validation windows we supplied 63 prefill IDs and one cached ID. On both platforms the previous executable and this release produced identical last-token logits for all three shared controls we checked. Against the research engine, the new native paths showed mean KLs ranging from 0.000286 to 0.002157 across the eight encodings on each platform. Every mean exceeded our $10^{-4}$ threshold.
+
+Affine and row choice each disagreed with the research engine on one top token in eight on Linux. Under Wine, affine disagreed on one. The other checks matched all eight top tokens. We retained the failed test and compared compressed outputs with the FP32 teacher in \emph{the same executable}.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ &\multicolumn{3}{c}{Linux x86-64}&\multicolumn{3}{c}{Windows under Wine}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+File & KL & Correct & Agree & KL & Correct & Agree\\\midrule
+Stock \qs & 0.068873 & 77 & 204 & 0.068871 & 77 & 204\\
+Paired 3/5 & 0.017401 & 78 & 234 & 0.017401 & 78 & 234\\
+Tuned affine & 0.015356 & 81 & 229 & 0.015342 & 81 & 228\\
+Six modes & 0.017438 & 76 & 230 & 0.017436 & 76 & 230\\
+Matrix choice & 0.014521 & 83 & 229 & 0.014506 & 83 & 230\\
+Row choice & 0.014839 & 82 & 233 & 0.014751 & 82 & 235\\
+\midrule
+Prior compact & 0.009780 & 86 & 238 & 0.009811 & 86 & 236\\
+Runtime fit & 0.006192 & 86 & 242 & 0.006134 & 86 & 242\\
+Smaller file & 0.008638 & 83 & 240 & 0.008610 & 83 & 240\\
+\bottomrule\end{tabular}
+\end{center}
+\note{Each row uses one final prediction per window on the corresponding 256-window WikiText-2 panel. The lower group uses the compact panel. Correct counts exact next tokens. Agree counts matches to the native teacher's top token. These are subsets of the original panels.}
+
+\sub{How much can these positions resolve?}
+The paired-to-stock mean KL ratio was 0.253 (0.219--0.289) on Linux and 0.253 (0.219--0.289) under Wine. For rows versus matrix choice it was 1.022 (0.973--1.072) on Linux and 1.017 (0.968--1.067) under Wine. For the runtime fit versus the prior compact file it was 0.633 (0.559--0.725) on Linux and 0.625 (0.553--0.717) under Wine.
+
+\panel[peach]{\textbf{Scope.} Parentheses give ordinary paired 95\% bootstrap intervals with 50,000 draws. These descriptive checks use a different path and far fewer predictions than the primary study. They do not validate the separate format in paper 09. See the \file{fast/validation.txt}{protocol} and \file{fast/checks/report.json}{measurements}.}

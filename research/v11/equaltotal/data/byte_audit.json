@@ -1,0 +1,106 @@
+{
+  "model_bytes": 205805888,
+  "projections": 47775744,
+  "biases": 331776,
+  "immutable": 157688832,
+  "weights": 84934656,
+  "groups": 2654208,
+  "headers": 9536,
+  "padding": 0,
+  "immutable_count": 52,
+  "wte_bytes": 154389504,
+  "arms": {
+    "stock": {
+      "sha256": "972872627db7e412bd4f258cd4ddfaee01ae4e144bdabc933853e5d0aa58c4f7",
+      "changed_bias_tensors": 0,
+      "types": [
+        4
+      ]
+    },
+    "mixed": {
+      "sha256": "0f30ab569b2fe0614f1d9917769ac72d5c6cba5a06d65fbb086da9441c4b9e94",
+      "changed_bias_tensors": 48,
+      "types": [
+        35
+      ]
+    },
+    "two": {
+      "sha256": "743a110887b0f0fd8ae05d1f7ec6c9d000767ab29d1a8c58c0b10ac0e7165820",
+      "changed_bias_tensors": 48,
+      "types": [
+        4
+      ]
+    },
+    "Koperand": {
+      "sha256": "3715a9849970d8c37d078adf648d788fa524fc345b9310f6ecd5b67b44d72f0e",
+      "changed_bias_tensors": 48,
+      "types": [
+        14
+      ]
+    },
+    "feedback_bias": {
+      "sha256": "711249257b32c6858359f4e9f51123a9d68d42c5a2e8da9f0f5b89f6ee133c1a",
+      "changed_bias_tensors": 48,
+      "types": [
+        4
+      ]
+    },
+    "local": {
+      "sha256": "0741105d5af3ce01757e29a46f0e51cfad5a47ac0a60fa205499fd13aa2527de",
+      "changed_bias_tensors": 48,
+      "types": [
+        35
+      ]
+    },
+    "shape": {
+      "sha256": "f933c59ae4c3aca99f45c17cb31607edc0c6f09efdf884150626d029901c8325",
+      "changed_bias_tensors": 48,
+      "types": [
+        36
+      ]
+    },
+    "six": {
+      "sha256": "269f177b16fa1f122c121b33106cc57fa890562f8b49506c51544d78f626398e",
+      "changed_bias_tensors": 48,
+      "types": [
+        36
+      ]
+    },
+    "isolated": {
+      "sha256": "3313a28307111e7ef721a2193ec2fc75f13df5dd04b0972336d58834a5111c83",
+      "changed_bias_tensors": 48,
+      "types": [
+        36
+      ]
+    },
+    "onlyB": {
+      "sha256": "4bce8f24c68dc4e6e3b01196f03ba61aab3490cf5ee1ccd6851df33ed2e65491",
+      "changed_bias_tensors": 48,
+      "types": [
+        36
+      ]
+    },
+    "affine": {
+      "sha256": "e7bbb0e949d638ed8ff467ad3ee767780d340dd81bb99f238ebc165a15f7d9a2",
+      "changed_bias_tensors": 48,
+      "types": [
+        14
+      ]
+    },
+    "rows": {
+      "sha256": "8cc62e51b3426ee6a41028ab526807721364b32c894963e80da4b1c8fd3ec50e",
+      "changed_bias_tensors": 48,
+      "types": [
+        37
+      ]
+    },
+    "matrix": {
+      "sha256": "d5c16c06b55e75e755d61da997a206a4dd2b5148e72156f1cee10baa93f7e314",
+      "changed_bias_tensors": 48,
+      "types": [
+        14,
+        36
+      ]
+    }
+  }
+}

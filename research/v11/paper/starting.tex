@@ -1,0 +1,67 @@
+\topic{10}{The original scalar hypothesis}{APPLICATION\quad / \quad FIXED DENSITY}
+Separate the total number of entries $N_i=\prod_j\mathrm{shape}(W_i)_j$, the retained count $m_i=\|W_i\|_0$, the rank of a matrix unfolding, and the number $d_i$ of charged codes. The density is $\rho_i=m_i/N_i$ for $N_i>0$. For a dense format $d_i=N_i$ even if some entries equal zero. A nonzero-only format also needs indices or a mask and any scales. Rank alone does not determine storage.
+
+For fixed positive $d_i,a_i$ one can test the model
+\[
+ \min\sum_i d_i\log_2(1+a_i/\sqrt{\epsilon_i}),
+ \qquad \epsilon_i>0,\qquad \sum_i\epsilon_i\le\epsilon .
+\]
+Here $0<\epsilon<\infty$. Each term decreases strictly so the budget binds. Write $x_i=\sqrt{\epsilon_i}$, use natural logs and differentiate. The negative derivative with respect to $\epsilon_i$ is $d_i a_i/[2x_i^2(x_i+a_i)]$, strictly decreasing. This proves strict convexity and hence sufficiency of the multiplier conditions.
+\[
+ \boxed{\ x_i^2(x_i+a_i)=\frac{d_i a_i}{2\lambda},\qquad
+   \sum_i x_i^2=\epsilon,\qquad
+   b_i^*=\log_2(1+a_i/x_i).\ }
+\]
+The left side increases continuously from zero to infinity. The budget sum decreases continuously from infinity to zero as $\lambda$ increases. Thus the positive roots and multiplier are unique. The last equation is exactly the inverse of $\epsilon_i=a_i^2/(2^{b_i}-1)^2$.
+
+\sub{Endpoints}
+Discard absent items rather than forming a mean over zero entries. A zero-amplitude item has zero modeled error and can be assigned zero rate by convention. The model is then uninformative about its physical cost. A positive-amplitude item with artificially zero price is free to refine without limit and can destroy attainment. If all amplitudes vanish, no budget need be spent. With any charged positive amplitude and $\epsilon=0$, every such item needs infinite width. Negative budgets are infeasible.
+
+\panel[peach]{Optimizing the mask changes the error, operation, dimensions and sometimes the kernels. Sending $\rho_i$ to zero without charging pruning error can give a fictitious zero cost. An integral format must be scored at its actual length and error.}
+
+\topic{11}{Why the high-rate ceiling is monotone}{APPLICATION\quad / \quad COMMON EXPONENT}
+Use one $\gamma>0$, $p_i=d_i/\sum_jd_j$, $q_i=s_i/\sum_js_j$, $t=(\sum_i s_i/\epsilon)^{1/\gamma}$ and $r_i=D_i(b_i)/\epsilon$. Define the optimum saving $G$ per charged code by
+\[
+ G(t)=\log_2(1+t)-
+ \min_{r_i>0,\ \sum_i r_i=1}\sum_i p_i\log_2(1+t y_i),
+ \qquad y_i=(q_i/r_i)^{1/\gamma}.
+\]
+At the optimizer put $u_i=t y_i/(1+t y_i)$ and $K=\sum_i p_i u_i$. By page 6, $r_i=p_i u_i/K$. This gives
+\[
+ \frac1K=\sum_i\frac{r_i}{u_i}
+ =1+\frac1t\sum_i r_i (y_i^\gamma)^{-1/\gamma}
+ \ \ge\ 1+\frac1t ,
+\]
+using Jensen and $\sum_i r_i y_i^\gamma=1$. The envelope derivative in $\ln t$ is $[t/(1+t)-K]/\ln2\ge0$. Equality occurs exactly for $p=q$. In particular $d=(1,4)$ and $a=(1,2)$ at $\gamma=2$ give equal widths for all budgets, and width one at $\epsilon=5$.
+
+Since $r_i\le1$, each $u_i\to1$ at high rate. Thus $r_i\to p_i$ and
+\[
+ 0\le G(t)\nearrow\frac{1}{\gamma}\KL_2(p\Vert q)
+ \quad\text{as }\epsilon\downarrow0 .
+\]
+The logarithms in $\KL_2$ are base two. This is a screening ceiling inside the assumed family.
+
+\sub{A finite grid can refuse the continuous correction}
+For a proposed integer vector $\widehat b$ compute its actual modeled error $e=\sum_i s_i/(2^{\widehat b_i}-1)^\gamma$ and actual packed bytes $B$. It survives a fixed-budget comparison precisely if $e\le\epsilon$ and $B<B_{\rm ref}$, subject to any other constraints. At a freely chosen reference error $e$, the matched uniform width is $\log_2(1+(\sum_i s_i/e)^{1/\gamma})$. That width may itself be unsupported. A fractional shift that enforces equal error for $2^{-\gamma b}$ is generally wrong for the finite curve and can leave the feasible hardware menu.
+
+\topic{12}{Which sensitivity belongs in the equation?}{APPLICATION\quad / \quad TRANSFER}
+One proposed amplitude is $a_i=\rho_i\sqrt{\tr F_i/d_i}$. A Fisher trace averages over directions. It omits quantizer scale, clipping, correlated errors, bias terms, runtime operand rounding and the particular mask. It cannot determine the disturbance of a specific quantized matrix.
+
+For original parameters $w$, mask $M$, actual encoded and decoded parameters $\widehat w$, and teacher next-token law $P_w$, write
+\[
+ \Delta w=(M-I)w+(\widehat w-Mw),\quad
+ F=\mathbb E_{x,\,y\sim P_w(\cdot\mid x)}
+ [\nabla_w\ln P_w(y\mid x)\nabla_w\ln P_w(y\mid x)^{\mathsf T}].
+\]
+The mask is diagonal in vector coordinates. At a smooth teacher the local expansion for mean forward KL is
+\[
+ \tfrac12\Delta w^{\mathsf T} F\Delta w+o(\|\Delta w\|^2)
+ =\tfrac12\sum_i \Delta w_i^{\mathsf T} F_{ii}\Delta w_i
+ +\sum_{i<j}\Delta w_i^{\mathsf T}F_{ij}\Delta w_j+o(\|\Delta w\|^2).
+\]
+This follows by differentiating $\sum_y P_w(y\mid x)=1$ twice. Independent, centered perturbations independent of the teacher metric cancel cross terms in expectation. A deterministic quantizer need not. Even an additive quadratic approximation needs the higher-order remainder checked. The actual change to a packed operator can require injecting an activation-dependent residual into the teacher graph. Note 02, page 19 measures this distinction.
+
+\sub{A narrower place where the scale is justified}
+For compressing an already known distribution on normalized log grids, note 06 proves a bound with $s_g=P_g w_g^2(1-\sum_i(p_i^g)^3)/24$ based on mass, log span and the conditional probabilities. In this setting $a_g=\sqrt{s_g}$ bounds expected distortion on the ideal grid. It is a different mathematical object from an estimate for a network layer.
+
+\panel{\key{Physical units.} Stored bytes measure representation size. Transfers depend on reuse, layout and the kernel. Joules require an energy measurement with a specified boundary. Multiplying encoded length by a Landauer erasure cost has no justification for this workload.}

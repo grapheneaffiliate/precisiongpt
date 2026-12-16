@@ -1,0 +1,19 @@
+\topic{23}{The paired measurement tool}{A TEST TO RUN ON A METERED CPU}
+The \href{https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Meter.zip}{optional meter kit} compares two resident models using one runtime, four CPU threads, batch one, 64 input tokens and 32 greedy outputs, continuing through end markers. The default compares the two compact fits at 92,422,912 bytes each. Five other choices compare the matched full-size models. The tested programs generate text locally and write per-phase time intervals and output hashes.
+
+\sub{What counts}
+After three warmup prompts per model, each of 24 prompts goes to both models. Prefill includes the first output token. Cached decode produces the other 31. Loading, tokenization, warmup and display are outside the session. Include the energy of other activity on the package during each interval, with no idle subtraction. A package measurement excludes separate rails, cooling and wall conversion losses.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.21\linewidth}p{.72\linewidth}@{}}\toprule
+Mode&What the result can establish\\\midrule
+Timing only & Throughput and latency, including when no energy sensor is present. A two-pair quick check only tests operation.\\[3pt]
+Linux powercap & Gross package energy on the specified socket if the package counter is readable and valid. Use four distinct physical cores, verify the domain and supply a defensible upper bound on instantaneous watts to check for ambiguous wraps.\\[3pt]
+Windows trace & Diagnostic estimate from a timestamp-aligned CPU Package Power log. Use the repeated-phase run, inspect timing uncertainty, reject gaps and check the sensor channel. Repetition changes the workload.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Go or no-go}
+For a preselected pair on a direct, single-repeat full panel, require a 95\% upper paired bootstrap limit below $0.95$ on total package J per generated token and an observed p95 latency ratio at most $1.05$. Resample twelve two-prompt blocks with opposite run orders 20,000 times. Check quality separately on the frozen model digests. Replicate a favorable outcome and correct for multiple comparisons if testing several pairs.
+
+\panel[peach]{\textbf{Status.} The software ran under Linux and Wine in timing mode. Test signals used to exercise the analyzer are not power evidence. There was no direct energy counter on this machine and no native Windows energy run.}

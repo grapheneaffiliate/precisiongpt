@@ -1,0 +1,284 @@
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Dgen}{D_{\!+}}
+\newcommand{\pu}{\operatorname{tr}_{+}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bA}{A_h}
+\newcommand{\Env}{\mathcal L}
+\newcommand{\DD}{\mathcal T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\rel}{\mathcal F}
+\newcommand{\ld}{\operatorname{diag}}
+
+\topic{11}{A stronger formula beyond the leading constant}{REFINEMENT\quad / \quad MAIN RESULT}
+The leading noncommuting limit converges slowly. We now determine every order in inverse powers of $\ln(1/h)$. This second proof uses a positive-part representation of relative entropy and the response of the \emph{square root} of a Gibbs state. It is independent of the gap filter on pages 4--8.
+
+\panel{\key{Theorem 2.} Let $\mathcal M(h)$ be the unrestricted supremum in Theorem 1. For sufficiently small $h>0$ take the larger solution $A=\bA>2$ of $h=2A e^{-A/2}$. For some absolute $\kappa>0$,
+\[
+ \boxed{\ \mathcal M(h)=\Env(h)+O(h^{2+\kappa}),\qquad
+ \Env(h)=(A-1)e^{-A},\qquad A=-2W_{-1}(-h/4).\ }
+\]
+Here $W_{-1}$ denotes the lower real branch of the Lambert $W$ function. Constants are independent of dimension and of the smallest eigenvalue.}
+
+Set $L=\ln(1/h)$. Substitution in $A=2L+2\ln(2A)$ gives
+\[
+ \mathcal M(h)=\frac{h^2}{8L}\left[1-
+          \frac{\ln(4L)+1/2}{L}+
+         O\left(\frac{(\ln L)^2}{L^2}\right)\right].
+\]
+The implicit formula has smaller asymptotic error than any fixed truncation in inverse powers of $L$. We do not assert exact equality at finite $h$.
+
+\sub{Where the equation comes from}
+In a pair of levels separated by log gap $r$, small opposite rotations transfer probability about $h^2/r^2$ into a level of reference mass about $e^{-r}$. When that transfer dominates, the binary cost is approximately
+\[
+             \frac{h^2}{r^2}\big[r-2\ln(r/h)-1\big].
+\]
+Its large stationary point satisfies $r=4\ln(r/h)$, or $r=2A$. This explains the scale. The proof must also exclude larger effects from unrelated gaps, infinitely many possible fields and arbitrarily many levels.
+
+\note{The upper bound also holds for centered fields bounded by a fixed $B$ with $\EE\nm Y^2\le1$, with constants allowed to depend on $B$. This extension will be useful for the normalized log-Euclidean path. In this proof $r_{ij}=\ln(p_j/p_i)$, the gap from source $j$ to destination $i$. Its sign is reversed from page 4.}
+
+\topic{12}{Turning a change of state into positive tests}{REFINEMENT\quad / \quad STEP 1}
+Write $\pu H=\tr H_+=\max_{0\le P\le I}\tr PH$ for Hermitian $H$. For positive definite $B,C$ of any traces define
+\[
+ \Dgen(B\Vert C)=\tr B(\ln B-\ln C)-\tr(B-C).
+\]
+Frenkel's integral formula (\href{https://doi.org/10.22331/q-2023-09-07-1102}{2023, Theorem 6}) gives
+\[
+ \Dgen(B\Vert C)=\int_0^\infty
+ \left(\frac{\pu(B-(1+u)C)}{1+u}+
+       \frac{\pu(C-(1+u)B)}{(1+u)^2}\right)\dd u .
+\]
+In the original parameter $t$ of $(1-t)B+t C$, substitute $1+u=t/(t-1)$ for $t>1$ and $1+u=(1-t)/(-t)$ for $t<0$. See also \arx{2306.12343}{Hirche and Tomamichel, Corollary 2.3}. The trace correction is essential for the unnormalized insertions below. In particular, for $X\ge0$ put
+\[
+ \rel(X)=\Dgen(\rho+X\Vert\rho)
+      =\int_0^\infty\frac{\pu(X-u\rho)}{1+u}\dd u .
+\]
+
+\sub{The square-root expansion}
+Write $\sqrt{\tau}=\sqrt\rho+hS+U$, where $\tau=R_\rho(hY)$ and $S$ is the derivative at zero. Duhamel's formula gives
+\[
+ S_{ij}=\sqrt{p_j}\,b(r_{ij})Y_{ij}
+      -\tfrac12(\tr\rho Y)\sqrt{p_i}\,\one_{i=j},
+ \qquad b(r)=\frac{1-e^{-r/2}}{r},\quad b(0)=\tfrac12 .
+\]
+Centering gives $\EE S=0$. For any effect $0\le P\le I$ write $p=\tr P\rho$. With the Hilbert--Schmidt norm $\nm\cdot_2$, the following bound is uniform in $P$ and $Y$.
+\[
+        \nm{\sqrt P U}_2\le\frac{C_B h^2}{1+\ln(1/p)} .
+\]
+At $p=0$ the right side means zero. Page 13 proves the estimate. It makes the integral over even the rarest events finite without any lower spectral bound.
+
+\panel{\key{One-sided control.} Expanding the squared norm of $\sqrt P\sqrt{\tau}$, averaging and using $\EE S=0$ gives
+\[
+ \left|\tr P(w-\rho)-\EE\nm{\sqrt P(hS+U)}_2^2\right|
+       \le C_B h^2\sqrt p .
+\]
+Thus the negative change in any test is small, and the positive change is essentially a square.}
+
+\topic{13}{The rare-event estimate and the large gaps}{REFINEMENT\quad / \quad STEP 2}
+For $0\le s\le1/2$, complex interpolation of Schatten norms gives
+\[
+   \nm{\sqrt P\,\rho^s}_{1/s}\le p^s.
+\]
+Indeed use $\sqrt P\,\rho^{z/2}$ on the strip $0\le\Re z\le1$. On the left its operator norm is at most one. On the right its Hilbert--Schmidt norm is $\sqrt p$. The imaginary powers are unitary.
+
+The coefficient of $h^m$ in $e^{(\ln\rho+hY)/2}$ is the integral of
+$\rho^{s_0}Y\rho^{s_1}\cdots Y\rho^{s_m}$ over $s_j\ge0$, $\sum s_j=1/2$, with simplex volume $2^{-m}/m!$. Multiply on the left by $\sqrt P$. For $m\ge1$ the resulting coefficient has Hilbert--Schmidt norm bounded by
+\[
+ B^m\int_0^{1/2}p^s\frac{(1/2-s)^{m-1}}{(m-1)!}\dd s
+ \ \le\ \frac{2 B^m\,2^{1-m}}{(m-1)![1+\ln(1/p)]}
+\]
+by Schatten H\"older with exponents $1/s_j$. The zeroth coefficient has norm $\sqrt p$. Summing $m\ge2$ and multiplying by $(\tr e^{\ln\rho+hY})^{-1/2}=1-h\tr(\rho Y)/2+O_B(h^2)$ proves page 12, including the normalization terms. The scalar expansion is uniform by page 3.
+
+\sub{Split the derivative by the signed gap}
+Let $\psi(x)$ be zero for $x\le1/2$, one for $x\ge2/3$ and linear in between. Put $\lambda=e^{-A}=h^2/(4A^2)$ and define
+\[
+\begin{aligned}
+  \ph(r)&=2A\,\psi(r/A)b(r),&
+  C_{ij}&=\ph(r_{ij})Y_{ij},\qquad V=C\sqrt\rho,\\
+  S_>&=V/(2A),& S_0&=S-S_>.
+\end{aligned}
+\]
+These pieces need not be Hermitian. There is an absolute $M\ge1$ such that
+\[
+   \nm C\le\sqrt M\nm Y,\qquad
+   \nm{\rho^{-1/2}S_0}\le O(\sqrt A\,e^{A/3})\nm Y .
+\]
+To verify the first estimate, use page 6 with reversed gap. After dilation the multiplier is $2\psi(x)(1-e^{-Ax/2})/x$, with bounded $L^2$ norm and bounded $L^2$ norm of its derivative for $A\ge2$. For the second, apart from a scalar term the multiplier is $(1-\psi(r/A))(e^{r/2}-1)/r$. On $r\le0$ this has bounded $H^1$ norm by its removable limit and decay. On $[0,2A/3]$ it and its weak derivative are $O(e^{A/3})$. It vanishes beyond this interval. These bounds also follow from $(e^{r/2}-1)/r=\int_0^{1/2}e^{tr}\dd t$.
+
+\topic{14}{A reduction to one positive insertion}{REFINEMENT\quad / \quad STEP 3}
+Let $\epsilon=h^{1/8}$. In both integrals for $D(w\Vert\rho)$, the segment $0<u<\epsilon$ contributes $O_B(\epsilon h^2)$ by the trace distance on page 3. For $u\ge\epsilon$ the maximizing test $P$ in the second integral satisfies
+\[
+ u p\le(1+u)\tr P(\rho-w)\le O_B((1+u)h^2).
+\]
+The positive part is at most $\tr P(\rho-w)\le O_B(h^2\sqrt p)$ by page 12. Hence its weighted integral is $O_B(h^3/\sqrt\epsilon)$.
+
+For the first integral its maximizing test satisfies $p\le O_B(h^2/u)$. Page 12, the squared triangle inequality with slack $\epsilon$, and page 13 give
+\[
+\begin{aligned}
+ \tr P(w-\rho)
+ &\le (1+\epsilon)\lambda \EE\tr PVV^*
+             + O_B(h^2\sqrt p)\\
+ &\quad + O_B\left(\frac{h^2 A e^{2A/3}}{\epsilon}\,p
+        +\frac{h^4}{\epsilon\,[1+\ln(1/p)]^2}\right).
+\end{aligned}
+\]
+Indeed $\nm{\sqrt P S_0}_2\le\sqrt p\,\nm{\rho^{-1/2}S_0}$. The coefficient of $p$ in the last line is $o(\epsilon^2)$ since $e^A=(2A/h)^2$. It can be absorbed by $\epsilon u p$. The remaining errors integrate to $O_B(h^3+h^4/\epsilon)$ against $\dd u/(1+u)$, using
+$\int_0^\infty u^{-1/2}\dd u/(1+u)=\pi$ and $p\le1/u$ for $u\ge1$ when $h$ is small.
+
+\sub{Take the maximum separately for each field}
+Put $c=(1-\epsilon)/(1+\epsilon)$. The surviving integrand before division by $1+u$ is bounded by
+$(1+\epsilon)\EE\pu(\lambda VV^*-cu\rho)$. Enlarge the integral to $u\ge0$, substitute $v=cu$ and use $1/(v+c)\le c^{-1}/(1+v)$. This proves
+\[
+ D(w\Vert\rho)
+ \le\frac{1+\epsilon}{c}\EE\rel(\lambda VV^*)+O_B(h^{2+1/8}).
+\]
+
+\panel{\key{Normalization.} Here $V$ is linear in $Y$ before squaring. If $\EE\nm Y^2\le1$, weight each nonzero field by $\nm Y^2$ and replace it by $Y/\nm Y$. Put leftover probability at zero. This leaves $\EE VV^*$ unchanged. Make the replacement in the bound on $\tr P(w-\rho)$ \emph{before} maximizing separately. The new law need not be centered. It now suffices to bound $\rel(\lambda VV^*)$ for each contraction $\nm Y\le1$.}
+
+\topic{15}{A scalar envelope from the trace exponential}{REFINEMENT\quad / \quad STEP 4}
+Fix one contraction $Y$ and abbreviate $\sigma=V^*V=\sqrt\rho C^*C\sqrt\rho\le M\rho$. It need not have trace one. Define
+\[
+  g(x)=\int_0^1\ln(1+t x)\dd t=(1+1/x)\ln(1+x)-1,\qquad g(0)=0.
+\]
+For $P_i=V^*|i\rangle\langle i|V$, $\sum_iP_i=\sigma$, we claim
+\[
+             \frac{\rel(\lambda VV^*)}{\lambda}
+           \ \le\ \sum_i\tr P_i\,g(\lambda\sigma/p_i).
+\]
+
+\sub{Proof of the envelope}
+For $X\ge0$ write $X=\sum_k x_k|u_k\rangle\langle u_k|$ and $F(x)=x\ln x$. The Golden--Thompson inequality gives
+\[
+ \tr e^{-s(\rho+X)}
+ \le\tr e^{-s\rho}e^{-sX}
+ =\sum_{ik}|\langle i|u_k\rangle|^2 e^{-s(p_i+x_k)},\quad s>0 .
+\]
+The representation
+\[
+ F(x)=x-1+
+   \int_0^\infty\frac{e^{-s x}-e^{-s}+s(x-1)e^{-s}}{s^2}\dd s,\qquad x>0 ,
+\]
+follows by matching the second derivative $1/x$ as well as the value and slope at one. The two sides of the trace inequality have matching constant and linear terms. Integrating and subtracting $\tr F(\rho)+\tr X(1+\ln\rho)$ gives
+\[
+ \rel(X)\le\sum_{ik}|\langle i|u_k\rangle|^2\,x_k\,g(x_k/p_i).
+\]
+Set $X=\lambda VV^*$ and use the singular-value identity $Vg(\lambda V^*V/p_i)V^*=VV^*g(\lambda VV^*/p_i)$. This proves the claim even when $V$ is singular.
+
+\sub{Why a simple norm bound loses accuracy}
+Replacing $\sigma$ by $M\rho$ inside $g$ gives a valid bound by operator monotonicity. But a constant factor there can change the coefficient of $h^2/L^2$. Instead we keep the linear term in the tangent bound for the matrix logarithm. Near the optimum this will absorb the effect of moving the log gap.
+
+\topic{16}{A tangent bound with a quantified error}{REFINEMENT\quad / \quad STEP 5}
+Write $Z=\sigma-\rho$, $R_s=(\rho+sI)^{-1}$ and
+$\DD(Z)=\int_0^\infty R_s Z R_s\dd s$. This is the derivative of the matrix logarithm at $\rho$. For each $t>0$ put $c_i=p_i/(\lambda t)$. Operator concavity of the logarithm gives
+\[
+ \ln(\sigma+c_i I)\le\ln(\rho+c_i I)+\int_{c_i}^\infty R_s Z R_s\dd s .
+\]
+This also follows by integrating the tangent inequality for the inverse. In $g$ on page 15 the constants $\ln(\lambda t/p_i)$ cancel from the difference. Integrate over $t\in(0,1)$. Extending the derivative integral down to zero gives the common term
+\[
+ \tr\sigma\DD(Z)=\tr Z+K,\qquad K=\tr Z\DD(Z)\ge0,
+\]
+since $\DD$ is self-adjoint for the trace inner product and $\DD(\rho)=I$.
+
+\sub{The part we added}
+At fixed $t$ let $P(s)=\sum_{i:c_i\ge s}P_i\le M\rho$. Cauchy--Schwarz on the matrices conjugated by $R_s^{1/2}$ and on the integration variable bounds the absolute value of the added term by
+\[
+ \sqrt K\left(\int_0^\infty\tr P(s)R_s P(s)R_s\dd s\right)^{1/2}
+ \ \le\ \sqrt K\left(M\sum_{ij}|V_{ij}|^2
+             \frac{c_i}{p_j+c_i}\right)^{1/2}.
+\]
+For the last inequality replace one $P(s)$ by $M\rho$ and integrate $p_j/(p_j+s)^2$. Average the bound over $t$ using concavity of the square root. Define
+\[
+ x_{ij}=e^{r_{ij}-A},\qquad
+ J=\sum_{ij}|V_{ij}|^2\,\frac{\ln(1+x_{ij})}{x_{ij}}.
+\]
+Using $\tr Z=\sum_{ij}|V_{ij}|^2-1$ yields
+\[
+ \boxed{\ \frac{\rel(\lambda VV^*)}{\lambda}\le
+    \sum_{ij}|V_{ij}|^2[1+g(x_{ij})]-1+K+\sqrt{M K J}.\ }
+\]
+The $-1$ here is needed for the first constant correction. The next two pages show why the remaining errors can be absorbed uniformly.
+
+\topic{17}{Controlling the logarithmic derivative}{REFINEMENT\quad / \quad STEP 6}
+The cost of losing concentration must include weak and unused entries. Put $m_{ij}=p_j|Y_{ij}|^2$, $m=\sum_{ij}m_{ij}=\tr\rho Y^2\le1$, and
+\[
+ \Delta=1-m+\sum_{ij} m_{ij}
+   \big[(\ph(r_{ij})-1)^2+\one_{r_{ij}\le3A/2}\big].
+\]
+This nonnegative quantity includes $\nm{(C-Y)\sqrt\rho}_2^2$. Since $|V_{ij}|^2=m_{ij}\ph(r_{ij})^2$ with $0\le\ph\le4$, page 16 immediately gives
+\[
+             J=O(\Delta+A e^{-A/2}).
+\]
+Indeed $\ln(1+x)/x\le1$ and it decreases to at most $(1+A/2)e^{-A/2}$ for $x\ge e^{A/2}$.
+
+\sub{The quadratic term}
+For any $R\ge1$ there is an absolute $C_0$ such that
+\[
+ K\le C_0(1+R)\big(\Delta+e^{-R}\big).
+\]
+First, $\sum_{ij}|Z_{ij}|^2/(p_i+p_j)\le O(\Delta)$. To see this set $B_0=(C-Y)\sqrt\rho$ and expand
+\[
+ Z=B_0^* C\sqrt\rho+\sqrt\rho Y B_0-\sqrt\rho(I-Y^2)\sqrt\rho .
+\]
+For the first summand divide squared entries by $p_j$ and sum to get at most $M\nm{B_0}_2^2$. For the second divide by $p_i$ to get at most $\nm{B_0}_2^2$. For the last divide by $p_i$ and use $\tr\rho(I-Y^2)^2\le1-m$. The squared norm of a sum of three terms costs at most three times the sum of squares.
+
+In the eigenbasis of $\rho$, $K=\sum_{ij}|Z_{ij}|^2/\ell(p_i,p_j)$. The factor $(p_i+p_j)/\ell(p_i,p_j)=r_{ij}\coth(r_{ij}/2)$ is at most $2+|r_{ij}|$ by continuity at zero. This proves the bound for $|r_{ij}|\le R$. On the complement, write $Z=\sqrt\rho H\sqrt\rho$ with $\nm H\le M+1$. Now
+\[
+ \frac{|Z_{ij}|^2}{p_i+p_j}
+    \le(p_i+p_j)e^{-|r_{ij}|}|H_{ij}|^2 .
+\]
+Use the decreasing function $(2+s)e^{-s}$ for $s\ge R$ and $\sum(p_i+p_j)|H_{ij}|^2\le2(M+1)^2$. This proves the remaining bound. All constants here are independent of $A$ and $R$.
+
+\topic{18}{Why the sharp gap survives the errors}{REFINEMENT\quad / \quad STEP 7}
+Define $H(x)=1+g(x)$. Uniformly in the gap $r$ and all sufficiently large $A$, there is an absolute $c_0>0$ such that
+\[
+ \ph(r)^2 H(e^{r-A})
+ \le A-c_0 A\big[(\ph(r)-1)^2+\one_{r\le3A/2}\big]+O(Ae^{-A/2}).
+\]
+For $r\ge3A/2$, $H(e^{r-A})=r-A+O(Ae^{-A/2})$, since
+$H(e^u)=(1+e^{-u})\ln(1+e^u)$. There $\ph(r)=2A/r+O(e^{-3A/4})$ and $\ph(r)\le2A/r$. Use the exact square
+\[
+       (2A/r)^2(r-A)=A\left[1-(2A/r-1)^2\right].
+\]
+For $r\le A$, $H(e^{r-A})\le 2\ln2$ and $\ph\le4$. For $A<r\le3A/2$, use $H(e^{r-A})\le r-A+2$ and the same square, now at most $8A/9$ before the bounded additive error. These estimates give the assertion, for example with $c_0=1/200$ for large enough $A$.
+
+\sub{Absorb the derivative terms}
+Multiply by $m_{ij}$ and sum, accounting for $1-m$. In the bound for $K$ choose $R=\eta A$, where $\eta>0$ is a sufficiently small absolute constant. Using $\sqrt{M K J}\le(K+MJ)/2$ gives, for all sufficiently large $A$,
+\[
+ K+\sqrt{M K J}
+ \le\tfrac12 c_0 A\Delta + O(Ae^{-\eta A}+Ae^{-A/2}).
+\]
+Indeed the coefficient of $\Delta$ on the left is bounded by $3C_0(1+\eta A)/2$ plus an absolute constant. Choose $\eta$ first and then increase $A$.
+
+Combining pages 16--18 and weakening the exponential rate if needed gives an absolute $a>0$ with
+\[
+ \rel(\lambda VV^*)\le\lambda
+   \left[A-1-\tfrac12 c_0 A\Delta+O(e^{-aA})\right].
+\]
+Page 14 now yields $D(w\Vert\rho)\le\lambda(A-1)+O_B(h^{2+\kappa})$ for some $\kappa>0$. In fact $A\ge2\ln(1/h)$ for small $h$, $\lambda=h^2/(4A^2)$, and $(1+\epsilon)/c=1+O(h^{1/8})$. Thus no hidden power of dimension remains in the error. The argument proves existence of an exponent. It does not supply a useful finite-$h$ numerical tolerance.
+
+\topic{19}{Matching the formula with two levels}{REFINEMENT\quad / \quad SHARPNESS}
+In the two-dimensional example on page 2, take $k=A$ instead of $2L$. Then $h=2A e^{-A/2}$, $\lambda=e^{-A}$, and
+\[
+ q=\frac{\lambda^2}{1+\lambda^2},\qquad
+ p=\frac{h^2}{2r(r+A)}+\frac{A/r}{1+e^{2r}}
+      =\lambda+O(\lambda^2),\qquad r=A\sqrt{1+4\lambda}.
+\]
+The first term of the binary KL is $\lambda A+O(A\lambda^2)$, and the second is $-\lambda+O(\lambda^2)$. Thus
+\[
+       \kl(p\Vert q)=\lambda(A-1)+O(A\lambda^2).
+\]
+This completes Theorem 2, taking a smaller $\kappa$ if necessary. It proves asymptotic optimality of a particular two-state family without assuming a two-state reduction at finite field.
+
+\sub{A stronger form of the path corollary}
+For the general admissible path mixture on page 9, the field has norm at most two and $\EE\nm Y^2=4\Var_P(t)/d^2\le1$. Theorem 2 and the centered interval witness of page 10 with $k=A_h$ give the same $\Env(h)+O(h^{2+\kappa})$ supremum.
+
+For the normalized uniform integral the corresponding supremum is
+\[
+                 \Env(h/\sqrt3)+O(h^{2+\kappa}).
+\]
+Indeed $s^2=\EE\nm Y^2=1/3+O(h)$ uniformly. Apply the result at field strength $hs$ to $Y/s$, which is uniformly bounded and has mean squared norm one. Differentiating $\Env(h)$ gives $\Env'(h)=h/(2A_h)$, so replacing $hs$ by $h/\sqrt3$ costs $O(h^3)$.
+
+For the matching example take $k=A_{h/\sqrt3}$, $\lambda=e^{-k}=h^2/(12k^2)$, and $y=2t-1$. The two-level minority formula with $hy$ gives $3\lambda y^2+O(\lambda^2)$ uniformly for $|y|\le1$. The weight is proportional to $\cosh\sqrt{k^2+h^2y^2}$, which differs from $\cosh k$ by relative $O(k\lambda)$. Integration gives minority mass $\lambda+O(k\lambda^2)$, hence KL $\lambda(k-1)+O(k^2\lambda^2)$.
+
+\panel{\key{What this adds.} A scalar equation identifies the worst gap and the first correction, including its constant term. The conclusion is about relative entropy in a worst-case class. It gives no measured wattage and assumes no dynamical law.}
+

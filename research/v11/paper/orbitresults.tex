@@ -1,0 +1,50 @@
+\topic{14}{How much room remains?}{RESULTS AT THE PACKET LOSS}
+All 64 records met the individual threshold. The mean gaps and their upper limits also passed. All values in the table are in bits per entry. Gap limits are rounded upward.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Teacher & Packet & Mean floor & Mean gap & Upper limit & Max gap\\\midrule
+GPT-2 small   & 8.00255 & 7.45958 & .54297 & .56483 & .69428\\
+Qwen3-0.6B & 8.00084 & 7.56483 & .43602 & .44711 & .49288\\\bottomrule
+\end{tabular}
+\end{center}
+The smallest floors were 7.30826812 and 7.50796397, respectively. Thus even the record with the largest relative gap used less than 1.095 times the optimal expected bits for GPT-2, and less than 1.066 times for Qwen3. This comparison is at an upper enclosure of each packet's exact loss and under the uniform assignment assumption. The packet itself needs no shared access to the sorted list.
+
+\sub{A consequence at seven bits per entry}
+The price line on page 10 was not a separate experimental gate. Substituting just the two smallest floors gives a consequence on every source in each panel. At most $7n$ bits \emph{in expectation}, counting every field, require mean KL at least $1.455$ times the corresponding endpoint for GPT-2 and $1.751$ times for Qwen3.
+
+\panel{\key{A statement about rare successes.} Put $s=20$ in the inequality on page 5. The probability of \emph{both} sending at most $7n$ bits and attaining KL below $1.45D$ for GPT-2, or below $1.75D$ for Qwen3 on its own source, is at most $2^{-20}$ for each individual experiment. For this calculation use $r-7-20/n$ in place of $r-b$ in the formula on page 10.}
+
+\sub{What has been checked}
+The 64 numerical witnesses contained 1,406,070 occupied source bins in total on GPT-2 and 3,547,385 on Qwen3. All log bounds, grid checks and packet counts were recalculated from the saved evidence. For the rational PGR4 loss, the widest KL enclosure across the 64 inputs was less than $10^{-23}$ nats.
+
+\note{Each packet has its own target and list. No division of a common message among correlated positions is assumed. The inequalities do not compare an eight-bit packet with a seven-bit weight quantizer.}
+
+\topic{15}{An equal-size comparison that survived}{MEASURED PACKET QUALITY}
+The primary statistic is the ratio of arithmetic means over 32 predictions per model. The experiment compares complete encoders. The table gives the reduction in mean forward KL and the one-sided upper limit on the ratio, rounded upward.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Teacher& Bytes each & PGR2 KL & PGR4 KL & Reduction & Upper ratio\\\midrule
+GPT-2 & 50,273 & $3.61016\cdot10^{-7}$ & $2.29381\cdot10^{-7}$ & 36.46\% & .66475\\
+Qwen3 & 151,952 & $7.81666\cdot10^{-8}$ & $4.80960\cdot10^{-8}$ & 38.47\% & .63438\\\bottomrule
+\end{tabular}
+\end{center}
+PGR4 had smaller measured KL on 32 of 32 predictions from each teacher. The bootstrap limits also cleared .80 on each panel. Together with page 15 this passes all gates in the protocol with the arithmetic repair. The smallest and largest observed ratios were .488 and .716 for GPT-2 and .403 and .775 for Qwen3, rounded to three decimals.
+
+\sub{Where the bits went}
+Average counts per prediction are shown to two decimals. On each input the stored fields sum exactly to eight times the reported byte count. There were 19--28 groups on GPT-2 and 29--40 on Qwen3.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Mean bits & GPT-2 & Qwen3\\\midrule
+Header &128.00 &128.00\\
+Tables &1,755.00 &2,549.25\\
+Tree &47.75 &69.81\\
+Token paths &193,670.25 &651,996.44\\
+Within-group digits &206,582.16 &560,872.03\\
+Padding &0.84 &0.47\\\midrule
+Total &402,184 &1,215,616\\\bottomrule
+\end{tabular}
+\end{center}
+
+\panel[peach]{\textbf{What did not improve.} Both records preserved the teacher's most probable token on all 64 inputs. Each matched the next token 15 of 32 times on GPT-2 and 14 of 32 times on Qwen3, exactly as its teacher did. These descriptive counts provide no evidence of higher task accuracy. The absolute KL differences are small and there is no measurement of downstream training utility.}
+\input{orbitchecks.tex}
+

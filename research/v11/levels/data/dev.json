@@ -1,0 +1,82 @@
+{
+  "scores": {
+    "shape": {
+      "kl": 0.018266670746559653,
+      "ppl": 99.63976311739638,
+      "rows_sha256": "89b2b8290bccbdfde80dc9b138341cee5e83169995d04d47472a722a0d9e3fff"
+    },
+    "six": {
+      "kl": 0.017994297013566772,
+      "ppl": 99.59850387580082,
+      "rows_sha256": "d4a982dc72a6bafb15ca63cd61025b8b9b88fdca34c6bbfd1aa325cca0b5db92"
+    },
+    "isolated": {
+      "kl": 0.018497443829639228,
+      "ppl": 99.70994079021585,
+      "rows_sha256": "cdf325f6c5b889760a944387c028f90fa28723f053ea99e6d86abd79f4e083a7"
+    },
+    "onlyB": {
+      "kl": 0.09611750763516654,
+      "ppl": 101.6513386150084,
+      "rows_sha256": "3cf6ec8299445e114b84cfcfdee04b8cfea7c68c7905d7db63d962cef1bbdd05"
+    },
+    "affine": {
+      "kl": 0.015915374491421264,
+      "ppl": 98.39530122430624,
+      "rows_sha256": "644fde8bfe4d5f83535451b8a171374761371beba208929a8fc877cdc464e455"
+    },
+    "rows": {
+      "kl": 0.015539658661531739,
+      "ppl": 98.09882082325358,
+      "rows_sha256": "c36048efcde12c8a42d1fbaeab36c9749ee31e1eae347c0edd16eaa23922222c"
+    },
+    "matrix": {
+      "kl": 0.015969482863871294,
+      "ppl": 98.72100820080597,
+      "rows_sha256": "e67966be5a0b5c931087279ac5033a34befd72eff7cb9e8e97c09131bb847697"
+    }
+  },
+  "arms": {
+    "teacher": {
+      "sha256": "fe13cfe7e4584c1eeda01e435fbe5591642d6aae1cfe0d9d3a79587150634d5d",
+      "bytes": 497768768
+    },
+    "shape": {
+      "sha256": "f933c59ae4c3aca99f45c17cb31607edc0c6f09efdf884150626d029901c8325",
+      "bytes": 205805888
+    },
+    "six": {
+      "sha256": "269f177b16fa1f122c121b33106cc57fa890562f8b49506c51544d78f626398e",
+      "bytes": 205805888
+    },
+    "isolated": {
+      "sha256": "3313a28307111e7ef721a2193ec2fc75f13df5dd04b0972336d58834a5111c83",
+      "bytes": 205805888
+    },
+    "onlyB": {
+      "sha256": "4bce8f24c68dc4e6e3b01196f03ba61aab3490cf5ee1ccd6851df33ed2e65491",
+      "bytes": 205805888
+    },
+    "affine": {
+      "sha256": "e7bbb0e949d638ed8ff467ad3ee767780d340dd81bb99f238ebc165a15f7d9a2",
+      "bytes": 205805888
+    },
+    "rows": {
+      "sha256": "8cc62e51b3426ee6a41028ab526807721364b32c894963e80da4b1c8fd3ec50e",
+      "bytes": 205805888
+    },
+    "matrix": {
+      "sha256": "d5c16c06b55e75e755d61da997a206a4dd2b5148e72156f1cee10baa93f7e314",
+      "bytes": 205805888
+    }
+  },
+  "protocol": {
+    "evaluate_levels.py": "4ac08b074bdbb6346f4043f52aa6423ba6d421e8d497d29f9a3f86dc369b6bb6",
+    "plan.txt": "fa96df230f53b7293de2851c93fee118c849fa11e57c09becfef5841c5811cac",
+    "row_plan.txt": "1e70a6628554e148cd3b173ee689c7631e757b72705916b5eafb33df87b04188",
+    "rowcodec.py": "0e9ebdef3eb278fe06e944b2982e354c86df9aaaef45e7aa2b34c875bd1aec1c",
+    "model36.py": "131818a9a28b4a15a3e05591de0349fe7fb92a8aa36bf638436ecce2a9154bf3",
+    "levelkern.hpp": "9165dccbde03ff012e5c758ad942b1bc7df72a122aeb286d529dcbeb7f68cf99",
+    "bind.cpp": "73463de3941bb8d3f422119d8491e026d716e52f0a2e2850f9fe21996598025b"
+  }
+}

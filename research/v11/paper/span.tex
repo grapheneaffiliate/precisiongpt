@@ -1,0 +1,78 @@
+\topic{15}{A bound that uses the span of logits}{STOPPING WITHOUT LOSING THE IDENTITY}
+The exact normalizer disappears from one particularly useful scale. Write
+\[
+ m=\min_i r_i,\quad M=\max_i r_i,\quad
+ W=M-m=\max_i(z_B-z_A)_i-\min_i(z_B-z_A)_i.
+\]
+This is the Hilbert projective distance of the two probability vectors. It depends only on logit differences. It satisfies $W/2\leq\|r\|_\infty\leq W$.
+
+Take any nonzero finite positive measure $\mu$ on $[s,t]\subseteq[0,1]$, with $d=t-s$. Form an admissible probability vector
+\[
+        w_i\ \propto\ a_i\int_s^t e^{v r_i}\,d\mu(v),\qquad w\T r=0.
+\]
+This includes arbitrary mixtures of normalized tilts, since their factors $1/Z_v$ can be absorbed into the measure. Define $\mathcal S(H)=u-1-\ln u$, $u=H/(1-e^{-H})$, extended by zero at $H=0$.
+
+\panel{\key{Theorem.} For each fixed span $W$ and interval width $d$, the two sharp envelopes for excess one-sided overstatement are
+\[
+\begin{aligned}
+\text{Any mixing law}\quad
+ \KL(w\Vert g_*)&\leq \mathcal S\big(\ln\cosh(dW/4)\big)
+      \leq (dW)^4/8192,\\[3pt]
+\text{Uniform measure}\quad
+ \KL(w\Vert g_*)&\leq\mathcal S\!\left(\ln\frac{\sinh(dW/4)}{dW/4}\right)
+      \leq (dW)^4/73728 .
+\end{aligned}
+\]
+In each line the first bound is attained on three outcomes. The quartic coefficient is best possible near zero. Here uniform means constant density with respect to the \emph{unnormalized} tilts $a_i e^{v r_i}$.}
+
+\sub{Two ways to use the theorem}
+Uniform measure on $[0,1]$ gives the original explicit vector $\ell$. Its span-only quartic bound can improve on page 6 by up to a factor of 16. For an arbitrary bracket containing the root, a mixture of just the two ends suffices to guarantee exact agreement with both endpoint losses. Each halving of the bracket divides the quartic upper bound by 16. The objective excess can be smaller.
+
+\note{Sharpness is over all endpoint pairs and intervals of a given width, subject to feasibility. It does not assert that a particular bisection path reaches every equality case. At zero width use a point mass. If $W=0$ the distributions agree.}
+
+\topic{16}{Why the worst case is one-dimensional}{PROOF OF THE SPAN BOUNDS}
+Suppose $W,d>0$. Put $\phi(x)=\ln\int e^{vx}d\mu(v)$. Let $c+Tx$ be its chord on $[m,M]$. Since $\phi'$ is a tilted mean in $[s,t]$, so is $T$. If the maximum gap below this chord is $H$, then $D_i=\phi(r_i)-c-Tr_i\in[-H,0]$ and $w_i\propto(g_T)_i e^{D_i}$. The exact projection on page 5 gives
+\[
+\begin{split}
+ \KL(w\Vert g_*)&\leq \KL(w\Vert g_T)
+  =\mathbb E_w D+\ln\mathbb E_w e^{-D}\leq\mathcal S(H).
+\end{split}
+\]
+Indeed, shift $D$ to $[0,H]$ and take the upper chord of $e^{-D}$, as on page 7. Maximizing over its mean gives $\mathcal S(H)$. This maximum increases with the allowed range. It is at most $H^2/8$.
+
+\sub{Step 1. Reduce an arbitrary measure to two atoms}
+At $z=m+\alpha W$, tilt $\mu$ by $e^{vz}$ and normalize to a probability law $\nu$. The gap at this point is
+\[
+ (1-\alpha)\ln\mathbb E_\nu e^{-\alpha Wv}
+       +\alpha\ln\mathbb E_\nu e^{(1-\alpha)Wv}.
+\]
+Replace $\nu$ by the Bernoulli law on $s,t$ with the same mean. Convexity bounds both expectations from above by this replacement. Undo the tilt by multiplying the resulting masses by $e^{-vz}$. This is a two-atom measure whose chord gap at $z$ is at least as large. Its choice may depend on $z$.
+
+\sub{Step 2. Center the curvature}
+For a convex function with symmetric, decreasing curvature away from some center, the largest possible chord gap on an interval of length $W$ is at the midpoint of the interval centered there. To see this, integrate the second derivative against
+\[
+ K_z(x)=\begin{cases}(1-\alpha)(x-m),&m\leq x\leq z,\\
+                         \alpha(M-x),&z<x\leq M.\end{cases}
+\]
+Integration by parts gives precisely the gap. For an interior $z$ the triangular kernel has height $h_0=W\alpha(1-\alpha)\le W/4$, and its superlevel sets at height $y\ge0$ have length $W(1-y/h_0)_+$. Among intervals of each such length the centered interval collects the largest integral of the curvature, by symmetry and monotonicity. A centered midpoint triangle has at least this much length at every height. Integrate over $y$ to conclude. Endpoint gaps vanish.
+
+\topic{17}{The two kernels and the equality pairs}{PROOF CONTINUED}
+\sub{Two atoms}
+With both masses positive, $\phi(x)$ is an affine function plus $\ln\cosh(d(x-x_0)/2)$ for some center $x_0$. Its curvature is $(d/2)^2\operatorname{sech}^2(d(x-x_0)/2)$. The centered midpoint gap is exactly $H=\ln\cosh(dW/4)$. A single atom gives an affine function. Since $\tanh y\leq y$ for $y\geq0$, integration gives $\ln\cosh y\leq y^2/2$. The first quartic bound follows.
+
+\sub{Uniform measure}
+Here $\phi(x)$ is affine plus $h(y)=\ln(\sinh y/y)$, with $y=dx/2$. Its second derivative in $y$ is $1/y^2-1/\sinh^2y$, with limit $1/3$ at zero. It is even and decreases on the positive half-line. Indeed its derivative is nonpositive exactly when $\sinh^3y\ge y^3\cosh y$. For $y>0$, differentiate $3\ln(\sinh y/y)-\ln\cosh y$. The sign is that of
+\[
+       y(2+\cosh 2y)-\tfrac32\sinh 2y,
+\]
+which starts at zero and has derivative $4\sinh y(y\cosh y-\sinh y)\ge0$. The centered gap is therefore $H=h(dW/4)$. The inequality $h(y)\leq y^2/6$ from page 6 proves the second quartic bound.
+
+\panel{\key{Sharpness for both kernels.} Fix the interval centered at $1/2$ of width $d$ and put $r=(-W/2,0,W/2)$. Using the appropriate $H$, set
+\[
+ p_0=\frac{1}{1-e^{-H}}-\frac1H,\qquad
+ q\ \propto\ (p_0e^{-H}/2,\ 1-p_0,\ p_0e^{-H}/2).
+\]
+Take $a_i\propto q_i e^{-r_i/2}$, $b_i\propto q_i e^{r_i/2}$. Their normalizations agree and $g_*=q$ after normalizing $q$. Either equal masses at the interval ends or uniform measure on the interval, with its corresponding $H$, gives $w=(p_0/2,1-p_0,p_0/2)$. Hence $\KL(w\Vert q)=p_0H+\ln(1-p_0(1-e^{-H}))=\mathcal S(H)$.}
+
+The expansions of $\ln\cosh y$ and $\ln(\sinh y/y)$ start at $y^2/2$ and $y^2/6$, respectively. Combined with $\mathcal S(H)=H^2/8+O(H^4)$ and the equality pairs, these establish optimality of both leading constants.
+

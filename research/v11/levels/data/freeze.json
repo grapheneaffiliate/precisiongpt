@@ -1,0 +1,94 @@
+{
+  "primary_extension": "rows",
+  "controls": [
+    "two",
+    "Koperand",
+    "mixed",
+    "affine",
+    "shape",
+    "six",
+    "isolated",
+    "matrix"
+  ],
+  "additional": [
+    "stock"
+  ],
+  "wiki": [
+    "shape",
+    "six",
+    "isolated",
+    "onlyB",
+    "affine",
+    "rows",
+    "matrix"
+  ],
+  "task": [
+    "rows",
+    "affine",
+    "six",
+    "shape",
+    "matrix"
+  ],
+  "arms": {
+    "teacher": {
+      "sha256": "fe13cfe7e4584c1eeda01e435fbe5591642d6aae1cfe0d9d3a79587150634d5d",
+      "bytes": 497768768
+    },
+    "shape": {
+      "sha256": "f933c59ae4c3aca99f45c17cb31607edc0c6f09efdf884150626d029901c8325",
+      "bytes": 205805888
+    },
+    "six": {
+      "sha256": "269f177b16fa1f122c121b33106cc57fa890562f8b49506c51544d78f626398e",
+      "bytes": 205805888
+    },
+    "isolated": {
+      "sha256": "3313a28307111e7ef721a2193ec2fc75f13df5dd04b0972336d58834a5111c83",
+      "bytes": 205805888
+    },
+    "onlyB": {
+      "sha256": "4bce8f24c68dc4e6e3b01196f03ba61aab3490cf5ee1ccd6851df33ed2e65491",
+      "bytes": 205805888
+    },
+    "affine": {
+      "sha256": "e7bbb0e949d638ed8ff467ad3ee767780d340dd81bb99f238ebc165a15f7d9a2",
+      "bytes": 205805888
+    },
+    "rows": {
+      "sha256": "8cc62e51b3426ee6a41028ab526807721364b32c894963e80da4b1c8fd3ec50e",
+      "bytes": 205805888
+    },
+    "matrix": {
+      "sha256": "d5c16c06b55e75e755d61da997a206a4dd2b5148e72156f1cee10baa93f7e314",
+      "bytes": 205805888
+    }
+  },
+  "protocol": {
+    "evaluate_levels.py": "4ac08b074bdbb6346f4043f52aa6423ba6d421e8d497d29f9a3f86dc369b6bb6",
+    "plan.txt": "fa96df230f53b7293de2851c93fee118c849fa11e57c09becfef5841c5811cac",
+    "row_plan.txt": "1e70a6628554e148cd3b173ee689c7631e757b72705916b5eafb33df87b04188",
+    "rowcodec.py": "0e9ebdef3eb278fe06e944b2982e354c86df9aaaef45e7aa2b34c875bd1aec1c",
+    "model36.py": "131818a9a28b4a15a3e05591de0349fe7fb92a8aa36bf638436ecce2a9154bf3",
+    "levelkern.hpp": "9165dccbde03ff012e5c758ad942b1bc7df72a122aeb286d529dcbeb7f68cf99",
+    "bind.cpp": "73463de3941bb8d3f422119d8491e026d716e52f0a2e2850f9fe21996598025b"
+  },
+  "adjustment": "Bonferroni two-sided paired bootstrap over KL ratios to controls. Stock comparison descriptive.",
+  "dev": "2c523861be7567df6cc29dbc1ca9eef5661e8c6bb18455724a65d52e46b77adb",
+  "original": "432634a6c405704bf0c4d7291e43bd667866e76ae2972ea05c8f8945fc4e0a04",
+  "seed": 72,
+  "tests": {
+    "windows": [
+      4000,
+      4256
+    ],
+    "last_word": [
+      4608,
+      5153
+    ],
+    "timing": [
+      4260,
+      4284
+    ]
+  },
+  "threads": 4
+}

@@ -1,0 +1,24 @@
+\topic{08}{When the logarithmic mean is forced}{THE COST OF LOCAL INFORMATION}
+Suppose the head must use a common positive score $F(x,y)$ for every outcome, normalized once across the vocabulary. The score uses only that outcome's two probabilities and is continuous at equal arguments. It cannot use the other outcomes, the vocabulary size or a fitted tilt. Require exactness on all finite, strictly positive distributions.
+
+\panel{\key{Characterization.} The only such weights satisfying
+\[
+ w_i=\frac{F(a_i,b_i)}{\sum_j F(a_j,b_j)},\qquad
+ \sum_i w_i\ln(b_i/a_i)=0
+\]
+are $w=\ell$. In fact $F(x,y)=c\,(y-x)/(\ln y-\ln x)$ for some common $c>0$, with $F(x,x)=cx$. Exactness on binary and ternary pairs already forces this result.}
+
+\sub{Proof by merging two outcomes}
+Put $K(x,y)=F(x,y)\ln(y/x)$. Apply exactness to a ternary pair with first two outcome pairs $(x,y)$, $(u,v)$, then to the binary pair that merges them while keeping the last outcome fixed. Clearing the positive denominators and subtracting gives
+\[
+           K(x+u,y+v)=K(x,y)+K(u,v)
+ \qquad (x+u<1,\ y+v<1).
+\]
+Since $K(t,t)=0$, translating both coordinates by the same positive amount leaves $K$ unchanged wherever defined. Hence $K(x,y)=\phi(y-x)$. The binary condition implies oddness. For $s,t>0$ with $s+t<1$, take $(x,y)=(d,d+s)$ and $(u,v)=(d,d+t)$ for small $d>0$. The merging identity gives $\phi(s+t)=\phi(s)+\phi(t)$.
+
+Positivity of $F$ makes $\phi$ positive on positive arguments, hence strictly increasing there. The restricted additive equation fixes proportionality on the rationals by subdivision and then everywhere by monotonicity. Thus $\phi(t)=ct$. Divide by $\ln(y/x)$ and take the diagonal limit. Conversely, the stated $F$ works by summing $b_i-a_i$.
+
+\sub{An operational consequence}
+Pages 5--7 now quantify the exact worst additional overstatement forced by this restriction, compared with allowing any globally computed vector satisfying the same head equation. The equality pairs on page 7 prove the upper bound is unavoidable in this class. A rule that solves for $t_*$ using all outcomes has more information. The restriction concerns which inputs may affect each score. It implies no lower bound on machine instructions or memory traffic.
+
+\note{These are also the normalized logarithmic-mean weights of the classical Sato--Vartia price index. The functional equation is included to identify the class to which the sharp envelope applies. We do not claim to have invented the weights.}

@@ -1,0 +1,187 @@
+{
+  "reference": {
+    "config": "000000000000000000000000000000000000000000000000",
+    "bytes": 497768768,
+    "sha256": "fe13cfe7e4584c1eeda01e435fbe5591642d6aae1cfe0d9d3a79587150634d5d",
+    "kl": 0.0,
+    "top1": 0.2645263671875,
+    "lambada_accuracy": 0.333984375,
+    "correct": 171,
+    "n": 512,
+    "prefill_J": null,
+    "decode_J": null,
+    "kl_ratio": 0.0,
+    "ratio_ci95": [
+      0.0,
+      0.0
+    ],
+    "ratio_upper_one_sided": 0.0,
+    "acc_delta_pp": 2.1484375,
+    "acc_delta_ci95_pp": [
+      -0.1953125,
+      4.6875
+    ],
+    "acc_lower_one_sided_pp": 0.1953125,
+    "quality_eligible": false,
+    "compression_pass": false
+  },
+  "int4": {
+    "config": "444444444444444444444444444444444444444444444444",
+    "bytes": 205805888,
+    "sha256": "972872627db7e412bd4f258cd4ddfaee01ae4e144bdabc933853e5d0aa58c4f7",
+    "kl": 0.07080036569365124,
+    "top1": 0.2606201171875,
+    "lambada_accuracy": 0.3125,
+    "correct": 160,
+    "n": 512,
+    "prefill_J": null,
+    "decode_J": null,
+    "kl_ratio": 1.0,
+    "ratio_ci95": [
+      1.0,
+      1.0
+    ],
+    "ratio_upper_one_sided": 1.0,
+    "acc_delta_pp": 0.0,
+    "acc_delta_ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "acc_lower_one_sided_pp": 0.0,
+    "quality_eligible": true,
+    "compression_pass": false
+  },
+  "law": {
+    "config": "444444444444544344445453345344444444444444444444",
+    "bytes": 205663040,
+    "sha256": "8615bc0177b95f98ae62568421b876ef67e63fa0229b8e6a58eff811fb1b361a",
+    "kl": 0.07279277982135936,
+    "top1": 0.2608642578125,
+    "lambada_accuracy": 0.3125,
+    "correct": 160,
+    "n": 512,
+    "prefill_J": null,
+    "decode_J": null,
+    "kl_ratio": 1.028141297127322,
+    "ratio_ci95": [
+      1.0065396780579037,
+      1.049346075128171
+    ],
+    "ratio_upper_one_sided": 1.0461758449658727,
+    "acc_delta_pp": 0.0,
+    "acc_delta_ci95_pp": [
+      -1.953125,
+      2.1484375
+    ],
+    "acc_lower_one_sided_pp": -1.7578125,
+    "quality_eligible": false,
+    "compression_pass": false,
+    "transfer": {
+      "grid": {
+        "ratio": 1.0663973283955241,
+        "ci95": [
+          1.0275438963113341,
+          1.10778806039562
+        ],
+        "upper": 1.1003266932381912,
+        "within_2pct": false
+      },
+      "tuned": {
+        "ratio": 1.0669573551724012,
+        "ci95": [
+          1.034286815679351,
+          1.1005766360712248
+        ],
+        "upper": 1.095275482006607,
+        "within_2pct": false
+      },
+      "unrestricted": {
+        "ratio": 1.102629586379712,
+        "ci95": [
+          1.076940888350079,
+          1.1296115534554079
+        ],
+        "upper": 1.1249873037454612,
+        "within_2pct": false
+      }
+    }
+  },
+  "grid": {
+    "config": "444434535453544344444444444444444444444444444444",
+    "bytes": 205663040,
+    "sha256": "93669c9057782818a8c3ac43c5d2700ada93a5326f74cf61e175a631475bb503",
+    "kl": 0.06826046716647505,
+    "top1": 0.2608642578125,
+    "lambada_accuracy": 0.30078125,
+    "correct": 154,
+    "n": 512,
+    "prefill_J": null,
+    "decode_J": null,
+    "kl_ratio": 0.9641259123128512,
+    "ratio_ci95": [
+      0.9340589332246456,
+      0.9944131294015889
+    ],
+    "ratio_upper_one_sided": 0.9897737645590149,
+    "acc_delta_pp": -1.171875,
+    "acc_delta_ci95_pp": [
+      -3.3203125,
+      0.78125
+    ],
+    "acc_lower_one_sided_pp": -2.9296875,
+    "quality_eligible": false,
+    "compression_pass": false
+  },
+  "unrestricted": {
+    "config": "454444444454544344435444544443444344434443443444",
+    "bytes": 205663040,
+    "sha256": "6b86973f48ccfa28511eeabfc6cb2863e5385471fe24fb789b5af669821991fa",
+    "kl": 0.06601743751531418,
+    "top1": 0.26220703125,
+    "lambada_accuracy": 0.291015625,
+    "correct": 149,
+    "n": 512,
+    "prefill_J": null,
+    "decode_J": null,
+    "kl_ratio": 0.9324448661885093,
+    "ratio_ci95": [
+      0.9102907143752978,
+      0.9541015442808999
+    ],
+    "ratio_upper_one_sided": 0.9507640784870586,
+    "acc_delta_pp": -2.1484375,
+    "acc_delta_ci95_pp": [
+      -4.296875,
+      -0.1953125
+    ],
+    "acc_lower_one_sided_pp": -3.90625,
+    "quality_eligible": false,
+    "compression_pass": false
+  },
+  "tuned": {
+    "config": "444444445455544444444444444444444444333344443444",
+    "bytes": 205663040,
+    "sha256": "f4be4fa6102c4e4e5c7a7208664d94a65bc7a0b18afaf79745634f3470ba99d3",
+    "kl": 0.06822463847170099,
+    "top1": 0.2608642578125,
+    "lambada_accuracy": 0.294921875,
+    "correct": 151,
+    "n": 512,
+    "prefill_J": null,
+    "decode_J": null,
+    "kl_ratio": 0.9636198599157627,
+    "ratio_ci95": [
+      0.940144429628458,
+      0.9893584280108303
+    ],
+    "ratio_upper_one_sided": 0.9848082146399633,
+    "acc_delta_pp": -1.7578125,
+    "acc_delta_ci95_pp": [
+      -3.7109375,
+      0.0
+    ],
+    "acc_lower_one_sided_pp": -3.3203125,
+    "quality_eligible": false,
+    "compression_pass": false
+  }
+}

@@ -1,0 +1,19 @@
+Follow-up decision experiment. Written before any of the 18 policy candidates
+are scored. Continue the same locked C4 permutation and per-document start
+generator, discarding the first 512 accepted records, to take 512 additional
+distinct English documents from the first validation shard. One 65-token
+window per text, 64 predictions. Same GPT-2 teacher, static tokenizer,
+CPU format path, residual operations and four threads as the main study.
+No labels, logits or scores from the second set are used to choose an arm.
+
+Select exactly one challenger by lowest development KL among only the new
+policies described in design.txt, using enumeration order on an exact tie.
+Always report the external result, even if development shows a loss.
+Require same complete file length, byte-identical immutable tensors and
+same parent row payloads after reversal of the row header. Compare with
+[rows, affine, matrix, six] using 50000 paired document bootstrap draws,
+seed 951204, simultaneous two-sided Bonferroni family at 95%. The combined
+claim passes only if all four KL ratio upper endpoints are strictly below
+1. Report comparison with stock descriptively and report perplexity,
+top-1 and agreement. No pooling of independent claims, no retuning, no
+output selection on the new observations. This check is about KL only.

@@ -1,0 +1,23 @@
+{
+  "model_bytes": 205805888,
+  "projections": 47775744,
+  "biases": 331776,
+  "immutable": 157688832,
+  "weights": 84934656,
+  "groups": 2654208,
+  "headers": 9536,
+  "padding": 0,
+  "immutable_count": 52,
+  "wte_bytes": 154389504,
+  "arms": {
+    "new": {
+      "sha256": "257bf1151e89735b57fbd6fbde70122e345fe14d5847c8b3f6d84cab6e6d637a",
+      "changed_bias_tensors": 48,
+      "types": [
+        14,
+        36,
+        37
+      ]
+    }
+  }
+}

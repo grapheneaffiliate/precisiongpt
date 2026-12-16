@@ -1,0 +1,33 @@
+\topic{12}{Crossing corpora and architectures}{EXTERNAL PANELS}
+\sub{The same GPT-2 files on English C4}
+Take one random 65-token window from each of 512 distinct eligible validation documents in the first C4 shard. Compare all 64 predictions, using no C4 data to fit weights. The row model gave 0.020452 KL against 0.065576 for stock, lower on all 512 documents. The reduction was 68.81\%. The following table uses separate Bonferroni adjustments for three paired ratios within each panel.
+
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}\toprule
+Panel & Control & Row/control KL & Adjusted interval\\\midrule
+GPT-2, C4 & Fitted affine &0.98730&0.97425--1.00025\\
+ & Six modes &0.82466&0.80712--0.84224\\
+ & Matrix &0.98835&0.97677--0.99942\\\midrule
+Qwen3, WikiText-2 & Fitted affine &0.97337&0.93730--1.01215\\
+ & Six modes &0.38928&0.36372--0.41656\\
+ & Matrix &0.95836&0.92562--0.98992\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{A second architecture at 4.5 stored projection bits}
+On Qwen3-0.6B fit the same row criterion to 196 projections on 64 validation windows. Keep the tied vocabulary and normalizations in FP32. Each arm counts 247,751,168 bytes for 440,401,920 weights with metadata and headers, plus 622,606,592 common bytes. Total \textbf{870,357,760 bytes}. Use the better initial or sequentially corrected row before refinement, with no added biases. This design followed the failed Q5 trial on page 13. The test has 128 WikiText-2 windows, 8,192 predictions, seed 7204 and offset 2200. All arms use the same Qwen tokenizer and teacher.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Qwen3 model & KL & PPL & Correct next tokens\\\midrule
+FP32 teacher &0&73.86&2,532\\
+Stock \qs &0.222521&79.91&2,416\\
+Cholesky control &0.098382&80.53&2,463\\
+Tuned \qs &0.182421&79.75&2,411\\
+Tuned affine &0.080609&78.02&2,473\\
+Six modes &0.201558&80.49&2,373\\
+Matrix &0.081872&77.76&2,489\\
+Row &0.078463&77.20&2,452\\\bottomrule
+\end{tabular}
+\end{center}
+\note{The Qwen3 row model beat stock on 128/128 windows and had the smallest mean KL. It answered fewer next tokens correctly than matrix selection. Both external panels failed the simultaneous test against all three controls. The comparison with fitted affine was unresolved in each.}

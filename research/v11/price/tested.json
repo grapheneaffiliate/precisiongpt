@@ -1,0 +1,16 @@
+{
+  "cases": 2000,
+  "seed": 378175,
+  "totals": {
+    "nodes": 9459,
+    "infeasible": 1432,
+    "price": 5096,
+    "leaf": 560,
+    "split": 2371,
+    "nonzero_y": 423,
+    "nonzero_byte_price": 1592
+  },
+  "largest_product": 2304,
+  "arbitrary_price_lattice_improvements": 1859,
+  "corruptions_rejected": 4
+}

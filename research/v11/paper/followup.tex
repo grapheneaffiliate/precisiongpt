@@ -1,0 +1,33 @@
+\topic{13}{Four mixed matrices on 512 new documents}{CONFIRMATION}
+Continue the same random permutation and start-position generator used in the first C4 replication. Skip the first 512 accepted documents and take the next 512 distinct eligible texts, one random window of 65 tokens per document. Verify 1,024 distinct text hashes across the panels. Make 64 predictions per document, 32,768 in total. No result on these documents enters the selection. The file size is again exactly 205,805,888 bytes for each compressed model.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Encoding & KL & PPL & Top-1 & Agreement\\\midrule
+FP32 teacher &0&59.70&10,367&32,768\\
+Stock four-bit &0.064970&62.91&10,150&27,363\\
+Affine parent &0.020428&60.33&10,298&29,548\\
+Six-mode parent &0.024589&60.87&10,330&29,329\\
+Matrix selection &0.020665&60.39&10,279&29,526\\
+Original row selection &0.020639&60.38&10,312&29,544\\
+\textbf{Four mixed matrices} &\textbf{0.020256}&60.54&10,284&29,577\\\bottomrule
+\end{tabular}
+\end{center}
+\note{Top-1 counts correct next tokens. Agreement counts matches with the teacher's preferred token. Lower KL need not improve prediction accuracy or perplexity.}
+
+\sub{Comparison against each control}
+Resample the same 512 document indices in every arm, 50,000 draws with seed 951204. Report the ratio of mean KLs. Four two-sided percentile intervals use Bonferroni adjustment for a nominal 95\% family. The precommitted rule requires all four upper endpoints below one.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Comparator & Wins of 512 & Ratio & Adjusted interval\\\midrule
+Original rows &287&0.98143&0.95710--0.99738\\
+Matrix choice &327&0.98018&0.97295--0.98747\\
+Affine parent &283&0.99157&0.97777--1.00624\\
+Six-mode parent &457&0.82379&0.80665--0.84180\\\bottomrule
+\end{tabular}
+\end{center}
+
+\panel[peach]{\key{The simultaneous test failed.} Compared with the original row policy the new map reduced mean KL by 1.86\% while mixing 4 matrices instead of 41. Its 1.98\% improvement over matrix selection also survived adjustment. The comparison with affine remained inconclusive. Descriptively, the map beat stock on all 512 documents, reducing KL by 68.82\%.}
+
+\note{The selected policy changes the scoring function, anchor penalty and cap together. The result does not isolate any one ingredient. Timing is a separate test in the packed experiment.}

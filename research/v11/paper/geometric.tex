@@ -1,0 +1,45 @@
+\topic{11}{A direct proof with six-point sets}{SUPPLEMENT \quad / \quad THE LOWER BOUND}
+This second proof replaces the finite optimization on page 5 with two counting arguments in the affine plane. The upper bound on page 3 is unchanged. Use the construction on page 4. For nonzero $d$, normalize its largest correlation to one. This is possible because the Walsh matrix is invertible. Write $d=(a,b)$ and put $h=a+b$, $k=a-b$, $p=|h|$, $r=|k|$. On $P=\F_4^2$ write $w(S)=\sum_{i\in S}w_i$ for either mass $w=p,r$. By the real scalar identity on page 4,
+\[
+ \|d\|_1=p(S)+r(P\setminus S),\qquad S=\{i:p_i\ge r_i\}.
+\]
+We will bound this sum by four for every partition.
+
+\sub{Sign patterns on six points}
+Let $\lambda,\alpha,\mu$ range over all binary linear functionals on $\F_4$ and let $c$ be a bit. We use the binary linear code
+\[
+ C=\{f(u,v)=\lambda(uv)+\alpha(u)+\mu(v)+c\}.
+\]
+For $z=h,k$, our normalization gives $|\langle(-1)^f,z\rangle|\le1$ for every $f\in C$.
+
+When $\lambda\ne0$, the map $v\mapsto[u\mapsto\lambda(uv)]$ is injective since multiplication by a nonzero field element is bijective. The linear part in $u$ therefore vanishes on exactly one row $v$. Each of the other three rows has two ones. The weight is 6 or 10. For $\lambda=0$ the possible weights are 0, 8 and 16. Only the zero parameter tuple gives the zero function, so $\dim C=7$.
+
+Let $T$ be the support of a weight-six word $f$. Restrict $C$ to $T$. The kernel contains $0$ and $1+f$. Any further word in the kernel and its sum with $1+f$ would partition the other ten points into two sets of size at least six. Hence the restriction has dimension six. Every sign pattern on $T$ occurs exactly twice, with opposite signs elsewhere.
+
+Choose the pattern matching the signs of $z$ on $T$, breaking ties arbitrarily. Average the two extended signed sums. Every term outside $T$ cancels. Thus
+\[
+ \boxed{\displaystyle\sum_{i\in T}|z_i|\le1,\qquad p(T)\le1,\quad r(T)\le1.}
+\]
+
+\panel{The family of these supports is invariant under invertible affine maps over $\F_4$. After an affine coordinate change, the product of the two coordinates is a field multiple of $uv$ plus binary affine terms, since squaring is binary linear. Any ordered noncollinear triple can be sent to any other by mapping its origin and its two difference vectors.}
+
+\topic{12}{Two coverings suffice}{SUPPLEMENT \quad / \quad SHARPNESS}
+Call four points good if they form a line or have no three collinear. For either mass $w=p,r$ and any good set $G$, we claim $w(P\setminus G)\le2$.
+
+\sub{Case 1. A line}
+Move it to $v=0$. For fixed $\lambda\ne0$, take the four functions $\lambda(uv)+\mu(v)$, one for each $\mu$. Their six-point supports are empty on row 0. Each other point occurs twice. Page 11 bounds the sum over four supports by four, proving the claim.
+
+\sub{Case 2. No three collinear}
+The six joining lines have only five possible directions. Two must be parallel and thus arise from disjoint pairs. Move these pairs to rows $v=0,1$.
+
+The two remaining positions on row 1 form an affine line in the binary plane representing $\F_4$. Choose $\lambda\ne0$ and the bit $\mu(1)$ so that $\lambda(u)+\mu(1)$ selects exactly this pair. The two possible $\mu$ differ by a functional vanishing precisely at 0 and 1. The resulting two supports of $\lambda(uv)+\mu(v)$ are empty on row 0, agree on row 1 and are complementary on the other rows. Repeat with $v+1$ replacing $v$. These four supports cover the complement exactly twice, as needed.
+
+\sub{Every partition}
+If both parts contain good sets, the claim in both directions gives $2+2=4$. Otherwise swap the two sides so $S$ contains none. Then $S$ fits inside three collinear points and one outsider. Indeed, four or more such points must include a collinear triple but no line. Given two outsiders, remove the triple point on their joining line if one exists, or any one otherwise. The remaining four would be good. Smaller sets extend to the stated configuration.
+
+A line has four points, so a six-point support contains a noncollinear triple. By affine symmetry every noncollinear triple lies in some such support. Use the outsider with each pair from the three collinear points. The resulting three supports cover $S$ at least twice. Thus $2p(S)\le3$.
+
+For nonempty $S$, fix one point of $S$ and average all six-point supports avoiding it. By transitivity on ordered pairs, each other point occurs with probability $6/15$. Hence $r(P\setminus S)\le15/6$. If $S$ is empty, averaging all supports gives $r(P)\le16/6$.
+
+\panel{\key{Conclusion.} The exceptional case costs at most $3/2+5/2=4$. Undoing the normalization yields $\|d\|_1\le4\adv_\cB(d)$. Page 3 proves sharpness. The \file{field/geometry.py}{optional check} verifies the incidence counts. This proof needs no numerical search.}
+
