@@ -1,0 +1,85 @@
+{
+  "gpt2": {
+    "count": 32,
+    "n": 50257,
+    "bytes": 50273,
+    "bits_per_entry": 8.002546908888315,
+    "rate_min": 7.30826812,
+    "rate_mean": 7.459580217187501,
+    "rate_max": 7.53443369,
+    "gap_mean": 0.5429666917008145,
+    "gap_max": 0.6942787888883144,
+    "gap_upper": 0.5648231001031585,
+    "measured_kl": 2.2938134113327944e-07,
+    "comparison_kl": 3.610162911556895e-07,
+    "kl_ratio": 0.6353767039126718,
+    "ratio_upper": 0.664748661603456,
+    "wins": 32,
+    "seed": 410061,
+    "counts": {
+      "new_agree": 32,
+      "old_agree": 32,
+      "new_correct": 15,
+      "old_correct": 15,
+      "teacher_correct": 15
+    },
+    "mean_bits": {
+      "table_bits": 1755.0,
+      "digit_bits": 206582.15625,
+      "label_bits": 193670.25,
+      "tree_bits": 47.75,
+      "pad": 0.84375
+    },
+    "group_range": [
+      19,
+      28
+    ],
+    "groups_mean": 24.375,
+    "verified_bins": 1406070,
+    "well_within_one": true,
+    "gap_target": true,
+    "ratio_target": true
+  },
+  "qwen3": {
+    "count": 32,
+    "n": 151936,
+    "bytes": 151952,
+    "bits_per_entry": 8.00084245998315,
+    "rate_min": 7.50796397,
+    "rate_mean": 7.564830620625,
+    "rate_max": 7.63246553,
+    "gap_mean": 0.4360118393581507,
+    "gap_max": 0.4928784899831511,
+    "gap_upper": 0.4471008808503382,
+    "measured_kl": 4.8095963401233466e-08,
+    "comparison_kl": 7.816662795855947e-08,
+    "kl_ratio": 0.6153004761409414,
+    "ratio_upper": 0.6343744676792997,
+    "wins": 32,
+    "seed": 410062,
+    "counts": {
+      "new_agree": 32,
+      "old_agree": 32,
+      "new_correct": 14,
+      "old_correct": 14,
+      "teacher_correct": 14
+    },
+    "mean_bits": {
+      "table_bits": 2549.25,
+      "digit_bits": 560872.03125,
+      "label_bits": 651996.4375,
+      "tree_bits": 69.8125,
+      "pad": 0.46875
+    },
+    "group_range": [
+      29,
+      40
+    ],
+    "groups_mean": 35.40625,
+    "verified_bins": 3547385,
+    "well_within_one": true,
+    "gap_target": true,
+    "ratio_target": true
+  },
+  "pass": true
+}
