@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare the two GPT-2 models · PrecisionGPT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#183142;font:16px/1.52 system-ui,sans-serif}
+main{width:min(94%,960px);margin:auto;padding:44px 0 60px}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(2.25rem,6vw,3.75rem)/1.14 Georgia,serif;letter-spacing:-.035em;margin:.9rem 0}
+.info{max-width:72ch;color:#40596b}
+.eyebrow{text-transform:uppercase;font-weight:750;color:#006856;letter-spacing:.13em;font-size:.76rem}
+.panel{margin-top:1.6rem;padding:clamp(1.1rem,3vw,2rem);border:1px solid #c9d7d4;background:white;border-radius:12px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+label{display:flex;flex-direction:column;font-weight:620;gap:.43rem;font-size:.92rem}
+input,select{max-width:100%;min-width:0;width:100%;font:inherit;font-weight:400;color:#1d3c4a;border:1px solid #91a9ad;border-radius:.4rem;background:white;padding:.65rem;}
+button{background:#006856;border:none;border-radius:.4rem;color:white;font:650 1rem system-ui;padding:14px 24px;cursor:pointer}
+button:hover{background:#004b40}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e29947;outline-offset:3px}
+button.secondary{background:white;color:#006856;border:1px solid #377e72}
+.hint,details{font-size:.9rem;color:#425766}details summary{font-weight:650;cursor:pointer}details p,.space{margin-top:.8rem}
+.actions{display:flex;gap:1rem;margin:1.5rem 0 1rem;flex-wrap:wrap}.linklike{color:#006856}
+#status{background:#e7f4ed;border-radius:.5rem;padding:1.2rem;color:#074e40;font-weight:630;margin-top:1.1rem}
+#status:empty,#out:empty{display:none}#status.warn{background:#fff0df;color:#834110}
+h2{font-size:1.5rem;line-height:1.2}h3{font-size:1.1rem;line-height:1.3;margin:1.1rem 0 .45rem}
+table{border-collapse:collapse;width:100%;font-size:.91rem;font-variant-numeric:tabular-nums;margin:.8rem 0 1rem}td,th{padding:.76rem .48rem;text-align:right;border-bottom:1px solid #dee5e5}
+th:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}thead th{vertical-align:bottom;color:#465c6b}td:nth-child(3){font-weight:650;color:#006856}
+.scroll{overflow-x:auto} .scroll table{min-width:620px}.caption{font-size:.875rem;color:#465b6a}
+footer{margin-top:1.3rem;font-size:.875rem}.hint em{font-weight:650;font-style:normal}
+[hidden]{display:none!important}@media(max-width:600px){.files{grid-template-columns:1fr}.actions button{width:100%}main{width:90%}label{min-width:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">PrecisionGPT &nbsp; / &nbsp; Field Meter &nbsp; 1</div>
+<h1>Compare the two GPT-2 models</h1>
+<p class="info">Open the results saved by Field Meter. Files stay in this browser. Each comparison uses 64 prompt tokens and 32 generated tokens. The first generated token belongs to prefill.</p>
+<section class="panel">
+<div class="files">
+<label>1 &nbsp; Field Meter output · runs.csv
+<input id="runs" type="file" accept=".csv"></label>
+<label>2 &nbsp; Optional HWiNFO log · CSV
+<input id="power" type="file" accept=".csv"></label>
+</div>
+<div id="externalBox" class="space" hidden>
+<div class="files">
+<label>Date order, if year comes last<select id="order"><option value="mdy">Month / day / year</option><option value="dmy">Day / month / year</option></select></label>
+<label>Timing allowance in milliseconds<input id="pad" type="number" min="0" max="1000" value="100"></label>
+</div>
+<p class="hint space">For HWiNFO, use the English <em>CPU Package Power [W]</em> channel with 100 ms sensor and log intervals. Choose E for both timing and longer power windows. The estimate assumes each reading averages the preceding interval. The timing allowance widens the bounds on phase boundaries. Verify these assumptions independently.</p>
+</div>
+<div class="actions"><button id="go" type="button">Check results</button><button class="secondary" id="clear" type="button">Clear files</button></div>
+<p class="hint">Start with runs.csv alone for timing. Add the power log from the same session to estimate CPU package energy. No files leave your computer.</p>
+<div role="status" aria-live="polite" id="status"></div>
+</section>
+<section id="out" class="panel" aria-live="polite"></section>
+<section class="panel"><details><summary>How to read these results</summary>
+<p>The baseline is the earlier four-matrix model. A file alone cannot prove the origin of a measurement. A ratio below one favors the four-basis model for energy or time. A ratio above one favors it for throughput. Rates divide total tokens by total measured seconds. The E test combines separate passes in one file. Timing and token rates come from ordinary requests in the first pass. Energy uses repeated phases in the second. The p95 uses complete ordinary requests only.</p>
+<p>Full runs report 95% percentile intervals from 20,000 paired bootstrap resamples. Each of 12 adjacent two-prompt blocks preserves both run orders. These intervals reflect prompt sampling. They exclude sensor error and uncontrolled competing activity.</p>
+<p>Direct energy uses gross CPU package counters on Linux, without idle subtraction. Loading, tokenization, display and warmup are excluded. Package readings include unrelated package activity. They exclude wall-socket losses and separate rails. The analyzer checks the package range and the stated maximum power for each phase.</p>
+<p>HWiNFO is optional. For a sensor interval, multiply average package power by its duration. Prorate overlapping intervals for the point estimate. Count only completely contained intervals for the lower total, and every touched interval for the upper total, including the timing allowance. These are conditional bounds assuming nonnegative power and accurate interval averages. Logging lag, poll timing and averaging can invalidate the assumption. The allowance is a user assumption. This path never triggers the direct-meter decision.</p>
+<p>To pass the direct-meter screen on this workload, require the upper endpoint of the paired total J/token ratio below 0.95 and the p95 time ratio at most 1.05. Quality must be checked separately. Repeated-phase runs and two-pair checks cannot pass the full screen.</p>
+</details></section>
+<footer class="hint">No model runs in this page. No analytics, external libraries, servers or uploads.</footer>
+</main>
+<script>
+__ANALYSIS__
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names={prefill:"Prefill, ms",cached:"Cached tokens/s",throughput:"All tokens/s",p95:"Total p95, ms",input:"Prefill J/request",decode:"Cached J/request",decodeToken:"J/cached token",allJ:"Total J/generated token"};
+function statusText(message,warning){
+  $("status").textContent=message;
+  $("status").className=warning?"warn":"";
+}
+function reset(){
+  $("out").replaceChildren();statusText("",false);
+  $("externalBox").hidden=!$("power").files.length;
+}
+function add(place,tag,txt,cls){
+  const el=document.createElement(tag);el.textContent=txt??"";
+  if(cls)el.className=cls;
+  place.appendChild(el);return el;
+}
+function show(p){
+  const d=pgSummarize(p),here=$("out");
+  const signal=p.direct?"Direct package counter":p.external?"External power estimate":"Timing only";
+  add(here,"h2",signal);
+  add(here,"p",(p.small?2:24)+" pairs · 4 threads · "+(p.timing?"ordinary timing + "+p.rep+" phase repeats":p.rep+" execution"+(p.rep===1?"":"s")+" per phase")+" · batch one","caption space");
+  const box=add(here,"div","","scroll"),table=add(box,"table");
+  const head=table.createTHead().insertRow();
+  for(const label of ["Metric",...p.labels.map(k=>pgNames[k]),"Ratio",...(d.ci?["95% interval"]:[])]){
+    add(head,"th",label).scope="col";
+  }
+  const body=table.createTBody();
+  const fmt=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:5});
+  for(const k of d.keys){
+    const row=body.insertRow();add(row,"th",names[k]).scope="row";
+    for(const value of [d.a[k],d.b[k],d.ratio[k]])add(row,"td",fmt(value));
+    if(d.ci)add(row,"td",d.ci[k].map(fmt).join("–"));
+  }
+  const msg=[];
+  if(p.timing&&!p.external)msg.push("For a power estimate, also select the HWiNFO log.");
+  if(p.small&&p.rep===1){
+    const sec=32/d.a.throughput+32/d.b.throughput;
+    add(here,"p","At this pace, a complete E run would take about "+Math.ceil(219*sec/60)+" minutes, plus setup. No separate timing run is needed.","caption space");
+  }
+  if(p.small)msg.push("Two-pair equipment check only. No performance or energy conclusion.");
+  if(!p.direct&&!p.external)msg.push("There is no power reading in these files. Joules are unknown.");
+  if(p.timing)msg.push("Request timing comes from the first pass. The second pass provides the longer power windows.");
+  else if(p.rep>1)msg.push("Repeated phases support a throughput check. Request latency needs a separate one-repeat run.");
+  if(p.external){
+    const pct=(d.ratio.allJ-1)*100;
+    add(here,"h3","CPU package estimate only");
+    add(here,"p","The four-basis model used an estimated "+Math.abs(pct).toFixed(2)+"% "+(pct<0?"less":pct>0?"more":"difference in")+" energy per generated token on this panel. This estimate excludes power outside the CPU package.");
+    msg.push("Conditional HWiNFO estimate. It cannot pass the direct-meter decision.");
+    add(here,"h3","Uncertainty from partially observed intervals");
+    const max=fmt(p.maximumGap);
+    add(here,"p","The largest observed sample interval was "+max+" ms. Using "+p.pad+" ms of timing allowance on either side, the conditional intervals for total J/generated token are below.");
+    const list=add(here,"ul");
+    for(const [j,m] of [d.a,d.b].entries())add(list,"li",pgNames[p.labels[j]]+" ranges from "+fmt(m.lower)+" to "+fmt(m.upper)+" J/token.");
+    if(d.a.lower>0)add(here,"p","The candidate-to-reference ratio can range from "+fmt(d.b.lower/d.a.upper)+" to "+fmt(d.b.upper/d.a.lower)+" under the interval assumptions.");
+    add(here,"p","The bootstrap and sensor ranges answer different questions. See the notes below for the assumptions.","caption space");
+  }
+  if(p.direct&&!p.small&&p.rep===1){
+    const energy=d.ci.allJ[1]<.95,latency=d.ratio.p95<=1.05;
+    msg.push((energy?"Passed":"Missed")+" the 5% energy screen. "+(latency?"Passed":"Missed")+" the p95 screen. Quality requires separate verification.");
+  }else if(p.direct&&!p.small)msg.push("Package energy captured for repeated phases. No joint decision.");
+  statusText(msg.join(" "),!p.direct||p.small||p.rep!==1||d.ci.allJ[1]>=.95||d.ratio.p95>1.05);
+  add(here,"p","Each ratio divides "+pgNames[p.labels[1]]+" by "+pgNames[p.labels[0]]+". For energy and latency, lower is better. For token rates, higher is better.","caption space");
+}
+async function read(f){
+  pgRequire(f&&f.size>0&&f.size<128*1024*1024,"Select a nonempty CSV under 128 MiB.");
+  const x=new Uint8Array(await f.arrayBuffer());
+  const enc=x[0]===255&&x[1]===254?"utf-16le":x[0]===254&&x[1]===255?"utf-16be":"utf-8";
+  return new TextDecoder(enc).decode(x);
+}
+let pass=0;
+$("go").onclick=async()=>{
+  const id=++pass;reset();statusText("Checking the selected files…",false);
+  try{
+    const log=$("power").files[0],run=$("runs").files[0];pgRequire(run,"Select the runs.csv file created by Field Meter.");
+    const text=await read(run),measure=log?pgSensor(await read(log),$("order").value):null;
+    if(id===pass)show(pgPanel(text,measure,pgFloat($("pad").value)));
+  }catch(e){
+    if(id===pass){$("out").replaceChildren();statusText(e.message,true);}
+  }
+};
+for(const key of ["runs","power","order","pad"])$(key).onchange=()=>{pass++;reset();};
+$("clear").onclick=()=>{pass++;$("runs").value="";$("power").value="";$("pad").value="100";reset();};
+</script>
+</body></html>

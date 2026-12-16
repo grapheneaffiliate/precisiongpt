@@ -1,0 +1,46 @@
+PRECISIONGPT  /  FIELD METER 1
+An offline CPU test for the two GPT-2 small models in the four-basis study.
+
+Quick check on Windows
+
+1. Choose Extract All on the downloaded ZIP. Open the new folder.
+   Keep both programs, Results.html and all four .part files together.
+   No Python, GPU, setup program or administrator rights are required.
+   The .exe is unsigned. Follow Windows security guidance. If Windows
+   blocks it, stop and check the source and publisher before proceeding.
+2. Double-click FieldMeter.exe. Type Q and press Enter. This takes two
+   prompts through both models. Normal apps can stay open. Nothing is
+   closed or uploaded. The last lines estimate how long the full run
+   would take on your PC. Press Enter again to close the window.
+3. If you only need timing, quiet the PC as described below, then use T.
+   If you want the energy estimate, E already includes T.
+
+Full run on Windows
+
+1. Save your work. Pause video, active coding agents, transfers and sync
+   if safe. Leave antivirus and Windows services alone. Keep your power
+   plan unchanged, use AC and let the machine cool. Keep vents clear.
+   A display turning off is OK. Do not put the computer to sleep.
+2. In HWiNFO64 Sensors look for CPU Package Power [W]. Temperature in
+   degrees and CPU utilization are different readings. If no watts are
+   available, use T for timing only. Check that the reading changes with
+   load and that there is no thermal throttling.
+3. Set sensor polling and logging to 100 milliseconds. Use English column
+   names. Start logging to a new CSV and wait five seconds. Keep HWiNFO
+   running. Leave the system clock and time zone unchanged.
+4. Open FieldMeter.exe, enter E and wait. It checks CPU activity first.
+   A reading of 10% or more triggers a warning. This is a convenience
+   check. Lower numbers cannot rule out all interference. Enter checks
+   again. X cancels. During the test avoid using the PC. Ctrl+C stops it.
+   If the PC throttles or becomes unstable, stop and let it cool.
+5. After DONE wait five seconds and stop HWiNFO logging. Open Results.html
+   in a current browser. For the first file choose runs.csv in the new
+   Power-... folder. For the second choose your HWiNFO CSV. Check date
+   order, then click Check results. The files stay local. Try runs.csv
+   alone for timing if the sensor file is rejected. The raw sensor
+   log can contain other details about your PC. Keep it private.
+
+The program checks both SHA-256 digests and uses both models in the same
+process. A is the previous four-matrix fit. B is the new four-basis fit.
+This tests GPT-2 small. An older BitNet or compact-model test measures
+different software. See METHOD.md for limits, estimates and Linux use.

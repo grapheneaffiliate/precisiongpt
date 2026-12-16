@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare the two GPT-2 models · PrecisionGPT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#183142;font:16px/1.52 system-ui,sans-serif}
+main{width:min(94%,960px);margin:auto;padding:44px 0 60px}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(2.25rem,6vw,3.75rem)/1.14 Georgia,serif;letter-spacing:-.035em;margin:.9rem 0}
+.info{max-width:72ch;color:#40596b}
+.eyebrow{text-transform:uppercase;font-weight:750;color:#006856;letter-spacing:.13em;font-size:.76rem}
+.panel{margin-top:1.6rem;padding:clamp(1.1rem,3vw,2rem);border:1px solid #c9d7d4;background:white;border-radius:12px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+label{display:flex;flex-direction:column;font-weight:620;gap:.43rem;font-size:.92rem}
+input,select{max-width:100%;min-width:0;width:100%;font:inherit;font-weight:400;color:#1d3c4a;border:1px solid #91a9ad;border-radius:.4rem;background:white;padding:.65rem;}
+button{background:#006856;border:none;border-radius:.4rem;color:white;font:650 1rem system-ui;padding:14px 24px;cursor:pointer}
+button:hover{background:#004b40}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e29947;outline-offset:3px}
+button.secondary{background:white;color:#006856;border:1px solid #377e72}
+.hint,details{font-size:.9rem;color:#425766}details summary{font-weight:650;cursor:pointer}details p,.space{margin-top:.8rem}
+.actions{display:flex;gap:1rem;margin:1.5rem 0 1rem;flex-wrap:wrap}.linklike{color:#006856}
+#status{background:#e7f4ed;border-radius:.5rem;padding:1.2rem;color:#074e40;font-weight:630;margin-top:1.1rem}
+#status:empty,#out:empty{display:none}#status.warn{background:#fff0df;color:#834110}
+h2{font-size:1.5rem;line-height:1.2}h3{font-size:1.1rem;line-height:1.3;margin:1.1rem 0 .45rem}
+table{border-collapse:collapse;width:100%;font-size:.91rem;font-variant-numeric:tabular-nums;margin:.8rem 0 1rem}td,th{padding:.76rem .48rem;text-align:right;border-bottom:1px solid #dee5e5}
+th:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}thead th{vertical-align:bottom;color:#465c6b}td:nth-child(3){font-weight:650;color:#006856}
+.scroll{overflow-x:auto} .scroll table{min-width:620px}.caption{font-size:.875rem;color:#465b6a}
+footer{margin-top:1.3rem;font-size:.875rem}.hint em{font-weight:650;font-style:normal}
+[hidden]{display:none!important}@media(max-width:600px){.files{grid-template-columns:1fr}.actions button{width:100%}main{width:90%}label{min-width:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">PrecisionGPT &nbsp; / &nbsp; Field Meter &nbsp; 1</div>
+<h1>Compare the two GPT-2 models</h1>
+<p class="info">Open the results saved by Field Meter. Files stay in this browser. Each comparison uses 64 prompt tokens and 32 generated tokens. The first generated token belongs to prefill.</p>
+<section class="panel">
+<div class="files">
+<label>1 &nbsp; Field Meter output · runs.csv
+<input id="runs" type="file" accept=".csv"></label>
+<label>2 &nbsp; Optional HWiNFO log · CSV
+<input id="power" type="file" accept=".csv"></label>
+</div>
+<div id="externalBox" class="space" hidden>
+<div class="files">
+<label>Date order, if year comes last<select id="order"><option value="mdy">Month / day / year</option><option value="dmy">Day / month / year</option></select></label>
+<label>Timing allowance in milliseconds<input id="pad" type="number" min="0" max="1000" value="100"></label>
+</div>
+<p class="hint space">For HWiNFO, use the English <em>CPU Package Power [W]</em> channel with 100 ms sensor and log intervals. Choose E for both timing and longer power windows. The estimate assumes each reading averages the preceding interval. The timing allowance widens the bounds on phase boundaries. Verify these assumptions independently.</p>
+</div>
+<div class="actions"><button id="go" type="button">Check results</button><button class="secondary" id="clear" type="button">Clear files</button></div>
+<p class="hint">Start with runs.csv alone for timing. Add the power log from the same session to estimate CPU package energy. No files leave your computer.</p>
+<div role="status" aria-live="polite" id="status"></div>
+</section>
+<section id="out" class="panel" aria-live="polite"></section>
+<section class="panel"><details><summary>How to read these results</summary>
+<p>The baseline is the earlier four-matrix model. A file alone cannot prove the origin of a measurement. A ratio below one favors the four-basis model for energy or time. A ratio above one favors it for throughput. Rates divide total tokens by total measured seconds. The E test combines separate passes in one file. Timing and token rates come from ordinary requests in the first pass. Energy uses repeated phases in the second. The p95 uses complete ordinary requests only.</p>
+<p>Full runs report 95% percentile intervals from 20,000 paired bootstrap resamples. Each of 12 adjacent two-prompt blocks preserves both run orders. These intervals reflect prompt sampling. They exclude sensor error and uncontrolled competing activity.</p>
+<p>Direct energy uses gross CPU package counters on Linux, without idle subtraction. Loading, tokenization, display and warmup are excluded. Package readings include unrelated package activity. They exclude wall-socket losses and separate rails. The analyzer checks the package range and the stated maximum power for each phase.</p>
+<p>HWiNFO is optional. For a sensor interval, multiply average package power by its duration. Prorate overlapping intervals for the point estimate. Count only completely contained intervals for the lower total, and every touched interval for the upper total, including the timing allowance. These are conditional bounds assuming nonnegative power and accurate interval averages. Logging lag, poll timing and averaging can invalidate the assumption. The allowance is a user assumption. This path never triggers the direct-meter decision.</p>
+<p>To pass the direct-meter screen on this workload, require the upper endpoint of the paired total J/token ratio below 0.95 and the p95 time ratio at most 1.05. Quality must be checked separately. Repeated-phase runs and two-pair checks cannot pass the full screen.</p>
+</details></section>
+<footer class="hint">No model runs in this page. No analytics, external libraries, servers or uploads.</footer>
+</main>
+<script>
+"use strict";
+// Offline computations for PrecisionGPT Field Meter 1. No network calls.
+// Model hashes are generated from panel.hpp when the kit is assembled.
+const pgHashes = {"field": "6a01c9542ed24b9d8290a3413474aee0e7a5a84f71e2f895bcb2dfbb460341df", "signed": "257bf1151e89735b57fbd6fbde70122e345fe14d5847c8b3f6d84cab6e6d637a"};
+const pgPairs={field:["signed","field"]};
+const pgNames={signed:"Four matrices",field:"Four bases"};
+const pgRequire = (good,msg) => { if (!good) throw new Error(msg); };
+function pgParseLine(s,sep){
+  const out=[];
+  let quoted=false,word="";
+  for(let j=0;j<s.length;j++){
+    if(s[j]==='"'){
+      if(quoted && s[j+1]==='"'){ word+='"';j++; }
+      else quoted=!quoted;
+    } else if(!quoted && s[j]===sep){ out.push(word.trim());word=""; }
+    else word+=s[j];
+  }
+  pgRequire(!quoted,"Unclosed quote in input file.");
+  out.push(word.trim());return out;
+}
+const pgLines=text=>text.replace(/^\ufeff/,"").trim().split(/\r?\n/).filter(v=>v.trim());
+function pgFloat(s){
+  pgRequire(typeof s==="string"&&s.trim()!==""&&Number.isFinite(Number(s)),"Missing or invalid measurement.");
+  return Number(s);
+}
+function pgNs(s){
+  pgRequire(/^\d+$/.test(s),"Invalid monotonic timestamp.");
+  return BigInt(s);
+}
+function pgTime(date,clock,order){
+  const a=date.match(/^(\d{1,4})[.\/-](\d{1,2})[.\/-](\d{1,4})$/);
+  const t=clock.match(/^(\d{1,2}):(\d\d):(\d\d)(?:[.,](\d{1,6}))?\s*(AM|PM)?$/i);
+  pgRequire(a&&t,"Unrecognized date or time. Use the original English HWiNFO CSV.");
+  let y,m,d;
+  if(a[1].length===4){y=+a[1];m=+a[2];d=+a[3];}
+  else{y=+a[3];if(y<100)y+=2000;m=+(order==="mdy"?a[1]:a[2]);d=+(order==="mdy"?a[2]:a[1]);}
+  let h=+t[1];
+  if(t[5]){pgRequire(h>0&&h<=12,"Invalid AM/PM time.");h=h%12+(t[5].toUpperCase()==="PM"?12:0);}
+  const value=Date.UTC(y,m-1,d,h,+t[2],+t[3],0);
+  const z=new Date(value);
+  pgRequire(z.getUTCFullYear()===y&&z.getUTCMonth()===m-1&&z.getUTCDate()===d&&h<24&&+t[2]<60&&+t[3]<60,
+            "Check the log date order and local time.");
+  // Interpret both files as wall-clock fields from the same computer.
+  return value+Number("0."+(t[4]||"0"))*1000;
+}
+function pgSensor(csv,order){
+  const lines=pgLines(csv);
+  pgRequire(lines.length>3,"Sensor log is empty or too short.");
+  const sep=[",",";","\t"].sort((a,b)=>lines[0].split(b).length-lines[0].split(a).length)[0];
+  const names=pgParseLine(lines[0],sep);
+  const indices=names.map((v,i)=>/^CPU Package Power\s*\[W\]$/i.test(v)?i:-1).filter(i=>i>=0);
+  const a=names.findIndex(v=>v.toLowerCase()==="date"),b=names.findIndex(v=>v.toLowerCase()==="time");
+  pgRequire(indices.length===1&&a>=0&&b>=0,"Need Date, Time and one CPU Package Power [W] column in the English log.");
+  const times=[],watts=[];let done=false;
+  const throttle=names.map((name,i)=>/thermal throttling/i.test(name)?i:-1).filter(i=>i>=0);
+  const flags=[];
+  const parseYes=v=>/^(yes|true|1)$/i.test(v||"");
+  for(const line of lines.slice(1)){
+    const row=pgParseLine(line,sep);
+    if(row[a]===names[a]&&row[b]===names[b]){done=true;continue;}
+    if(done){pgRequire(!/^\d/.test(row[a]||""),"Use a single contiguous HWiNFO session.");continue;}
+    const t=pgTime(row[a]||"",row[b]||"",order);
+    const w=pgFloat((row[indices[0]]||"").replace(",","."));
+    pgRequire(w>=0&&w<100000&&(!times.length||t>times[times.length-1]),"Invalid watts, duplicate time, or backward clock.");
+    times.push(t);watts.push(w);flags.push(throttle.some(i=>parseYes(row[i])));
+  }
+  return (s,e,pad)=>{
+    pgRequire(times[0]<=s-pad&&times[times.length-1]>=e+pad,"Sensor log does not cover every test phase. Check date order and logging boundaries.");
+    let estimate=0,lo=0,hi=0,maxInterval=0,n=0;
+    for(let i=1;i<times.length;i++){
+      const a=times[i-1],b=times[i];
+      if(b<=s-pad)continue;if(a>=e+pad)break;
+      const dt=b-a;
+      pgRequire(!flags[i],"Thermal throttling was reported during a measured window. Let the machine cool and try again.");
+      pgRequire(dt<=500,"Sensor gap exceeds 500 ms. Set HWiNFO polling and logging to 100 ms.");
+      maxInterval=Math.max(maxInterval,dt);
+      hi+=watts[i]*dt/1000;
+      if(a>=s+pad&&b<=e-pad){lo+=watts[i]*dt/1000;n++;}
+      estimate+=watts[i]*Math.max(0,Math.min(e,b)-Math.max(s,a))/1000;
+    }
+    pgRequire(estimate>0&&n>=3,"A phase has fewer than three fully contained samples or no observed power. Use E mode and 100 ms logging.");
+    return {estimate,lo,hi,maxInterval};
+  };
+}
+function pgPanel(text,external=null,pad=100){
+  const lines=pgLines(text);
+  if(lines.length!==97)return pgRead(text,external,pad,null);
+  const header=lines[0];
+  const one=pgRead(lines.slice(0,49).join("\n"),null,0,"single");
+  const many=pgRead([header,...lines.slice(49)].join("\n"),external,pad,"long");
+  pgRequire(one.rep===1&&many.rep>1&&!one.direct&&!many.direct,"Expected two external logging passes.");
+  const fields=header.split(",");
+  const get=(line,k)=>line.split(",")[fields.indexOf(k)];
+  for(let j=1;j<=48;j++){
+    pgRequire(get(lines[j],"output_sha256")===get(lines[j+48],"output_sha256"),"Outputs changed across passes.");
+  }
+  pgRequire(pgNs(get(lines[48],"end2_ns"))<pgNs(get(lines[49],"start0_ns")),"The two runs are out of order.");
+  many.timing=one;
+  return many;
+}
+function pgRead(text,external,pad,kind){
+  const lines=pgLines(text);
+  pgRequire(lines.length===5||lines.length===49,"Select a complete runs.csv with two or 24 prompt pairs.");
+  const fields=lines[0].split(",");
+  const protocol=["version","mode","pair","request","slot","model","sha256","bytes","threads","inputs","generated","repeats","domain","range_uj","max_watts"];
+  for(let k=0;k<3;k++)protocol.push("start"+k+"_ns","e"+k+"_uj","end"+k+"_ns","epoch"+k+"_ms","local"+k);
+  protocol.push("prefill_uj","cached_uj","output_sha256","logical_cpu_ids");
+  pgRequire(lines[0]===protocol.join(","),"Select the original Field Meter runs.csv file.");
+  const rows=lines.slice(1).map(v=>{
+    const a=v.split(",");
+    pgRequire(a.length===fields.length&&new Set(fields).size===fields.length,"Unexpected result columns.");
+    return Object.fromEntries(fields.map((k,i)=>[k,a[i]]));
+  });
+  const ref=rows[0],small=rows.length===4,labels=pgPairs[ref.pair];
+  pgRequire(Object.hasOwn(pgPairs,ref.pair)&&ref.version==="field-1","Choose runs.csv from Field Meter 1.");
+  const rep=pgFloat(ref.repeats),direct=ref.domain!=="absent";
+  pgRequire(Number.isInteger(rep)&&rep>0&&rep<=16,"Invalid phase repeat count.");
+  pgRequire(!direct||!external,"A direct counter is already recorded. Remove the external sensor file.");
+  pgRequire(!external||(Number.isFinite(pad)&&pad>=0&&pad<=1000),"Choose a timing allowance from 0 to 1000 ms.");
+  const data=Object.fromEntries(labels.map(k=>[k,[]])),order=[1,0,1,1,0,1,0,0,1,0,0,1];
+  let last=-1n,originNs,originUTC,localBase,maximumGap=0;
+  for(let i=0;i<rows.length;++i){
+    const r=rows[i],j=i>>1;
+    for(const k of ["version","mode","pair","bytes","threads","inputs","generated","repeats","domain","range_uj","max_watts","logical_cpu_ids"])
+      pgRequire(r[k]===ref[k],"Settings change inside the panel.");
+    pgRequire(r.mode===(kind||(small?"check":"panel"))&&+r.request===j&&+r.slot===i%2&&r.model===labels[order[j>>1]^(j%2)^(i%2)],"Prompt pair or run order mismatch.");
+    pgRequire(+r.threads===4&&+r.inputs===64&&+r.generated===32&&r.sha256===pgHashes[r.model]&&/^[0-9a-f]{64}$/.test(r.output_sha256)
+       &&+r.bytes===205805888,"Model digest or inference settings differ from the protocol.");
+    const s=[],e=[],raw=[],stamp=[];
+    for(let k=0;k<3;k++){
+      const from=pgNs(r["start"+k+"_ns"]),to=pgNs(r["end"+k+"_ns"]);
+      pgRequire(from>last&&to>=from,"Check timestamps and row order.");
+      if(originNs===undefined)originNs=from;
+      last=to;s.push(Number(from-originNs));e.push(Number(to-originNs));
+      raw.push(pgFloat(r["e"+k+"_uj"]));
+      if(external){
+        const ts=pgTime(...r["local"+k].split("T"),"ymd"),utc=pgFloat(r["epoch"+k+"_ms"]);
+        if(originUTC===undefined){originUTC=utc;localBase=ts;}
+        pgRequire(Math.abs(utc-originUTC-e[k]/1e6)<25&&Math.abs(ts-localBase-(utc-originUTC))<2,"Clock jump or time-zone change during the test.");
+        stamp.push(ts);
+      }
+    }
+    if(external)pgRequire(stamp[1]>stamp[0]&&stamp[2]>stamp[1],"Phase timestamps are too close.");
+    const pre=(s[1]-e[0])/1e9,dec=(s[2]-e[1])/1e9,total=(s[2]-e[0])/1e9;
+    const item={pre:pre/rep,dec:dec/rep,total:total/rep};
+    if(direct){
+      const limit=pgFloat(r.range_uj),watts=pgFloat(r.max_watts);
+      const cores=r.logical_cpu_ids.split("+");
+      pgRequire(/^package-\d+$/.test(r.domain)&&new Set(cores).size===4&&cores.length===4&&cores.every(v=>/^\d+$/.test(v))
+          &&limit>0&&Number.isSafeInteger(limit)&&watts>0&&watts<100000,"The CPU package or wrap settings are missing.");
+      const deltas=[];
+      for(let k=0;k<2;k++){
+        const cap=watts*(e[k+1]-s[k])/1000;
+        const d=raw[k+1]-raw[k],delta=d<0?d+limit:d;
+        pgRequire(raw.every(v=>Number.isSafeInteger(v)&&v>=0&&v<=limit)&&delta>0&&delta<=cap&&cap<limit/2&&
+          delta===pgFloat(k?r.cached_uj:r.prefill_uj),"Bad counter delta or ambiguous wrap.");
+        deltas.push(delta/1e6/rep);
+      }
+      item.input=deltas[0];item.decode=deltas[1];item.j=(item.input+item.decode)/32;
+    }else{
+      pgRequire(r.max_watts==="0"&&r.logical_cpu_ids===""&&raw.every(v=>v===-1)&&r.prefill_uj==="-1"&&r.cached_uj==="-1"&&r.range_uj==="0","Ambiguous missing meter data.");
+      if(external){
+        const [a,b,c]=[[0,1],[1,2],[0,2]].map(([l,u])=>external(stamp[l],stamp[u],pad));
+        maximumGap=Math.max(maximumGap,c.maxInterval);
+        item.input=a.estimate/rep;item.decode=b.estimate/rep;item.j=c.estimate/32/rep;
+        item.lo=c.lo/32/rep;item.hi=c.hi/32/rep;
+      }
+    }
+    data[r.model].push(item);
+  }
+  return {pair:ref.pair,labels,data,domain:ref.domain,small,rep,direct,external:!!external,pad,maximumGap};
+}
+function pgSummarize(p){
+  const [A,B]=p.labels.map(k=>p.data[k]),n=A.length,power=p.direct||p.external;
+  const sample=(a,ix)=>{
+    let pre=0,dec=0,total=0,input=0,decode=0,j=0,low=0,high=0;const d=[];
+    for(const i of ix){
+      const v=a[i];pre+=v.pre;dec+=v.dec;total+=v.total;d.push(v.total);
+      if(power){input+=v.input;decode+=v.decode;j+=v.j;}
+      if(p.external){low+=v.lo;high+=v.hi;}
+    }
+    const z={prefill:pre/n*1000,cached:31*n/dec,throughput:32*n/total};
+    if(p.rep===1)z.p95=pgQuantile(d.sort((a,b)=>a-b),.95)*1000;
+    if(power)Object.assign(z,{input:input/n,decode:decode/n,decodeToken:decode/n/31,allJ:j/n});
+    if(p.external)Object.assign(z,{lower:low/n,upper:high/n});
+    return z;
+  };
+  const ix=Array.from({length:n},(_,i)=>i);
+  const a=sample(A,ix),b=sample(B,ix);
+  const keys=Object.keys(a).filter(k=>!["lower","upper"].includes(k));
+  const ratio=Object.fromEntries(keys.map(k=>[k,b[k]/a[k]]));
+  if(p.small)return {a,b,keys,ratio};
+  // Preserve the two consecutive prompts with opposing orders as a single unit.
+  let seed=149041;
+  function random(){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  }
+  const boot=Object.fromEntries(keys.map(k=>[k,[]]));
+  for(let j=0;j<20000;j++){
+    const ids=[];for(let u=0;u<n;u+=2){const m=2*Math.floor(random()*(n/2));ids.push(m,m+1);}
+    const x=sample(A,ids),y=sample(B,ids);
+    for(const k of keys)boot[k].push(y[k]/x[k]);
+  }
+  const ci={};
+  for(const k of keys){const v=boot[k].sort((x,y)=>x-y);ci[k]=[pgQuantile(v,.025),pgQuantile(v,.975)];}
+  if(p.timing){
+    const z=pgSummarize(p.timing);
+    for(const key of z.keys){
+      if(!keys.includes(key))keys.push(key);
+      a[key]=z.a[key];b[key]=z.b[key];ratio[key]=z.ratio[key];ci[key]=z.ci[key];
+    }
+    keys.sort((u,v)=>Number(u==="p95")-Number(v==="p95"));
+  }
+  return {a,b,keys,ratio,ci};
+}
+function pgQuantile(x,t){
+  const rank=(x.length-1)*t,i=Math.floor(rank),f=rank-i;
+  return (1-f)*x[i]+f*x[Math.min(x.length-1,i+1)];
+}
+
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names={prefill:"Prefill, ms",cached:"Cached tokens/s",throughput:"All tokens/s",p95:"Total p95, ms",input:"Prefill J/request",decode:"Cached J/request",decodeToken:"J/cached token",allJ:"Total J/generated token"};
+function statusText(message,warning){
+  $("status").textContent=message;
+  $("status").className=warning?"warn":"";
+}
+function reset(){
+  $("out").replaceChildren();statusText("",false);
+  $("externalBox").hidden=!$("power").files.length;
+}
+function add(place,tag,txt,cls){
+  const el=document.createElement(tag);el.textContent=txt??"";
+  if(cls)el.className=cls;
+  place.appendChild(el);return el;
+}
+function show(p){
+  const d=pgSummarize(p),here=$("out");
+  const signal=p.direct?"Direct package counter":p.external?"External power estimate":"Timing only";
+  add(here,"h2",signal);
+  add(here,"p",(p.small?2:24)+" pairs · 4 threads · "+(p.timing?"ordinary timing + "+p.rep+" phase repeats":p.rep+" execution"+(p.rep===1?"":"s")+" per phase")+" · batch one","caption space");
+  const box=add(here,"div","","scroll"),table=add(box,"table");
+  const head=table.createTHead().insertRow();
+  for(const label of ["Metric",...p.labels.map(k=>pgNames[k]),"Ratio",...(d.ci?["95% interval"]:[])]){
+    add(head,"th",label).scope="col";
+  }
+  const body=table.createTBody();
+  const fmt=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:5});
+  for(const k of d.keys){
+    const row=body.insertRow();add(row,"th",names[k]).scope="row";
+    for(const value of [d.a[k],d.b[k],d.ratio[k]])add(row,"td",fmt(value));
+    if(d.ci)add(row,"td",d.ci[k].map(fmt).join("–"));
+  }
+  const msg=[];
+  if(p.timing&&!p.external)msg.push("For a power estimate, also select the HWiNFO log.");
+  if(p.small&&p.rep===1){
+    const sec=32/d.a.throughput+32/d.b.throughput;
+    add(here,"p","At this pace, a complete E run would take about "+Math.ceil(219*sec/60)+" minutes, plus setup. No separate timing run is needed.","caption space");
+  }
+  if(p.small)msg.push("Two-pair equipment check only. No performance or energy conclusion.");
+  if(!p.direct&&!p.external)msg.push("There is no power reading in these files. Joules are unknown.");
+  if(p.timing)msg.push("Request timing comes from the first pass. The second pass provides the longer power windows.");
+  else if(p.rep>1)msg.push("Repeated phases support a throughput check. Request latency needs a separate one-repeat run.");
+  if(p.external){
+    const pct=(d.ratio.allJ-1)*100;
+    add(here,"h3","CPU package estimate only");
+    add(here,"p","The four-basis model used an estimated "+Math.abs(pct).toFixed(2)+"% "+(pct<0?"less":pct>0?"more":"difference in")+" energy per generated token on this panel. This estimate excludes power outside the CPU package.");
+    msg.push("Conditional HWiNFO estimate. It cannot pass the direct-meter decision.");
+    add(here,"h3","Uncertainty from partially observed intervals");
+    const max=fmt(p.maximumGap);
+    add(here,"p","The largest observed sample interval was "+max+" ms. Using "+p.pad+" ms of timing allowance on either side, the conditional intervals for total J/generated token are below.");
+    const list=add(here,"ul");
+    for(const [j,m] of [d.a,d.b].entries())add(list,"li",pgNames[p.labels[j]]+" ranges from "+fmt(m.lower)+" to "+fmt(m.upper)+" J/token.");
+    if(d.a.lower>0)add(here,"p","The candidate-to-reference ratio can range from "+fmt(d.b.lower/d.a.upper)+" to "+fmt(d.b.upper/d.a.lower)+" under the interval assumptions.");
+    add(here,"p","The bootstrap and sensor ranges answer different questions. See the notes below for the assumptions.","caption space");
+  }
+  if(p.direct&&!p.small&&p.rep===1){
+    const energy=d.ci.allJ[1]<.95,latency=d.ratio.p95<=1.05;
+    msg.push((energy?"Passed":"Missed")+" the 5% energy screen. "+(latency?"Passed":"Missed")+" the p95 screen. Quality requires separate verification.");
+  }else if(p.direct&&!p.small)msg.push("Package energy captured for repeated phases. No joint decision.");
+  statusText(msg.join(" "),!p.direct||p.small||p.rep!==1||d.ci.allJ[1]>=.95||d.ratio.p95>1.05);
+  add(here,"p","Each ratio divides "+pgNames[p.labels[1]]+" by "+pgNames[p.labels[0]]+". For energy and latency, lower is better. For token rates, higher is better.","caption space");
+}
+async function read(f){
+  pgRequire(f&&f.size>0&&f.size<128*1024*1024,"Select a nonempty CSV under 128 MiB.");
+  const x=new Uint8Array(await f.arrayBuffer());
+  const enc=x[0]===255&&x[1]===254?"utf-16le":x[0]===254&&x[1]===255?"utf-16be":"utf-8";
+  return new TextDecoder(enc).decode(x);
+}
+let pass=0;
+$("go").onclick=async()=>{
+  const id=++pass;reset();statusText("Checking the selected files…",false);
+  try{
+    const log=$("power").files[0],run=$("runs").files[0];pgRequire(run,"Select the runs.csv file created by Field Meter.");
+    const text=await read(run),measure=log?pgSensor(await read(log),$("order").value):null;
+    if(id===pass)show(pgPanel(text,measure,pgFloat($("pad").value)));
+  }catch(e){
+    if(id===pass){$("out").replaceChildren();statusText(e.message,true);}
+  }
+};
+for(const key of ["runs","power","order","pad"])$(key).onchange=()=>{pass++;reset();};
+$("clear").onclick=()=>{pass++;$("runs").value="";$("power").value="";$("pad").value="100";reset();};
+</script>
+</body></html>
