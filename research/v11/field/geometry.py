@@ -25,6 +25,17 @@ def check():
            for a in V for b in range(4) for c in range(2)}
     six={r for r in words if r.bit_count()==6}
     assert Counter(r.bit_count() for r in words)=={0:1,6:48,8:30,10:48,16:1}
+    # Check the coordinate identification with C_{16,7,1} in section 3.2
+    # and Tables 1 and 2 of Harada and Suda, arXiv:1504.03502v3.
+    extra=[mask(i-1 for i in row) for row in
+           [(1,8,12,14,15,16),(1,4,5,7,9,10)]]
+    perm=[0,1,4,5,6,7,2,3,9,8,13,12,15,14,11,10]
+    assert sorted(perm)==list(V)
+    assert all(perm[i^j]==perm[i]^perm[j] for i in V for j in V)
+    affine={mask(i for i in V if parity(a&i)^b) for a in V for b in range(2)}
+    published={x^e for x in affine for e in [0,*extra,extra[0]^extra[1]]}
+    assert {mask(perm[i] for i in V if (x>>i)&1) for x in published}==words
+    print('Exact coordinate equivalence with the Harada-Suda [16,7,6] code')
     # Every sign restriction on a six-set has exactly two extensions,
     # differing by the indicator of the complement.
     for r in six:

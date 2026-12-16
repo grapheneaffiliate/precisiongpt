@@ -109,6 +109,16 @@ For nonempty $S$, fix one point of $S$ and average all six-point supports avoidi
 
 Undoing the normalization proves $\lVert d\rVert_1\le4M_{\mathcal B}(d)$. The ceiling in step 1 proves equality in the minimax problem. **QED.**
 
+## The underlying binary code is known
+
+The 16-point code in step 3 is equivalent to $C_{16,7,1}$ of [Harada and Suda, Section 3.2, Tables 1 and 2](https://arxiv.org/abs/1504.03502v3). Their two additional generators have supports $\{1,8,12,14,15,16\}$ and $\{1,4,5,7,9,10\}$ in one-based indexing. Keep the first-order Reed–Muller subcode. Map each of their successive positions to our zero-based indices in the order
+
+~~~text
+0  1  4  5  6  7  2  3  9  8  13  12  15  14  11  10
+~~~
+
+Here the two low bits encode $u$ and the next two encode $v$. The checker compares the full sets of 128 words after this permutation. The ordinary binary covering radius of that 16-point code concerns equally weighted Hamming errors. The theorem here concerns arbitrary real differences on 32 points and optimization over the specified class of four modulations. We claim no priority for the underlying code.
+
 ## Independent checks
 
 The [short checker](geometry.py) verifies the restriction counts, averaging identities, covers of all 20 lines and 840 four-point sets with no collinear triple, and all 65,536 partitions. The [earlier integer proof](cover.py) checks 1,413 primal and dual witnesses from [cover.json](cover.json). Neither program is needed for the argument above. Independent verification and the question of publication priority remain open.
