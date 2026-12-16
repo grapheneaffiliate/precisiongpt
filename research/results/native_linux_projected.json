@@ -1,0 +1,16 @@
+{
+  "version": "linux",
+  "model": "projected",
+  "executable_sha256": "a028a462cb8030b6343813ab8f0c5b27cf9e4dde552a70861ec5c9a94d346772",
+  "weights_sha256": "ed92fd72b9d101df91667bd22bbdbec4c752528b7d349346b24f851e2f120d98",
+  "tokens_sha256": "26d5410b9b4220bee935a1264c7d92228cf852e79bb88a37a27e3721c01dd785",
+  "text_cases": 415,
+  "text_mismatches": 0,
+  "n": 30,
+  "argmax_agree": 29,
+  "mean_kl": 0.0022204031275299863,
+  "max_kl": 0.009885640676463907,
+  "median_kl": 0.0016314326879560467,
+  "logits_sha256": "c00dcdd43792406d959384262245480c7318952de408ca5c8cb917a9466bc659",
+  "test": "24 validation windows at offset 1504 and six edge prompts. Final position with KV cache when possible. Python to native KL in nats."
+}

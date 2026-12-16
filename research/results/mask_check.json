@@ -1,0 +1,26 @@
+{
+  "walsh": {
+    "changes": 24,
+    "categories": 32,
+    "gradient_each": "-1/1024",
+    "lower_per_flip": "173/84992",
+    "states": 16777216,
+    "suboptimal": 16777215,
+    "exact_conclusion": "Empty mask is uniquely optimal by the rational moment inequality.",
+    "numerical_search": {
+      "evaluated": 1,
+      "pruned": 16777215,
+      "min_eigenvalue": 0.0028215542532629644
+    }
+  },
+  "random": {
+    "refined_evaluated": 4075,
+    "refined_pruned": 38891,
+    "tables": 210,
+    "all_masks": 42966,
+    "pruned": 38869,
+    "evaluated": 4097,
+    "early_limits": 133,
+    "max_roundoff_bound_excess": 8.881784197001252e-16
+  }
+}

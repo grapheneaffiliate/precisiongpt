@@ -1,0 +1,23 @@
+{
+  "n": 64,
+  "vocab": 50257,
+  "changes": 24,
+  "channels_per_change": 32,
+  "exponent": 39,
+  "file_sha256": "3a452d1060abb36e989016d0dc285a7617e95559b278685d3a67282b9d1a0fa1",
+  "bytes": 100103132,
+  "observed_sha256": "c25614df72f1bef6965db764cfea6114b62ec7698330f57a05353e2e855a66fd",
+  "anchor": 9.049544424204953e-05,
+  "winning_mask": 459204,
+  "winner": 7.750651006717063e-05,
+  "windows": [
+    1844,
+    1679,
+    3582,
+    3664,
+    962,
+    1415,
+    2314,
+    2904
+  ]
+}

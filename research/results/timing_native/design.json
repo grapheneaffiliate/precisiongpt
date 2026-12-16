@@ -1,0 +1,237 @@
+{
+  "seed": 241216,
+  "labels": [
+    "projected",
+    "swap",
+    "coord",
+    "matched",
+    "historical",
+    "compact"
+  ],
+  "warmups": 3,
+  "inputs": 64,
+  "outputs": 32,
+  "cached_steps": 31,
+  "batch": 1,
+  "requests": 24,
+  "cmd": "python measure_native.py",
+  "host": {
+    "os": "Linux 6.18.64",
+    "arch": "x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "allowed": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "quota": "400000 100000",
+    "python": "3.12.14",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.5.5",
+    "omp_wait_policy": "PASSIVE",
+    "threads": 4,
+    "clock": "std::chrono::steady_clock, displayed to 0.001 ms and 0.001 tokens/s"
+  },
+  "freeze_sha256": "abc153414826e515ddf86c10dfbb9eb30f238dcea1aa38cb2fb733e3d2eff3be",
+  "order": [
+    [
+      "compact",
+      "matched",
+      "projected",
+      "coord",
+      "swap",
+      "historical"
+    ],
+    [
+      "coord",
+      "historical",
+      "swap",
+      "matched",
+      "compact",
+      "projected"
+    ],
+    [
+      "matched",
+      "projected",
+      "compact",
+      "historical",
+      "coord",
+      "swap"
+    ],
+    [
+      "historical",
+      "swap",
+      "coord",
+      "projected",
+      "matched",
+      "compact"
+    ],
+    [
+      "projected",
+      "compact",
+      "matched",
+      "swap",
+      "historical",
+      "coord"
+    ],
+    [
+      "swap",
+      "coord",
+      "historical",
+      "compact",
+      "projected",
+      "matched"
+    ],
+    [
+      "coord",
+      "matched",
+      "historical",
+      "projected",
+      "compact",
+      "swap"
+    ],
+    [
+      "historical",
+      "projected",
+      "compact",
+      "swap",
+      "matched",
+      "coord"
+    ],
+    [
+      "swap",
+      "compact",
+      "coord",
+      "matched",
+      "historical",
+      "projected"
+    ],
+    [
+      "compact",
+      "swap",
+      "matched",
+      "coord",
+      "projected",
+      "historical"
+    ],
+    [
+      "projected",
+      "historical",
+      "swap",
+      "compact",
+      "coord",
+      "matched"
+    ],
+    [
+      "matched",
+      "coord",
+      "projected",
+      "historical",
+      "swap",
+      "compact"
+    ],
+    [
+      "coord",
+      "matched",
+      "projected",
+      "swap",
+      "historical",
+      "compact"
+    ],
+    [
+      "matched",
+      "projected",
+      "compact",
+      "historical",
+      "coord",
+      "swap"
+    ],
+    [
+      "projected",
+      "compact",
+      "swap",
+      "coord",
+      "matched",
+      "historical"
+    ],
+    [
+      "swap",
+      "historical",
+      "coord",
+      "projected",
+      "compact",
+      "matched"
+    ],
+    [
+      "compact",
+      "swap",
+      "historical",
+      "matched",
+      "projected",
+      "coord"
+    ],
+    [
+      "historical",
+      "coord",
+      "matched",
+      "compact",
+      "swap",
+      "projected"
+    ],
+    [
+      "historical",
+      "matched",
+      "compact",
+      "projected",
+      "coord",
+      "swap"
+    ],
+    [
+      "compact",
+      "swap",
+      "coord",
+      "matched",
+      "projected",
+      "historical"
+    ],
+    [
+      "projected",
+      "compact",
+      "matched",
+      "historical",
+      "swap",
+      "coord"
+    ],
+    [
+      "matched",
+      "coord",
+      "swap",
+      "compact",
+      "historical",
+      "projected"
+    ],
+    [
+      "swap",
+      "projected",
+      "historical",
+      "coord",
+      "compact",
+      "matched"
+    ],
+    [
+      "coord",
+      "historical",
+      "projected",
+      "swap",
+      "matched",
+      "compact"
+    ]
+  ],
+  "energy": null,
+  "exe_sha256": "a028a462cb8030b6343813ab8f0c5b27cf9e4dde552a70861ec5c9a94d346772",
+  "tokenizer_sha256": "26d5410b9b4220bee935a1264c7d92228cf852e79bb88a37a27e3721c01dd785",
+  "scope": "AVX2 CLI, first request after loading each model, fresh process. Timer excludes process launch, model loading and tokenization. Derived from displayed CLI times and throughput."
+}

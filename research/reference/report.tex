@@ -1,0 +1,280 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.93in,right=0.93in,top=0.95in,bottom=0.92in,headheight=16pt,headsep=19pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,graphicx,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{172D42}
+\definecolor{ocean}{HTML}{00766C}
+\definecolor{mist}{HTML}{EAF5F2}
+\definecolor{slate}{HTML}{4E6272}
+\definecolor{burnt}{HTML}{9E421D}
+\usepackage[colorlinks,urlcolor=ocean,linkcolor=ocean,pdftitle={When to round a low-rank correction},pdfauthor={PrecisionGPT research notes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ocean} MIXED PRECISION \quad\textcolor{slate}{/}\quad CPU INFERENCE}
+\fancyhead[R]{\sffamily\small\color{slate}Experiments and proofs}
+\fancyfoot[L]{\sffamily\small\color{slate}PrecisionGPT research notes \quad\textperiodcentered\quad 16 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{ocean}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\topic}[3]{\newpage\pdfbookmark[1]{#2}{s#1}{\color{ocean}\sffamily\bfseries\small #1\quad #3\par}\vspace{3pt}{\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{ocean}\sffamily\large\bfseries #1\par}\nobreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ocean}#1}}
+\newcommand{\note}[1]{\par{\small\color{slate}\sffamily #1\par}}
+\newcommand{\panel}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\medskip}
+
+\begin{document}\color{ink}\raggedbottom
+
+\pdfbookmark[1]{Results in brief}{front}
+{\sffamily\bfseries\small\color{ocean} PRECISIONGPT \quad / \quad RESEARCH NOTE \quad 01\par}
+\vspace{10pt}
+{\fontsize{29}{32}\selectfont\bfseries When to round a low-rank correction\par}
+{\large\itshape A byte-constrained GPT-2 implementation and a certificate for choosing where to round\par}
+\vspace{6pt}
+
+A common way to compress a language model is to store a low-precision matrix and a small correction. Two implementations can agree on every real-valued weight and still disagree on the next word. The difference appears when the matrix kernel rounds its input. We move a learned subspace out of that rounding step, while keeping one vocabulary table for both embedding and output.
+\panel{\key{The controlled experiment}\par
+With exactly 92,422,912 serialized bytes in both versions, moving the correction before activation rounding reduced mean teacher KL from $0.34745$ to $0.01021$ nats per position. Almost all of the change in logits on a fixed-state check was explained by the difference in operand rounding.}
+\sub{What a competitive comparison found}
+A tuned alternative protects twelve individual coordinates. Under the same byte cap, eight learned directions gave \textbf{9.24\% lower mean KL} than this control on 8,192 held-out positions. The paired 95\% interval was 7.21--11.27\%. On 1,024 last-word tasks the two models got 306 and 309 right, respectively. The control also had slightly better perplexity. Closeness to the teacher is the supported improvement.
+
+\sub{What we can prove}
+For a separate frozen output layer, 24 binary choices give $2^{24}$ possible schedules. A quadratic lower bound and three final interval comparisons certify the unique best schedule on 64 positions. The floating search scored four schedules including its reference. Constructing the bound and checking the certificate take additional work. A second panel reversed the gain, so the shipped model uses the simpler all-before rule.
+
+\sub{How to read the results}
+The first part derives the continuous identity and turns actual packed sizes into a discrete optimizer. The second part gives the rounding algorithm, proof and independent checks. The last part reports quality, transfer and timing, including the negative findings.
+\note{Research prototype for offline completion. This server had no usable CPU package energy counter. An energy advantage, a throughput record and priority over prior work remain unestablished.}
+
+\topic{02}{A common log-partition identity}{CONTINUOUS MODEL}
+For positive probabilities $q$ and a real vector $z$, the Gibbs variational identity is
+\[
+\boxed{\quad\Phi_q(z)=\ln\mathbb E_q e^z
+   =\max_{r\in\Delta}\{\langle r,z\rangle-D_{\rm KL}(r\Vert q)\}.\quad}
+\]
+Here $\Delta$ is the probability simplex. The gap at any $r$ is its KL to the distribution proportional to $q_j e^{z_j}$. This proves the identity. A two-point law will yield the finite-rate formula below. A vocabulary-sized law will yield the scheduling test on page 5.
+
+\sub{Continuous precision as a binary problem}
+Take $p_i=d_i/\sum_jd_j$ for positive coded counts and $q_i=s_i/\sum_js_j$ for positive sensitivities. Assume distortion $s_i/(2^{b_i}-1)^\gamma$, $\gamma>0$. A single uniform precision meeting the positive budget $\epsilon$ has
+\[
+B=\log_2[1+(\textstyle\sum_i s_i/\epsilon)^{1/\gamma}],\qquad K=1-2^{-B}.
+\]
+Let $r_i$ be the share of the budget spent on unit $i$. Then $(b_i-B)\ln2=\Phi_{(1-K,K)}(0,\ln(q_i/r_i)/\gamma)$. Define $m=\sum_i p_i u_i$ and $p_i^u=p_i u_i/m$. With both divergences below in \emph{bits}, the optimal saving per eligible weight is
+\[
+\boxed{G(B)=\min_{0<u_i<1}\left[
+ \sum_i p_i\,{\rm kl}_2(u_i\Vert K)+\frac{m}{\gamma}D_{{\rm KL},2}(p^u\Vert q)\right].}
+\]
+To see this, negate the binary Gibbs formula and maximize savings over $r$. For any fixed $u$, the only $r$ term is proportional to $\sum_i p_i u_i\ln r_i$, maximized by $r=p^u$. This gives an upper bound. At the unique optimal budget split the binary tilt is $u_i=1-2^{-b_i}$ and stationarity in $r$ gives $r_i=p_i u_i/m$. These choices attain equality. Recover $b_i^*=-\log_2(1-u_i^*)$.
+
+\sub{What follows}
+Choosing $u_i=K$ bounds $G\le K D_{{\rm KL},2}(p\Vert q)/\gamma$. As $B$ grows, the optimum has $r_i\to p_i$ and the high-rate gain tends to $D_{{\rm KL},2}(p\Vert q)/\gamma$. The gain is zero exactly when $p=q$ at finite positive $B$. Fixed densities and a separable distortion curve are hypotheses. Neither is needed for the packed search.
+\note{The companion mathematical reference derives the cubic optimum, diminishing returns for continuous splits, fixed-price certificates, and counterexamples for discrete choices.}
+
+\topic{03}{The byte cap changes the problem}{DISCRETE ALLOCATION}
+A layer's density is the number of nonzero entries divided by its actual number of entries. A rank, a count of coded coefficients and a hardware byte count are three different quantities. At fixed density, writing $s_i=a_i^2$ and $\gamma=2$, the Lagrangian for the continuous total rate gives
+\[
+x_i^3+a_i x_i^2=\frac{d_i a_i}{2\lambda},\qquad
+x_i=\sqrt{\epsilon_i},\quad \sum_i x_i^2=\epsilon,\quad
+b_i^*=\log_2(1+a_i/x_i).
+\]
+Here $\lambda$ absorbs the factor $\ln2$ from differentiating base-two logs. Each positive root decreases with the price. There is a unique clearing price for positive masses and finite positive budget. Zero-sensitivity units have zero ideal cost. A zero budget with any sensitive unit requires an infinite rate. Optimizing a pruning mask changes the perturbation and may alter both masses.
+
+\sub{What the implementation minimizes}
+For every unit $i$ and supported format $f$, measure a byte cost $c_{if}$ and a single-change forward KL on the calibration windows. Use integer scores $l_{if}$ in units of $10^{-12}$ nats for its mean plus $\beta$ times the standard error, with $\beta\in\{0,0.5,2\}$. This is a tuning rule. It gives no confidence guarantee. With cap $C$ and fixed bytes $c_0$ start from $\mathcal P_0=\{(c_0,0)\}$, then compute
+\[
+\mathcal P_i={\rm Pareto}\{(c+c_{if},l+l_{if}):(c,l)\in\mathcal P_{i-1},\
+ c+c_{if}\le C\}.
+\]
+Keep nondominated cost and loss pairs with a deterministic choice at ties. Any continuation of a discarded pair can be appended to its dominator. Induction proves optimality for this additive ledger. The frontier can be exponential. The program treats the vocabulary as a final lookup into the sorted body frontier.
+
+\sub{Why a single price can miss}
+The 48 projections have six choices each. At a body-only cap of 58,000,000 bytes, the optimum costs 57,950,208 bytes. The exact lower and upper price requirements for its chosen formats conflict. No scalar multiplier can recover it. In 1,260 small cap tests, direct enumeration and the solver agreed every time, including 105 unsupported answers.
+\note{A local output KL begins with $\frac12\Delta w^\top F\Delta w$. Use the actual combined pruning and quantization delta. Layer sums omit the cross terms $\Delta w_i^\top F_{ij}\Delta w_j$ and higher orders. The end-to-end check on page 7 measures how far the ledger misses.}
+
+
+\topic{04}{Moving a correction across rounding}{THE ALGORITHM}
+Write the shared vocabulary matrix as $W=Y+\mathbf 1\mu^\top$ with $\mu$ its mean row. Its common offset adds the same scalar to every output logit and cancels in softmax. Restore it at embedding lookup. Let $Z$ be the dequantized value of the packed matrix for $Y$. For hidden state $h$ and an activation quantizer $Q_a(x)=x+\eta(x)$, consider any rank-$r$ correction $R B^\top$ and write $c=B^\top h$.
+
+\panel{\key{One expression for both execution orders}\vspace{-2pt}
+\[ \widehat\ell_A(h)= Z Q_a(h-Ac)+(R+ZA)c. \]
+Store the combined factor $R+ZA$ once. At $A=0$ the ordinary post-correction rounds the entire state. At a nonzero $A$ it rounds a residual.}
+Expanding and cancelling $ZAc$ proves that the nominal operator is $Z+R B^\top$ for \emph{every} lift $A$. The difference between two orders in real arithmetic is exactly
+\[
+\widehat\ell_A(h)-\widehat\ell_0(h)=Z\{\eta(h-Ac)-\eta(h)\}.
+\]
+This is a prediction we can test with actual kernel operands. It also explains why supporting several weight formats does not force an incompatible activation at each layer boundary.
+
+\sub{Choosing the protected directions}
+Fit $C=\mathbb E[hh^\top]+10^{-4}\operatorname{tr}(\mathbb E[hh^\top])I/d=L L^\top$. Take $V$ to be the top $r$ right singular vectors of $(Y-Z)L$. Set
+\[
+ A=LV,\quad B=L^{-\top}V,\quad R=(Y-Z)A,\quad R+ZA=YA.
+\]
+Then $B^\top A=I$. By truncated SVD, $R B^\top$ minimizes $\|(Y-Z-X)L\|_F$ among rank-at-most-$r$ corrections $X$. This is an activation-weighted linear error guarantee. Rounding and softmax KL still require a test. Reciprocal column rescaling balances the stored factors.
+
+\sub{A single table for two uses}
+For embedding index $i$, recover the row $Z_i+[(YA)_i-Z_i A]B^\top+\mu^\top$. No second dense vocabulary is needed. For the post-order comparison, store $R$ in place of $YA$ and retain both bases, even though the post path could discard $A$. This matches the exact byte bill for the isolation test. Many earlier approaches use low-rank corrections. The question here is where to apply one when both operands are quantized.
+\note{See \texttt{heads.py} for the model and \texttt{reorder.py} for the general transformation of an existing pair of factors. In a packed dot product, floating reduction adds small further errors.}
+
+\topic{05}{A lower bound for every schedule}{AN EXACT INEQUALITY}
+Split the hidden coordinates into $k$ separately rounded blocks. Let $y_i=1$ turn off the lift on block $i$, compensating the stored factor to preserve the nominal matrix. With the same hidden state and $c$ throughout, the logits have the affine form $\ell_0+D y$, where
+\[
+D_i=Z_i[\eta(h_i)-\eta(h_i-A_i c)] .
+\]
+Here $Z_i$ is a column block. This representation requires independent block rounding and fixed incoming activations. Consider a teacher $P$ and reference $Q=\operatorname{softmax}(\ell_0)$. At each position define $C=D-\mathbf 1(Q^\top D)$, reusing $C$ locally for the centered logit changes. The Gibbs formula gives the exact change in forward KL
+\[
+ (Q-P)^\top D y+\ln\mathbb E_Q \exp(Cy).
+\]
+The second term is the gain over the tangent bound. Even a negative gradient for a switch need not make it worth flipping.
+
+\sub{A computable curvature floor}
+For category $j$, define $L_j=\sum_i[-C_{ji}]_+$, with $[x]_+=\max(x,0)$. For $u\ge-L$,
+\[
+e^u\ge 1+u+\frac{u^2}{2+L}.
+\]
+For positive $u$ use Taylor's inequality. At $u=-x\le0$, prove the stronger denominator $2+x$ by multiplying through. The remainder $x-2+(2+x)e^{-x}$ is zero at $0$ and has derivative $1-(1+x)e^{-x}\ge0$. Because $Q^\top C=0$, averaging over classes gives $\mathbb E_Q\exp(Cy)\ge1+y^\top M y$ for
+\[
+ M=C^\top{\rm diag}\left(\frac{Q_j}{2+L_j}\right)C,\qquad U=\sum_{a,b}[M_{ab}]_+ .
+\]
+Now $0\le t=y^\top M y\le U$. Differentiation proves $\ln(1+t)\ge 2t/(2+t)\ge 2t/(2+U)$. Since $y_i^2=y_i$, for the mean loss $F$ across positions we obtain
+\[
+\boxed{F(y)-F(0)\ge y^\top H y,\qquad
+H=\mathbb E_{\rm pos}\!\left[{\rm diag}\big(D^\top(Q-P)\big)+\frac{2M}{2+U}\right].}
+\]
+\note{This is a lower bound in nats valid simultaneously for every binary vector. It does not assume small changes or a positive definite $H$. Negative off-diagonals are allowed.}
+
+\topic{06}{A checkable 24-switch optimum}{SEARCH AND VERIFICATION}
+The separate scheduling experiment uses a Q8\_0 vocabulary and 24 blocks of 32 hidden channels. Eight validation windows contribute eight positions apiece. Fix the FP32 teacher states and the rank-eight factors. The reference uses the lift on all blocks. Its bit mask is zero.
+
+\sub{Pruning without evaluating a softmax}
+Fix $y_i=1$. Order the other indices. For every pair of free switches $j$ before $k$, bound $2H_{jk}y_j y_k$ below by $\min(0,2H_{jk})y_j$. The resulting lower bound on every mask containing $i$ is
+\[
+H_{ii}+\sum_{j\ne i}\min\!\left(0,H_{jj}+2H_{ij}
++\sum_{k\ {\rm after}\ j,\ k\ne i}\min(0,2H_{jk})\right).
+\]
+A positive value eliminates the switch. Removing fixed-zero columns allows the class bounds and the matrix to be recomputed. The floating search removed five columns and then one more. It needed four full schedule scores including the reference. Input generation, matrix construction and the verification below are separate costs.
+
+\sub{The independent arithmetic check}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Stage & Schedules\\\midrule
+All $2^{24}$ masks & 16,777,216\\
+Eliminated by fixing blocks 1, 9, 11, 13 and 15 to zero & 16,252,928\\
+Eliminated by quadratic scores on the remaining 19 bits & 524,285\\
+Finalists compared directly using enclosing intervals & 3\\\bottomrule
+\end{tabular*}
+
+The verifier encloses probabilities and 77,194,752 displacements, allowing an absolute $2^{-38}$ enlargement per dyadic product. It rounds every matrix entry down on a $2^{-52}$ grid. The quadratic stays a lower bound since each $y_i y_j\ge0$. The integer and interval checks prove that the unique minimizer is \textbf{459204}, better than every competitor by more than $1.73\times 10^{-7}$ mean nats. This statement concerns the specified affine table under the arithmetic assumptions in \texttt{PROOF.md}.
+
+\panel{\key{The held-out reversal}\par
+In actual packed arithmetic the winning mask reduced calibration KL from $9.049$ to $7.751$ in units of $10^{-5}$. On 16 different windows it increased KL from $9.674$ to $10.094$ in the same units. Exact optimization on a small panel can overfit. The released Q5\_K head uses all blocks before rounding.}
+
+
+\topic{07}{Held-out GPT-2 results}{QUALITY AT A FIXED CAP}
+GPT-2 small has 124,439,808 parameters and a shared $50{,}257\times768$ table. We fit second moments on 64 WikiText-2 validation windows, score isolated interventions on 16 others, and tune assembled models on 24 more. Forty-eight projections and a menu of 137 table configurations yield 425 calibration rows. We froze the maps and hashes before running this test. The proposed model uses forty Q5\_K and eight Q6\_K projections with a Q5\_K table and eight protected directions.
+
+\sub{Identical test sets, complementary metrics}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & File bytes & Teacher KL & Perplexity & Right / 1,024\\\midrule
+FP32 teacher & 497,768,768 & 0.00000 & 87.94 & 308\\
+Earlier Q4\_0 & 205,805,888 & 0.06753 & 91.91 & 294\\
+Uniform Q4\_K body & 92,426,112 & 0.07967 & 95.81 & 260\\
+Tuned coordinates & 92,353,024 & 0.01125 & 88.76 & 309\\
+\textbf{Protected subspace} & 92,422,912 & 0.01021 & 88.85 & 306\\
+Same-map post swap & 92,422,912 & 0.34745 & 127.57 & 162\\
+Compact subspace & 79,998,080 & 0.02435 & 89.66 & 301\\
+\bottomrule
+\end{tabular*}}
+\note{The Q4\_K control uses a Q8\_0 table. The earlier Q4\_0 uses a FP32 table. The compact version has a separate 80 MB target. File sizes include the model header, scales, padding, factors, embeddings and other tensors. They exclude tokenizer, runtime and working memory.}
+
+\sub{What the paired comparisons say}
+We scored 128 new test windows of 64 positions and 1,024 exact last-word items from LAMBADA. Ratios use means. The percentile intervals resample whole paired windows or tasks 10,000 times. They quantify panel variability at fixed fitted weights. There is no correction for multiple exploratory comparisons.
+
+Against the tuned coordinate control the proposed model had a mean KL ratio of $0.908$ (95\% CI $0.887$ to $0.928$) and a task gap of $-0.293$ (95\% CI $-1.074$ to $0.488$) percentage points. It passed the prespecified one-sided quality gates of an upper KL ratio no greater than one and a lower task gap at least $-2$ points. The paired perplexity ratio was $1.0010$ (95\% CI $0.9981$ to $1.0041$). The evidence supports teacher fidelity within the task tolerance.
+
+\sub{How far the additive model missed}
+The sum of unpenalized isolated calibration KLs for this map was 0.009919 nats. The assembled test KL was 0.010210 nats, 2.93\% higher. This is a practical prediction discrepancy across panels. It combines interactions with sample and position changes. It cannot identify the contribution of Fisher cross terms in isolation.
+\note{WikiText-2 raw was split into disjoint 65-token chunks, with the last token supplying the final target. Reported perplexity uses independent short contexts. It should not be compared directly to long-context leaderboard values.}
+
+\topic{08}{Checking the mechanism and transfer}{ISOLATING THE CAUSE}
+\sub{Does rounding actually explain the discrepancy?}
+For the two 92,422,912-byte GPT-2 implementations, reconstructing all 50,257 embedding rows gave a maximum absolute difference of $4.03\times10^{-7}$ or less. With 128 identical hidden states, the two output distributions differed by only $1.13\times10^{-11}$ nats before operand rounding. With the actual GGML activation rounding, the divergence was $0.35388$ nats.
+
+The observed logit difference had RMS 0.82323. Subtracting the prediction $Z[\eta(h-Ac)-\eta(h)]$ left a relative RMS residual of $7.13\times10^{-6}$, well below the prespecified 2\% tolerance. This isolates a numerical mechanism in these kernels. When activations remain full precision the same effect should largely vanish.
+\sub{A second architecture}
+We froze Qwen3-0.6B's transformer in FP32 and changed only its tied embedding and output table. We fit eight directions on 64 validation chunks, then scored eight positions on each of 64 test chunks. There was no search over the rank or format after seeing results. Table bytes include side factors and exclude the unchanged transformer.
+
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Qwen3 table & Table bytes & Fixed-state KL & Assembled KL\\\midrule
+Plain Q5\_K & 106,962,944 & 0.005027 & 0.006272\\
+Centered Q5\_K & 106,967,104 & 0.007556 & 0.008752\\
+Eight coordinates & 111,861,824 & 0.003042 & 0.004387\\
+\textbf{Eight directions, pre} & 111,894,592 & 0.001688 & 0.003010\\
+Eight directions, post & 111,894,592 & 0.002598 & 0.003883\\
+Plain Q8\_0 & 165,306,368 & 0.000261 & 0.000290\\
+\bottomrule
+\end{tabular*}}
+The mean KL reduction against the same-byte after-rounding implementation was 22.48\% (95\% CI 19.16--25.70\%). The larger Q8\_0 table was more accurate. The transfer comparison tests the tied table intervention only. The GPT-2 allocation has not been validated for the whole Qwen3 model.
+
+\sub{What survived compilation}
+On a tokenizer suite of 415 strings both executables matched the reference. On 30 mixed validation and edge prompts both matched 29 greedy choices. With 63 prompt tokens and one cached step, the 128 final-position KLs averaged 0.00971 for the released Linux model and 0.00975 under Wine. For the Windows build under Wine, the projected-to-coordinate KL ratio was $0.986$ (95\% CI $0.875$ to $1.114$). The interval includes a tie.
+\note{The native C++ runtime and the research implementation use different floating-point reduction paths. The task and all-position figures on page 7 belong to the latter.}
+
+\topic{09}{Throughput and the missing energy test}{CPU MEASUREMENTS}
+The test machine exposed an AMD EPYC 9V74 virtual CPU under Linux with a four-CPU time quota. For each of six frozen models, we used three warmups and the same 24 subsequent prompts, balanced by order. Each request ran on four threads at batch one, with 64 prompt tokens and 32 greedy output tokens. Each model generated its own continuation. Loading and tokenization were outside the stopwatch.
+
+\sub{Linux AVX2 executable}
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Model & First ms & p95 ms & Step ms & Cached/s & Total/s\\\midrule
+Earlier Q4\_0 & 225.0 & 262.9 & 13.89 & 72.0 & 48.8\\
+Uniform Q4\_K body & 147.6 & 194.5 & 8.68 & 115.3 & 76.8\\
+Tuned coordinates & 185.9 & 264.7 & 8.52 & 117.4 & 71.1\\
+\textbf{Protected subspace} & 193.5 & 253.6 & 8.89 & 112.5 & 68.2\\
+Same-map post swap & 184.0 & 238.5 & 8.60 & 116.2 & 71.0\\
+Compact subspace & 166.1 & 217.3 & 8.42 & 118.7 & 74.9\\
+\bottomrule
+\end{tabular*}}
+\note{First is the mean time through selection of output one. The p95 is for that initial phase. Step is the mean latency of the remaining 31 cached steps. Rates divide the total phase tokens by elapsed time. The CLI starts a fresh process for each request and rounds displayed measurements.}
+
+The paired total-throughput ratio versus coordinate protection was $0.959$ (95\% CI $0.863$ to $1.058$). The observed ratios for p95 first-token latency and mean cached latency were 0.958 and 1.044. Both met the provisional tolerance. The data do not establish higher throughput against this control. The uniform Q4\_K body had faster first-token latency and worse KL. The separate Python/GGML process measured 51.1 cached and 39.8 total generated tokens/s for the proposed map. Shared-host timing, especially the p95 of 24 requests, should be interpreted cautiously.
+
+\sub{Why faster execution alone cannot establish joules saved}
+At fixed output count $N$, if $v$ denotes generated tokens per second and $\bar P$ mean power over the same boundary, then
+\[
+j=\frac{E_{\rm prefill}+E_{\rm cached}}N=\frac{\bar P}{v},
+\qquad \frac{j_A}{j_B}=\frac{\bar P_A}{\bar P_B}\frac{v_B}{v_A}.
+\]
+The first phase includes the first output. Report its joules per request and per input token, cached joules per remaining token, and total joules per generated token. A speed gain can be cancelled by increased power.
+
+\panel{\key{Decision rule for a new metered run}\par
+Require a one-sided 95\% upper energy ratio $\le0.95$ against feasible controls, both latency ratios $\le1.05$ and the quality tolerances on page 7. A lower bound above 0.95 falsifies that energy target. A straddling interval is inconclusive. Use a dedicated CPU package, gross counter readings and identical warmup and execution policies.}
+
+
+\topic{10}{Prior work and independent checks}{SCOPE AND REPRODUCTION}
+\sub{Which parts already exist?}
+\textbf{Rates and curvature.}
+The Gibbs variational principle, truncated SVD and Pareto dynamic programming are standard. \href{https://arxiv.org/abs/1911.03852}{HAWQ-V2} uses Hessian information to guide precision. \href{https://arxiv.org/abs/2210.17323}{GPTQ} uses approximate second-order information to quantize large models. \href{https://arxiv.org/abs/2306.04879}{Schaefer et al.} study dependencies between layers. \href{https://arxiv.org/abs/2607.12266}{SaturQ} studies mixed precision under saturation. This study compares its own implementations. It establishes no performance ranking against these papers.
+
+\textbf{Low-rank protection.}
+\href{https://arxiv.org/abs/2402.02446}{LQER}, \href{https://arxiv.org/abs/2410.06040}{QERA} and \href{https://arxiv.org/abs/2412.14363}{ResQ} already study reconstruction or mixed-precision subspaces. \href{https://arxiv.org/abs/2608.02703}{ARCHead} is especially close to the activation-weighted output correction. \href{https://arxiv.org/abs/2609.31291}{Softmax Reparameterization} studies output-head centering. \href{https://arxiv.org/abs/2611.27092}{PLoQ} studies prompt-specific activation protection. A claim to have invented the nominal factorization or the act of isolating an activation subspace would be too broad.
+
+\textbf{Verification.}
+\href{https://arxiv.org/abs/2303.01713}{Wei et al.} derive convex bounds for softmax verification. \href{https://arxiv.org/abs/2506.03974}{Elvira et al.} study branch-and-bound for sparse optimization. Earlier \href{https://arxiv.org/abs/1402.4892}{water-filling results} address submodularity in other allocation settings. The companion reference compares the finite-rate identity with related allocation work.
+\panel{\key{A narrow contribution worth checking}\par
+Use the freedom to move terms between two factors without changing the nominal shared matrix. For independent rounding blocks this creates an affine binary logit problem. A class-specific rational bound, recomputed as switches are fixed, enabled a checkable solution on an actual 24-block table. Historical priority for that combination remains open.}
+\sub{Three ways to audit the claims}
+\textbf{Allocation.} Run \texttt{optimizer.py} on the supplied ledger with the reported cap, fixed bytes 3,640,640, penalty $0.5$ and tail \texttt{wte.weight}. Check the result against the frozen map and build a model using \texttt{build\_model.py}.
+
+\textbf{Proof.} Use \texttt{check\_certificate.py} to repeat the integer part or \texttt{bash certify.sh} from the full proof archive to regenerate the outward intervals. A different table needs a fresh certificate.
+
+\textbf{Evidence.} Run \texttt{python report.py} on the released data. The guide covers the pinned GPT-2, WikiText-2, LAMBADA, Qwen3 and GGML inputs, and how to repeat inference and the metered experiment on appropriate hardware.
+\note{AI-assisted research draft for external review. Model and kernel licenses accompany the software. No independent institution has replicated the results.}
+\end{document}
+
