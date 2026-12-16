@@ -1,0 +1,37 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.93in,right=.93in,top=.92in,bottom=.93in,headheight=16pt,headsep=19pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,courier}
+\usepackage[scaled=.90]{helvet}
+\usepackage{microtype,graphicx,booktabs,fancyhdr,xcolor,tikz}
+\definecolor{ink}{HTML}{14263C}\definecolor{jade}{HTML}{006856}
+\definecolor{mint}{HTML}{E8F4EF}\definecolor{grayblue}{HTML}{495E73}
+\definecolor{copper}{HTML}{A03F12}\definecolor{peach}{HTML}{FAEEE5}
+\usepackage[colorlinks,urlcolor=jade,linkcolor=jade,pdfauthor={PrecisionGPT},pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{jade}PrecisionGPT\quad\textcolor{grayblue}{/}\quad \headname}
+\fancyhead[R]{\sffamily\small\color{grayblue}RESEARCH NOTE\quad\textbf{\paperid}}
+\fancyfoot[L]{\sffamily\small\color{grayblue}December 2026 \quad\textperiodcentered\quad
+\href{https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11}{Source, data and checks}\quad\textperiodcentered\quad v1.1.0}
+\fancyfoot[R]{\sffamily\bfseries\color{jade}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\topic}[3]{\clearpage\pdfbookmark[1]{#2}{s#1}{\color{jade}\sffamily\bfseries\small #1\quad #3\par}\vspace{1pt}{\LARGE\bfseries #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1\par}\nobreak}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{jade}#1}}
+\newcommand{\note}[1]{\par{\small\color{grayblue}\sffamily #1\par}}
+\newcommand{\panel}[2][mint]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\endgroup\par\medskip}
+\newcommand{\artitle}[3]{\pdfbookmark[1]{#1}{main}\hypersetup{pdftitle={#1}}
+{\sffamily\bfseries\small\color{jade}#2\par}\vspace{3pt}
+{\fontsize{27}{30}\selectfont\bfseries #3\par}\vspace{7pt}}
+\newcommand{\KL}{\operatorname{KL}}\newcommand{\kl}{\operatorname{kl}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}\newcommand{\T}{^{\mathsf T}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\file}[2]{\href{https://github.com/grapheneaffiliate/precisiongpt/blob/v1.1.0/research/v11/#1}{\texttt{#2}}}
+\newcommand{\beginpaper}{\begin{document}\color{ink}\raggedbottom\emergencystretch=9pt}

@@ -1,0 +1,10 @@
+{
+  "exact_cases": 6300,
+  "saturated_cases": 1500,
+  "smoothing_points": 1210,
+  "tangent_points": 8192,
+  "explicit_witnesses": 30,
+  "clock_outcomes": 3960,
+  "orbits": 24,
+  "joint_terms": 2781920
+}

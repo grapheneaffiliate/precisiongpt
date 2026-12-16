@@ -1,0 +1,398 @@
+\input{style.tex}
+\newcommand{\paperid}{08}
+\newcommand{\headname}{The cost of assuming independence}
+\newcommand{\E}{\mathbb E}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Lam}{\mathcal L}
+\newcommand{\iid}{\mathsf{ind}}
+\newcommand{\orb}{\mathsf{list}}
+\newcommand{\code}{\mathsf{code}}
+\linespread{1.08}
+\beginpaper
+
+\artitle{The cost of assuming independence}{INFORMATION THEORY \quad / \quad A SHARP ORDER BOUND}{The cost of assuming\\independence}
+
+A prediction contains $n$ positive probabilities. Suppose both sides know their values but the decoder does not know how they are assigned to tokens. How much can a calculation that treats their positions as independent overprice the information needed to reconstruct the list?
+
+\panel{\key{Result.} Compare the independent scalar information cost $S_p(D)$ with the information cost $P_p(D)$ of a uniformly shuffled fixed list. Both are defined on page 2. For $n\ge32{,}768$ and a total forward KL target $0<D\le .01$ nats,
+\[
+ \boxed{\displaystyle
+ \sup_{p>0,\ \sum p_i=1}\frac{S_p(D)-P_p(D)}{n}
+ \ \asymp\ \min\left\{1,(n^2D)^{-1/3}\right\}.}
+\]
+The constants $1/64$ and $12$ work in nats per entry. The same order and constants hold for the worst absolute error when the list cost is the best expected length of a deterministic prefix code, converted to nats.}
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize\sffamily]
+\node[anchor=east,ink] at (1.3,1.9) {1};
+\node[anchor=east,ink] at (1.3,1.13) {0.1};
+\node[anchor=east,ink] at (1.3,.36) {0.01};
+\foreach \y in {1.9,1.13,.36} \draw[grayblue!28] (1.5,\y) -- (13.9,\y);
+\foreach \x/\lab in {1.5/{10^{-3}},5.5/{1},9.5/{10^3},13.5/{10^6}} {
+  \draw[grayblue!25] (\x,.23) -- (\x,1.99);
+  \node[anchor=north] at (\x,.18) {$\lab$};
+}
+\draw[jade,very thick] (1.5,1.9) -- (5.5,1.9) -- (13.5,.36);
+\fill[copper] (5.5,1.9) circle (2pt);
+\node[anchor=south west,jade] at (1.55,1.94) {Constant order};
+\node[anchor=south east,jade] at (13.9,1.33) {Inverse cube root};
+\node[anchor=west,copper] at (5.74,2.13) {$D=1/n^2$};
+\node[anchor=west] at (14.05,.38) {$n^2D$};
+\end{tikzpicture}
+\par\smallskip{\small\sffamily\color{grayblue}The order function on logarithmic axes. The constants in the two bounds differ.}
+\end{center}
+\sub{The boundary in one example}
+Reducing $D$ as $1/n$ makes the worst discrepancy per entry vanish at order $n^{-1/3}$. Reducing it as $1/n^2$ permits a persistent discrepancy. With the stated range of targets, the discrepancy per entry vanishes uniformly as $n\to\infty$ \emph{if and only if} $n^2 D\to\infty$.
+
+The proof combines a permanent inequality, a scalar price estimate and a construction with rare values whose positions can be conveyed exactly. The total probability constraint sets the scale. The lower construction allows ties and uses an ordinary fixed-length code.
+
+\panel[peach]{\textbf{Interpretation.} This is a worst-case theorem for two precise source laws. A known labeling or free access to the prompt is a different problem. No lower bound on running a neural network, on model weights or on physical energy follows. Note 07 studies the gap for actual records under the shuffled-list law.}
+
+\topic{01}{Two sources with the same one-position law}{DEFINITIONS}
+Fix $p_i>0$, $\sum_{i=1}^n p_i=1$. Write $J$ for a uniform index, $\Pi$ for a uniform permutation and $p^\Pi_i=p_{\Pi(i)}$. Define
+\[
+ d(x,y)=x\ln(x/y)-x+y,\qquad x,y>0.
+\]
+The scalar loss is also $\KL(\mathrm{Poisson}(x)\Vert\mathrm{Poisson}(y))$. For probability vectors $\sum_i d(p_i,q_i)=\KL(p\Vert q)$.
+
+\sub{The information costs in nats}
+\key{Independent draws.} Set
+\[
+ S_p(D)=n\inf_{Y\mid J}\{I(J;Y): n\E d(p_J,Y)\le D,\ Y>0\}.
+\]
+There are $n$ independent draws with replacement from the known list. Their sum need not be one. This definition is exactly the independent vector information cost under additive $d$. Independent reconstructions achieve it. Conversely the chain rule and independence give $I(J^n;Y^n)\ge\sum_i I(J_i;Y_i)$. Apply convexity to average the $n$ distortions.
+
+\key{A fixed list.} Set
+\[
+ P_p(D)=\inf_{Q\mid\Pi}\{I(\Pi;Q):\E\KL(p^\Pi\Vert Q)\le D,\ Q\in\Delta_n\}.
+\]
+When values repeat, it suffices to encode the permuted vector. Average a channel over indistinguishable indices. This preserves loss and cannot increase information. The same observation applies to $S_p$.
+
+\sub{An actual binary code}
+Let $L_p(D)$ be the least expected length in bits, times $\ln 2$, for a deterministic prefix-free code of $p^\Pi$ with a fixed decoder, at the same expected KL. The codebook may depend on the list. No hint correlated with the permutation is free. The entropy bound and data processing give $P_p(D)\le L_p(D)$.
+
+\panel{\key{What we compare.} Put $U=\min\{n,(n/D)^{1/3}\}$. We prove $U/64\le\sup_p(S_p-P_p)\le12U$ and $U/64\le\sup_p|S_p-L_p|\le12U$. This is a bound on the \emph{difference} of the optimum costs. It does not give either cost from $n$ and $D$ alone.}
+
+\topic{02}{Why the independent price is an upper bound}{RELAXATION}
+\sub{Normalize a product channel}
+Apply any scalar channel to each permuted index, independently conditional on $\Pi$, obtaining $Y^n$. For finite output alphabets,
+\[
+ I(\Pi;Y^n)\le\sum_i H(Y_i)-\sum_i H(Y_i\mid \Pi(i))=n I(J;Y).
+\]
+Set $Q_i=Y_i/T$ for $T=\sum_iY_i$. Then
+\[
+ \KL(p^\Pi\Vert Q)=\sum_i d(p^\Pi_i,Y_i)-(T-1-\ln T).
+\]
+The subtraction is nonnegative. By data processing, $P_p(D)\le S_p(D)$.
+
+\sub{Why finite alphabets suffice}
+Both problems have a finite source. Given any reconstruction, take the posterior over source states and replace its output by their posterior mean. This decreases expected loss by the divergence of that mean from the old output, as one sees by expanding $d$. Information cannot increase.
+
+For a source with $K$ distinct states, associate to each posterior the first $K-1$ posterior probabilities, its entropy and the optimal conditional loss. These are continuous on the posterior simplex. The original source law and the two averages are realized by a convex combination of at most $K+2$ such points by Carathéodory's theorem. This finite mixture defines a channel using the posterior index. Sending only its posterior mean cannot hurt. Compactness gives attainment.
+
+\sub{Use a price on error}
+Suppress $p$ from the notation. Write
+\[
+ F(\lambda)=n\inf_{Y\mid J}\big\{ I(J;Y)+\lambda\E d(p_J,Y)\big\},\qquad
+ B(\lambda)=\inf_{Q\mid\Pi}\big\{I(\Pi;Q)+\lambda\E\KL(p^\Pi\Vert Q)\big\}.
+\]
+As functions of $D>0$, both information costs are finite, convex and nonincreasing. Independently selecting between channels and dropping the selection flag proves convexity. A supporting line of slope $-\lambda$ gives $S(D)=F(\lambda)-\lambda D$ for some $\lambda\ge0$. Then $P(D)\ge B(\lambda)-\lambda D$.
+
+\note{It therefore suffices to bound $F(\lambda)-B(\lambda)$ at a supporting price for the independent source. If that price is zero, both information costs are zero.}
+
+\topic{03}{The scalar optimizer supplies a witness}{VARIATIONAL DUAL}
+At a positive price write $K_i(y)=\exp[-\lambda d(p_i,y)]$. Let $\nu$ range over probability distributions on the positive line and $a_i=\int K_i(y)\,\nu(dy)$. Then
+\[
+ F(\lambda)=\min_\nu\left\{-\sum_i\ln a_i\right\}.
+\]
+Indeed for any scalar channel, let $\nu$ be its output marginal. In each conditional KL against $\nu$, tilting $\nu$ by $K_i/a_i$ and expanding gives the lower bound. Conversely use those tilted laws at any $\nu$. The average divergence to $\nu$ exceeds the resulting mutual information by the divergence of the new output marginal to $\nu$. Taking the minimum proves equality. The optimum exists by page 3 or by clipping $y$ to $[\min p_i,\max p_i]$.
+
+\sub{A dual variable for every value}
+At a minimizer define $v_i=1/(n a_i)$. Differentiating toward an atom at any $y>0$ gives $0\le n-\sum_i K_i(y)/a_i$. Hence
+\[
+ \boxed{\quad\sum_i v_i K_i(y)\le1\ \ (y>0),\qquad
+              F(\lambda)=\sum_i\ln(n v_i).\quad}
+\]
+All $v_i$ are positive and $v_i<1$ follows by taking $y=p_i$ with $n\ge2$. Conversely any such positive feasible weights give a lower bound on $F(\lambda)$. Integrate the constraint at the minimizing law, then apply the arithmetic-geometric mean inequality to $n v_i a_i$.
+
+\sub{The geometric connection}
+With $x=\sqrt{\lambda p_i}$ and $t=\sqrt{\lambda y}$, one has
+\[
+ \lambda d(p_i,y)=d(x^2,t^2)=(x-t)^2+2x\,d(x,t).
+\]
+The right side is at least $(x-t)^2$. For $t\ge x$ it is at most $2(x-t)^2$ because $d(x,t)\le(x-t)^2/(2x)$ by Taylor's integral formula. These two inequalities control both the supporting price and the number of substantial dual weights.
+
+\panel{\key{What crosses from one problem to the other.} Every weight set feasible here also supplies a permanent bound for the fixed list. No independence assumption enters that latter calculation.}
+
+\topic{04}{The price cannot grow arbitrarily fast}{SMOOTHING}
+We need a bound uniform over all lists, including entries arbitrarily close to zero. The elementary estimate $F(\lambda)\le n\ln n$ alone would leave an extra logarithm. We instead prove
+\[
+  \boxed{\quad F(2\lambda)-F(\lambda)\le n\ln 6 .\quad}
+\]
+
+\sub{One random perturbation works for every source value}
+Given $Y$ from a minimizing measure at price $\lambda$, set $s=\sqrt{\lambda Y}$. Take $Z$ on the real line with conditional density
+$\sqrt{2/(3\pi)}\exp[-2(z-s)^2/3]$. Use the law of $Z^2/\lambda$ as a trial measure at price $2\lambda$. For $x=\sqrt{\lambda p_i}$, restrict to $z=x+w$ with $w\ge0$. Then
+\[
+\begin{aligned}
+ 2d(x^2,z^2)+\tfrac23(z-s)^2
+ &\le4w^2+(x-s)^2+2w^2\\
+ &\le d(x^2,s^2)+6w^2 .
+\end{aligned}
+\]
+Here $\tfrac23(a+w)^2\le a^2+2w^2$ follows from $(a-2w)^2\ge0$. Thus
+\[
+ \E\left[\exp(-2d(x^2,Z^2))\mid s\right]\ge
+ \ee^{-d(x^2,s^2)}
+ \sqrt{\frac{2}{3\pi}}\int_0^\infty\ee^{-6w^2}\,dw
+ =\frac{1}{6}\ee^{-d(x^2,s^2)} .
+\]
+Integrate over $s$. Each trial integral at twice the price is at least one sixth of its old value. Taking negative logs gives the desired estimate.
+
+\sub{Return to the constrained problem}
+At the supporting price for $D$,
+\[
+ F(\lambda)-\lambda D=S(D)\ge F(\lambda/2)-\lambda D/2.
+\]
+Consequently $\lambda D\le2n\ln6$. This argument uses neither a density assumption on the source values nor a quadratic approximation to their loss.
+
+\note{The constant six is convenient. Optimizing this constant would affect the numerical bound, while the order will already match the lower construction.}
+
+
+\topic{05}{What knowing the entire list can save}{SAMPLING WITHOUT REPLACEMENT}
+Use the optimal weights from page 4 and define $h(v)=-v\ln v/(1-v)$, with continuous limits $h(0)=0$ and $h(1)=1$. We show
+\[
+  F(\lambda)-B(\lambda)\le
+  n\ln n-\ln(n!)-n+\sum_i h(v_i)\le\sum_i h(v_i).
+\]
+The second step uses $\ln(n!)\ge n\ln n-n$. Here is the permanent argument in full.
+
+\sub{A matrix with a different cap for each column}
+At any positive output $q$, put $W_{ij}=v_j K_j(q_i)$. Its row sums are at most one and $W_{ij}\le v_j$. Write $\per W=\sum_\pi\prod_i W_{i,\pi(i)}$. Under the law on permutations proportional to these products,
+\[
+ \ln\per W= H(\Pi)+\E\sum_i\ln W_{i,\Pi(i)}.
+\]
+Expose rows in decreasing order of independent uniform priorities. Conditional entropy of a choice plus its expected log weight is at most the log sum of available weights in the row. Sum by the chain rule. Conditional on the whole assignment and row $i$ having priority $t$, its own column $j$ is available, and each other column is available with probability $t$. Jensen bounds the expected log sum by $\ln(v_j+t(1-v_j))$. Its integral over $[0,1]$ is $-1+h(v_j)$. Each column is used once.
+
+\sub{From a permanent to an information cost}
+Return to the \emph{uniform} prior. For any output $q$,
+\[
+ Z(q)=\E_\Pi\ee^{-\lambda\KL(p^\Pi\Vert q)}
+    =\frac{\per W}{n!\prod_jv_j}.
+\]
+Any posterior on assignments has divergence to that prior plus expected priced loss at least $-\ln Z(q)$, by exponential tilting. Averaging over $q$ therefore yields
+\[
+ B(\lambda)\ge\ln(n!)+\sum_j[1+\ln v_j-h(v_j)].
+\]
+Subtract from the scalar expression on page 4. This proves the desired estimate. Since $h(v)\le1$, the gap is already at most $n$ nats.
+
+\note{This entropy argument builds on Radhakrishnan's random-order proof. The step of retaining the cap of each assigned column also appears in note 07.}
+
+\topic{06}{A bound with no logarithm multiplying the power}{COUNTING WEIGHTS}
+The square roots $x_i=\sqrt{\lambda p_i}$ have total squared length $\lambda$. Put $x_i$ into intervals $[k/2,(k+1)/2)$, $k=0,1,\ldots$. At the upper endpoint $t$ the kernel is at least $\ee^{-1/2}$ on the interval by page 4. Thus the $v_i$ in each interval sum to at most $\sqrt{\ee}$, regardless of how many values fall there.
+
+\sub{Pay for a crowded interval only logarithmically}
+For $v\in(0,1)$ and any $a>0$,
+\[
+ h(v)\le v(1-\ln v)\le a+v\max(0,-\ln a).
+\]
+The first step uses $1-v+v\ln v\ge0$. The second is a tangent bound at $a\le1$ or the trivial bound by one if $a>1$. In interval zero take $a=1/n$. Its contribution is at most $1+\sqrt{\ee}\ln n$. Elsewhere take $a_i=x_i^2/M^2$ for $M>0$. The sum of these $a_i$ is at most $\lambda/M^2$. Therefore
+\[
+\begin{aligned}
+ \sum_i h(v_i)
+ &\le 1+\sqrt{\ee}\ln n+\lambda/M^2+
+          2\sqrt{\ee}\sum_{k\ge1}\max\{0,\ln(2M/k)\}\\
+ &\le 1+\sqrt{\ee}\ln n+\lambda/M^2+4\sqrt{\ee}\,M .
+\end{aligned}
+\]
+The log sum is bounded by the integral of $\ln(2M/t)$ from $0$ to $2M$. Set $M=(\lambda/(2\sqrt{\ee}))^{1/3}$. By pages 3 and 5,
+\[
+ \boxed{\displaystyle
+   0\le S(D)-P(D)\le
+   \min\left\{n,\ 1+\sqrt{\ee}\ln n+3(8\ee\ln6\ n/D)^{1/3}\right\}.}
+\]
+In the range of the theorem, $5\ln n\le(n/D)^{1/3}$, by checking the first endpoint and monotonicity of $\ln n/n^{1/3}$. Also $3(8\ee\ln6)^{1/3}<10.5$. This gives the stated upper bound $12U$.
+
+\panel{\key{Where the cube root comes from.} Widely separated entries consume a quadratic budget in their square-root locations. The first $m$ separated locations cost order $m^3$. The entropy tangent prevents the many entries crowded at the bottom from adding a spurious logarithmic factor.}
+
+\topic{07}{From mutual information to actual messages}{FINITE ALPHABET SIMULATION}
+We show $P(D)\le L(D)\le P(D)+5\ln n$ in the range of the theorem. This step uses a finite version of the exponential representation of a channel. It is an existence argument, with no claim that the resulting codebook is small.
+
+Let $X$ be uniform on the $K$ distinct ordered source vectors. If $K=1$, no message is needed. Otherwise take an optimal finite channel from page 3. Denote the conditional probabilities of the output indices by $a_j(x)$, their positive marginals by $b_j$, and the number of indices by $M\le K+2$. Its information is $I=P(D)$.
+
+\sub{First allow an independent shared seed}
+Draw $M$ independent mean-one exponential variables $E_j$. Both parties can sort the indices by $E_j/b_j$. The encoder sends the rank $R$ in that order of the index minimizing $E_j/a_j(x)$, ignoring zero probabilities. The winner $J$ has law $a(x)$ and is independent, given $x$, of the winning time $T$ of mean one. This follows by multiplying exponential survival probabilities.
+
+Given $x,J=j,T=t$, each other clock is $ta_k(x)$ plus a fresh mean-one exponential. Its chance of preceding $j$ in the shared order is at most $tb_k a_j(x)/b_j$. Summing and averaging gives
+\[
+ \E[R\mid x,j]\le 1+a_j(x)/b_j,\qquad
+ \E\ln R\le I+\ln 2.
+\]
+For the second step use Jensen, write $\ln(1+a/b)=\ln(a/b)+\ln(1+b/a)$ on the realized support, and use $\E[b_J/a_J(X)]\le1$.
+
+\sub{A prefix code for the rank}
+Send its binary length $l$ using Elias gamma coding, then the $l-1$ trailing bits. The length $l+2\lfloor\log_2 l\rfloor$ is at most $1+\log_2 R+2\log_2(1+\log_2 R)$. Jensen gives an expected cost in nats of at most
+\[
+  I+2\ln2+2\ln(2+I/\ln2).
+\]
+The average loss is the desired channel loss. Next we remove the shared seed.
+
+\topic{08}{A deterministic prefix code suffices}{ELIMINATING RANDOMNESS}
+Although the seed has a continuous law, it selects only finitely many maps from the finite input alphabet to the finite set of ranks, and finitely many decoder orders. Thus the preceding construction is a finite mixture of deterministic codes.
+
+\sub{Two elementary rounding operations}
+\key{First.} Minimize average length over mixtures of these codes subject to the loss target. This linear program has an optimal extreme point supported on at most two codes. The reason is that the sum of the mixture weights is fixed and there is just one additional inequality. Prefix the transmitted rank by a bit specifying the selected code, at a cost of at most $\ln 2$ nats.
+
+\key{Second.} Allow the probability of selecting the first code to depend on the input. A common mixing probability is already feasible. This new linear program over a box with one loss constraint has an optimal vertex with at most one fractional coordinate. If one remains, use the choice giving smaller loss on that input. This preserves feasibility and produces a deterministic encoder.
+
+The source is uniform on $K$ vectors since every distinct ordering has the same number of labeled permutations. Thus the final rounding costs at most the maximum rank length divided by $K$. For $K\ge2$, $K+2\le 2^K$. The binary length $l$ is at most $K+1$. Since $\lfloor\log_2 l\rfloor\le l-1$, the rank code has length at most $3K+1\le4K$ bits. The rounding adds at most four bits on average.
+
+\sub{Accounting}
+We have obtained
+\[
+  L(D)\le P(D)+7\ln 2+2\ln(2+P(D)/\ln 2)\le P(D)+5\ln n.
+\]
+Indeed $P(D)\le\ln(n!)\le n\ln n$, $2+n\log_2 n\le n^2$ and $7\ln 2\le\ln n$ in our range. Both $S(D)$ and $L(D)$ lie above $P(D)$. Their distance is therefore at most the \emph{larger} of their gaps from $P(D)$, proving the operational upper bound.
+
+\panel[peach]{\textbf{Cost model.} The deterministic code can have an enormous agreed decoder. The list and code design are known before its permutation is selected. Counting a distinct description of that decoder for every record would change the problem. This construction is used only in the proof.}
+
+
+\topic{09}{A list for which the saving is real}{LOWER CONSTRUCTION}
+Keep $n\ge32{,}768$, $0<D\le.01$ and let
+\[
+ m=\left\lfloor\min\{n/4,\ (n/D)^{1/3}/16\}\right\rfloor,\qquad s=n-m .
+\]
+Then $m\ge9$, $m\ge U/32$ and $s\ge3n/4$. We also have $n<41(m+1)^3$ by the definition of $m$ in either branch.
+
+\sub{Many inexpensive values}
+Choose $s$ scaled masses $x_i$ equal to 1 or 2, with $\lfloor s/2\rfloor$ of them equal to 2. Let $X$ be uniform among these masses, $\theta=\Pr(X=2)$, $\mu=1+\theta$ and $c=\E d(X,\mu)$. Since the second derivative of $x\ln x$ is at least $1/2$ on $[1,2]$, $c\ge\Var(X)/4\ge1/18$. Set
+\[
+ \lambda=sc/D.
+\]
+There is room for $m$ further scaled masses, because
+\[
+ \lambda-s\mu\ge s\left(\frac{1}{18D}-2\right)
+ \ge\frac{3n}{4D}\left(\frac{1}{18}-.02\right)> 100m^3.
+\]
+
+\sub{A separated set of expensive values}
+For $1\le j<m$ set $x_{s+j}=(4m+6j)^2$. Use the entire remaining scaled mass for $x_n$. Then $\sqrt{x_n}>10m$. All $m$ large square roots are at least $4m$ and separated by at least 6. Set $p_i=x_i/\lambda$. This is a positive probability vector.
+
+\sub{How to encode the shuffled list}
+Send just the ordered locations of the $m$ large values, which have $n!/s!$ possibilities. Reproduce them exactly. On the remaining positions use $\mu/\lambda$. This is normalized and its loss is $sc/\lambda=D$ on \emph{every} assignment. Hence
+\[
+  P_p(D)\le L_p(D)\le\ln(n!/s!)+\ln2 .
+\]
+
+\note{The shape is deliberate. The many common values consume the error budget at low information cost. The rare ones reward a code that knows each is present exactly once.}
+
+\topic{10}{Why independent sampling costs more}{A FEASIBLE DUAL}
+Use the same price and the scalar weights below at the values on page 10.
+\[
+ v_i=
+ \begin{cases}
+ (1-1/n)\exp[d(x_i,\mu)]/s,&i\le s,\\
+ 9/10,&i>s.
+ \end{cases}
+\]
+We check the constraint on page 4 at every $z=\lambda y>0$.
+
+\sub{Near the common values}
+The contribution of the first $s$ entries divided by $1-1/n$ is, with $a=z/\mu$,
+\[
+ \E\exp[d(X,\mu)-d(X,z)]=
+ \ee^{\mu-z}a(1-\theta+\theta a)
+ \le a\exp(1-a)\le1 .
+\]
+We used $1+\theta(a-1)\le\exp(\theta(a-1))$. If $\sqrt z\le2m$, the other terms sum to at most $m\exp(-4m^2)\le 1/n$. The last inequality follows from $n<41(m+1)^3$ and $m\ge9$.
+
+\sub{Near the separated values}
+For $\sqrt z>2m$, the first $s$ entries contribute at most
+$\exp[1-(2m-\sqrt 2)^2]<.01$ since $d(x_i,\mu)\le1$ on $[1,2]$. For the other $m$ terms, bound the nearest kernel by one. Every other center is at distance at least three from $\sqrt z$. On each side subsequent distances increase by at least six. Thus their combined contribution, including the nearest, is at most
+\[
+ \frac9{10}\left(1+2\sum_{k\ge0}\ee^{-(3+6k)^2}\right)
+ \le\frac9{10}\left(1+\frac{2}{\ee^9-1}\right)<.99 .
+\]
+This completes the feasibility proof.
+
+\sub{What the weights buy}
+Page 4 gives $S_p(D)\ge\sum_i\ln(nv_i)-\lambda D$. Since the sum of the common-value divergences is $\lambda D$, these terms cancel. Therefore
+\[
+ S_p(D)\ge n\ln n-s\ln s+s\ln(1-1/n)+m\ln(.9).
+\]
+
+\topic{11}{The two rates meet at the same power}{CONCLUSION}
+An integral estimate, valid for all $n>s\ge1$, is
+\[
+ \sum_{j=s+1}^n\ln j
+ \le\int_s^n\ln x\,dx+\ln(n/s)
+ =n\ln n-s\ln s-m+\ln(n/s).
+\]
+Indeed the sum minus the integral is bounded by summing $\ln j-\ln(j-1)$. Subtract the cost of the explicit binary code on page 10 from the independent lower bound on page 11. Use $s\ln(1-1/n)\ge-2$, $\ln(n/s)\le1/3$ and $\ln(.9)\ge-1/9$. Then
+\[
+\begin{aligned}
+ S_p(D)-P_p(D)&\ge S_p(D)-L_p(D)\\
+ &\ge m(1+\ln .9)-\ln(n/s)-2-\ln2\\
+ &\ge \frac89m-\frac13-2-.7\ \ge\ m/2\ \ge\ U/64 .
+\end{aligned}
+\]
+This proves both lower bounds with the same list. The lower example uses no probabilistic claim about how real logits are distributed.
+
+\sub{Consequences as dimension grows}
+For $D_n\in(0,.01]$, the worst discrepancy per entry vanishes exactly when $n^2D_n\to\infty$. If that condition fails, some subsequence has $n^2D_n$ bounded and the constructed lists have a positive discrepancy bounded away from zero along it.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Target for large $n$&Worst total discrepancy&Per entry\\\midrule
+A fixed $.001$&$\Theta(n^{1/3})$&$\Theta(n^{-2/3})$\\
+$1/n$&$\Theta(n^{2/3})$&$\Theta(n^{-1/3})$\\
+$1/n^2$&$\Theta(n)$&$\Theta(1)$\\
+$1/n^3$&$\Theta(n)$&$\Theta(1)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\panel[peach]{\textbf{No universal gain on individual lists.} If all entries of $p$ are equal, all three costs vanish identically. At zero distortion with all entries distinct, the information gap is $n\ln n-\ln(n!)$. The positive-target construction shows how much of a gap can persist with genuine error tolerance.}
+
+\topic{12}{How to audit the theorem}{REPRODUCTION}
+\sub{Check specific values}
+From the versioned research directory run
+\begin{verbatim}
+python cost/bounds.py 50257 0.000001
+python cost/check.py
+\end{verbatim}
+The first command uses Python integers and rational numbers. At this illustrative vocabulary size and chosen target it constructs a count of 230 large entries and bounds the \emph{worst} discrepancy between $0.00572$ and $1.11818$ bits per entry, rounding outward. The constants are loose. There is no measurement of a particular GPT-2 prediction in this example.
+
+\sub{Independent arithmetic controls}
+The second command needs NumPy. These checks exercise numerical and combinatorial steps in the proof. They cannot establish the quantifiers of a theorem.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Check & Count\\\midrule
+Rational cases around integer transitions & 6,300\\
+Of which the count reaches $\lfloor n/4\rfloor$ & 1,500\\
+Smoothing integrand comparisons & 1,210\\
+Entropy tangent comparisons & 8,192\\
+Explicit lower constructions & 30\\
+Exponential rank outcomes & 3,960\\
+Lists with complete small product channels & 24\\
+Source and reproduction pairs enumerated & 2,781,920\\\bottomrule
+\end{tabular}
+\end{center}
+The small channels use $n=2$ through $7$ with two possible reconstructions per position. They include tied values. Each calculation sums all $n!\,2^n$ joint terms before comparing the product cost with the cost after normalization. The rational tests include dimension scales up to $2^{90}-1$ by using counts, without enumerating vectors.
+
+\panel{\key{A useful challenge.} The order matches, but the leading constant and the hardest lists remain open. A sharper bound conditioned on the actual histogram could be more useful than the worst-case estimate. Note 07 instead certifies individual records directly.}
+
+\topic{13}{Where this fits}{PRIOR WORK AND CLAIM BOUNDARY}
+\key{Source coding.} Shannon's rate-distortion theory, the variational formulation of mutual information, and type-class counting are standard. The finite rank construction on pages 8--9 follows the exponential representation in \arx{1701.02827}{Li and El Gamal}. \arx{2611.13397}{Li} gives much sharper constants for channel simulation. We use a coarse self-contained bound since only an additive $O(\ln n)$ is required.
+
+\key{Permutations.} \arx{1406.7435}{Wang, Mazumdar and Wornell} and \arx{1401.3093}{Farnoud, Schwartz and Bruck} analyze lossy compression and rankings in permutation spaces. Here positions carry unequal masses. The decoder is free to return a probability vector outside the set of permutations of the original list. In particular the lower construction reconstructs two common values by their mean.
+
+\key{Permutation mixtures.} \arx{2408.09341}{Han and Niles-Weed} and \arx{2509.12584}{Liang and Han} compare sampling with and without replacement through noisy channels. They bound statistical distance and study decision problems. Our comparison optimizes mutual information over the reproduction channel at a specified distortion. The permanent inequality on page 6 follows the entropy method of \href{https://doi.org/10.1006/jcta.1996.2727}{Radhakrishnan}. Related permanent bounds include \href{https://doi.org/10.1080/0308108031000098450}{Soules}.
+
+\key{Cube roots.} Cube-root behavior already appears in large-alphabet information theory. See \arx{0704.0838}{Shamir} on monotone distributions and \arx{2002.11665}{Hao and Orlitsky} on profile entropy and distributions. In those questions an unknown law generates observations. Here the entire list is fixed and available, and the uncertainty concerns the positions of its entries.
+
+\panel{\key{The specific claim to review.} We propose the matching finite bounds on pages 2 and 12 for the discrepancy between the two optimized costs under generalized KL, including the operational prefix-code version. We have not established priority. The ingredients, the use of a price and the exponent in isolation do not constitute a novelty claim.}
+
+\note{The result was derived after designing the packet experiment. It does not enter the selection of its models, labels, numerical gates or sample. Proofs and code are made available for independent review.}
+\end{document}
