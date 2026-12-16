@@ -1,0 +1,43 @@
+[hidden]{display:none!important}
+.interactive{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);margin-top:2.65rem;padding-top:2.15rem}
+.interactive svg{display:block;width:100%;height:auto;margin:.75rem 0;color:var(--sub);font:480 14px Inter,sans-serif;overflow:visible}
+.interactive .selects{display:flex;gap:.8rem}
+.interactive .selects label{margin-top:0;flex:1;display:grid;justify-content:stretch;gap:.3rem}
+.interactive select{padding:.4rem .7rem}
+.choice{display:flex;gap:.7rem;margin-top:.8rem}
+.choice button{padding:.4rem .6rem;color:var(--jade);font-size:.9rem;font-weight:620}
+.strip{height:94px;display:flex;align-items:flex-end;gap:clamp(1px,.2vw,4px);border-bottom:1px solid #b9cecc;margin:1.75rem 0 .35rem}
+.strip span{display:block;flex:1;background:#6cafa3;border-radius:2px 2px 0 0;min-height:1px}
+.strip span.chosen{background:#bd5723;position:relative}
+.strip span.chosen::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);border-top:6px solid var(--rust);border-inline:5px solid transparent}
+#answer{margin:.75rem 0;font-size:1.03rem;line-height:1.55}
+#answer strong{display:block;font:570 clamp(2.1rem,4vw,3.2rem)/1.25 var(--head);letter-spacing:-.04em;color:var(--jade)}
+#tail{margin-top:.72rem;padding:1rem 1.1rem;background:#fff2e8;color:#76360e;border-radius:10px}
+.legend{display:flex;align-items:center;gap:1.2rem;justify-content:center;font-size:.82rem;color:var(--sub)}
+.legend span:before{display:inline-block;vertical-align:middle;content:"";height:3px;width:22px;margin-right:7px;background:#007967}
+.legend span+span:before{height:11px;width:11px;border-radius:9px;background:#ae480e}
+.geoOutput table caption,.tabbox caption{text-align:left;font-weight:660;color:var(--ink);margin:1.1rem 0 .45rem}
+.geoOutput th{font-weight:470;color:var(--sub)}
+.geoOutput td{font-weight:650}
+.digest{overflow-wrap:anywhere;font-family:monospace;font-size:.75rem}
+.expl{padding-block:.3rem}
+.tabbox{margin:2rem 0 1.2rem;overflow-x:auto;max-width:100%;outline-offset:3px}
+.tabbox:focus-visible{outline:2px solid var(--jade)}
+.tabbox table{width:100%;border-collapse:collapse;text-align:right;font-size:.96rem;white-space:nowrap}
+.tabbox th,.tabbox td{border-bottom:1px solid var(--line);padding:.65rem .88rem}
+.tabbox tr>:first-child{text-align:left;padding-left:.05rem}
+.tabbox tr>:last-child{padding-right:.08rem}
+.tabbox thead{color:var(--sub);font-size:.86rem}
+.tabbox th{font-weight:570}
+.tabbox caption{font-size:1.09rem;white-space:normal;max-width:calc(100vw - 52px)}
+.formula{display:flex;justify-content:center;margin-top:2.3rem;padding:1.6rem 1rem;color:var(--lime);background:var(--dark);border-radius:13px;font:500 clamp(1.35rem,3.5vw,2.65rem)/1.5 var(--head)}
+.formula sup{font-size:.64em}
+#valueG{display:block;font:560 clamp(2.25rem,5vw,3.85rem)/1.15 var(--head);letter-spacing:-.04em;color:var(--jade);margin:.28rem 0}
+#boundary{margin-top:.8rem}
+#law .geometry{border:0;padding-top:0}
+#use pre{overflow:auto;padding:1rem 1.2rem;color:#fff;background:#123438;max-width:100%;font-size:1.02rem;border-radius:10px;margin:1.65rem 0}
+#use .buttons{display:flex;flex-wrap:wrap}
+.hide{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+@media(max-width:920px){.interactive{grid-template-columns:minmax(0,1fr)}.geoOutput{width:100%;max-width:665px;justify-self:center}.strip{max-width:635px}#law .geoInputs{max-width:665px}}
+@media(max-width:540px){h1{font-size:clamp(2.35rem,10.1vw,3.05rem)}.interactive svg{font-size:16px}.interactive .selects{flex-wrap:wrap}.interactive select{width:100%;font-size:.91rem}.choice button{font-size:.82rem}.choice{gap:.45rem}.tabbox table{font-size:.88rem}.geoOutput{padding:1.1rem .85rem}.legend{font-size:.74rem;gap:.7rem}.interactive{padding-top:1.5rem}.formula{padding-inline:.5rem;font-size:clamp(1rem,5.5vw,1.45rem)}.geoInputs p{font-size:.95rem}}
+

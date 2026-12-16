@@ -101,13 +101,16 @@ footer{padding:2px 10px 30px;text-align:center;color:var(--muted);font-size:13px
 @media(max-width:375px){.fig{font-size:20px}.hero{padding:18px}.fact b{font-size:18px}.matrix abbr{font-size:10px}.matrix span{font-size:10px}}
 @media print{body{background:#fff}button,.button,nav,.actions,.control,footer{display:none}.hero{color:var(--ink);background:white}.hero p,.hero h1 span,.hero .upper,.hero .hint{color:var(--ink)}.hero aside{display:none}.hero,.selector,.grid2{display:block}section{box-shadow:none;border:none;padding:12px}.matrix abbr{color:black;border:1px solid #888}#proof,#evidence{break-before:page}}
 .studies{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:26px 0}.studies a{padding:0 0 12px;text-decoration:none}.studies a img{display:block;width:100%;height:auto;border-radius:7px;margin-bottom:.8rem}.studies a:hover strong{text-decoration:underline}.studies strong{font-size:1.1rem}.studies span{display:block;color:var(--muted);font-size:.97rem;padding-top:5px}@media(max-width:730px){.studies{grid-template-columns:1fr;gap:12px}}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.edition{background:#e4f6ef;color:#064f46;display:flex;align-items:center;gap:14px;justify-content:space-between;text-decoration:none;border:1px solid #b8dbce;border-radius:12px;padding:18px 24px;margin-bottom:16px}.edition strong{white-space:nowrap}.edition:hover strong{text-decoration:underline}.edition b{font-weight:760}.edition span{max-width:69ch}
+@media(max-width:675px){.edition{display:block;font-size:15px;padding:15px 18px}.edition strong{display:block;margin-top:7px}}
 </style></head><body>
 <nav aria-label="Research"><div class="brand"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="#006d60"><rect x="1" y="13" rx="2" width="6" height="13"/><rect x="10" y="2" rx="2" width="6" height="24"/><rect x="19" y="7" rx="2" width="6" height="19"/></svg>PrecisionGPT</div><div><a href="#allocate">Allocate</a><a href="#proof">Verify</a><a href="#evidence">Results</a><a href="#files">Files</a><a class="server" href="#research">Studies</a><a href="files/optimizer-results.pdf">Paper</a></div></nav>
 <main>
-<section class="hero"><div><div class="upper">Mixed precision &nbsp; / &nbsp; Research and software</div><h1>Run GPT‑2 on a CPU with a <span>92.4 MB model.</span></h1>
-<p>One vocabulary table handles both input and output. Eight directions stay in higher precision while the CPU rounds the remaining activations.</p>
-<div class="actions"><a class="button server" href="files/PrecisionGPT-Windows-x64.zip" download>Download for Windows · 93.6 MB</a><a href="#files" class="server">Linux and source files</a></div>
-<p class="hint">Extract the ZIP and open PrecisionGPT.exe. The unsigned x64 build needs AVX2. Tested under Wine. GPT‑2 continues text and can produce unreliable or offensive output.</p>
+<a class="edition" href="packed/"><span><b>New in 1.1</b> &nbsp; One byte sets 32 offsets. Explore the proof, nine papers and the matched GPT-2 test.</span><strong>Open study&nbsp; →</strong></a>
+<section class="hero"><div><div class="upper">PrecisionGPT 1.1 &nbsp; / &nbsp; CPU edition</div><h1>Run GPT‑2 on a CPU with a <span>92.4 MB model.</span></h1>
+<p>The updated model reduced divergence from the full-precision teacher by 33.99% in a matched test against version 1.0. Both files use exactly 92,422,912 bytes.</p>
+<div class="actions"><a class="button server" href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-CPU-x64.zip">Windows + Linux · 94.2 MB</a><a href="packed/#download" class="server">Files and instructions</a></div>
+<p class="hint">Extract the ZIP. Run PrecisionGPT.exe on Windows or ./PrecisionGPT-Linux on Linux. Unsigned x64 builds require a Haswell-compatible CPU. Windows testing used Wine. GPT‑2 can produce inaccurate or offensive text.</p>
 </div><aside>
 <div class="upper">Serialized model size</div>
 <div class="fact"><span>Original FP32</span><b>497.8 MB</b></div>
@@ -119,6 +122,7 @@ footer{padding:2px 10px 30px;text-align:center;color:var(--muted);font-size:13px
 </section>
 <section id="research" aria-label="Research papers"><div class="upper">Mathematical research</div>
 <h2>Three questions about mixed precision</h2>
+<p>Explore the <a href="packed/">packed model experiment</a>, the <a href="packed/rounding.html">rounding proof and 96 prediction records</a> or the <a href="packed/rate.html">storage bound and cube-root theorem</a>. Read the original studies below. The remaining interactive examples, test panels and downloads on this page refer to version 1.0.</p>
 <div class="studies"><a href="allocation/"><img src="allocation/precisiongpt-share-v1.png" alt="" width="1200" height="630"><strong>How many bits?</strong><span>Explore the finite-rate equation</span></a><a href="selection/"><img src="selection/precisiongpt-share-v1.png" alt="" width="1200" height="630"><strong>Which blocks?</strong><span>Test the fixed-price proof</span></a><a href="reversals/"><img src="reversals/precisiongpt-share-v1.png" alt="" width="1200" height="630"><strong>When does the winner change?</strong><span>See three ranking reversals</span></a></div><p class="hint"><a href="math/">Open the mathematical reference</a> &nbsp; · &nbsp; <a href="math/complete.pdf">Read all three papers</a> &nbsp; · &nbsp; <a href="precisiongpt-share-v1.png" download>Save the project image</a></p>
 
 <p class="hint">For the implementation, read <a href="files/optimizer-results.pdf">When to round a low-rank correction</a> or <a href="files/precision-optimizer.zip" download>download the source and data</a>.</p></section>
@@ -190,10 +194,10 @@ footer{padding:2px 10px 30px;text-align:center;color:var(--muted);font-size:13px
 <p class="warn"><strong>Energy remains unmeasured.</strong> No CPU package energy counter was available. Model size, throughput and joules per generated token are separate measurements.</p>
 </section>
 <section id="files"><div class="upper">04 &nbsp; / &nbsp; Files and instructions</div>
-<h2>Run the model or inspect the research</h2>
+<h2>Version 1.0 archive</h2><p>For the current build and research kit, see <a href="packed/#download">PrecisionGPT 1.1 downloads</a>.</p>
 <div class="grid2">
 <div class="links server">
-<h3>Offline model</h3>
+<h3>Original offline model</h3>
 <a href="files/PrecisionGPT-Windows-x64.zip" download>Windows x64 · 93.6 MB ZIP</a><br>
 <a href="files/PrecisionGPT-Linux-x64.zip" download>Linux x64 · 93.2 MB ZIP</a>
 <p class="hint">Each archive includes the model, tokenizer, executable and C++ source. The x64 builds target Haswell or newer with AVX2, FMA and F16C. Windows tests used Wine on Linux.</p>

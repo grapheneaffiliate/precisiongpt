@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<title>How close to the storage limit? · PrecisionGPT</title>
+<meta name="description" content="A finite storage bound and an actual prediction codec. Explore the price of error on 64 GPT-2 and Qwen3 examples with randomly assigned token labels.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e3234">
+<link rel="canonical" href="https://grapheneaffiliate.github.io/precisiongpt/packed/rate.html">
+<meta property="og:site_name" content="PrecisionGPT Research">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How close to the storage limit?">
+<meta property="og:description" content="Shuffle a known probability list. How many bits put it back? Explore 64 certified examples and the cost of assuming independence.">
+<meta property="og:url" content="https://grapheneaffiliate.github.io/precisiongpt/packed/rate.html">
+<meta property="og:image" content="https://grapheneaffiliate.github.io/precisiongpt/packed/rate-card-v11.png">
+<meta property="og:image:secure_url" content="https://grapheneaffiliate.github.io/precisiongpt/packed/rate-card-v11.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cost of assuming independent positions. A constant to inverse cube root transition occurs on the scale n squared times total KL.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The cost of assuming independence">
+<meta name="twitter:description" content="Read the proof and explore 64 complete prediction records.">
+<meta name="twitter:image" content="https://grapheneaffiliate.github.io/precisiongpt/packed/rate-card-v11.png">
+<link rel="icon" href="../allocation/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rate.css">
+<script defer src="rate-data.js"></script>
+<script defer src="rate.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to the study</a>
+<header><div class="wrap nav">
+<a href="../" class="brand"><svg aria-hidden="true" width="30" height="29" viewBox="0 0 30 29" fill="currentColor"><rect y="12" rx="2" width="7" height="15"/><rect x="10" y="2" rx="2" width="7" height="25"/><rect x="20" y="8" rx="2" width="7" height="19"/></svg> PrecisionGPT</a>
+<nav aria-label="Study"><a href="#budget">Try it</a><a href="#results">Evidence</a><a href="#law">Theorem</a><a href="#use">Code</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">PrecisionGPT <span></span> Information theory</p>
+<h1>How close to the<br><em>storage limit?</em></h1>
+<div class="lead">
+<p>Give the reader a model’s entire sorted list of probabilities. Randomly assign those values to token IDs. <strong>How many bits would put them back</strong> with the accuracy of a real compressed prediction?</p>
+<a class="button" href="orbit.pdf">Read the proof <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19L19 5M6 5H19V18"/></svg></span></a>
+</div>
+<div class="summary"><div><strong>64 / 64</strong><p>Records within one bit per entry of the lower bound</p></div><div><strong>≤ 0.695</strong><p>Largest remaining gap in bits per entry</p></div><div><strong>16 bytes</strong><p>Added to a one-byte-per-entry budget</p></div></div>
+<p class="heroNote">The lower bound assumes a fresh uniform shuffle. A decoder with the prompt, token associations or a reusable mapping can face an easier problem. The teacher has already run.</p>
+</div></div>
+
+<section class="wrap" id="budget">
+<p class="kicker"><i></i> 01 &nbsp; The price of a smaller message</p>
+<h2>Try to save another bit.</h2>
+<p class="intro">Pick a prediction and change the total bit budget. The solid line is a proven floor on mean forward KL under random relabeling. The marked packet is a working code. The region between them is where a better design could fit.</p>
+<noscript><p>The interactive controls need JavaScript. The two tables, limitations and complete proofs below are available without it.</p></noscript>
+<div class="geometry interactive" hidden>
+<div class="geoInputs">
+<div class="selects"><label>Teacher<select id="source"><option value="gpt2">GPT-2 small</option><option value="qwen3">Qwen3-0.6B</option></select></label>
+<label>Document<select id="record"></select></label></div>
+<div class="choice"><button id="nearest">Smallest gap</button><button id="farthest">Largest gap</button></div>
+<div class="strip" id="gapBars" aria-hidden="true"></div>
+<p class="small">Upper gaps for the 32 documents, in test order. The selected document is marked in orange.</p>
+<label for="price">Budget in bits per entry <output id="priceValue"></output></label>
+<input type="range" id="price" min="500" max="825" step="1" value="700">
+<div id="answer" role="status" aria-live="polite"></div>
+<p class="small" id="tail"></p>
+</div>
+<div class="geoOutput">
+<div class="geoK">Lower bound on mean error</div>
+<svg viewBox="0 0 440 283" aria-labelledby="graphTitle graphDesc" role="img" id="budgetChart">
+<title id="graphTitle">A lower bound on relative KL loss</title><desc id="graphDesc"></desc>
+<g id="chartLayer"></g></svg>
+<div class="legend"><span>Certified floor</span><span>Actual packet</span></div>
+<table><caption>Selected prediction</caption><tbody id="details"></tbody></table>
+<details><summary>Count every bit</summary><table><caption class="hide">PGR4 packet layout</caption><tbody id="bits"></tbody></table>
+<a href="#use" id="proofLink">Get this proof file</a><p class="digest" id="checksum"></p></details>
+</div>
+</div>
+<p class="field expl"><strong>How to read the line.</strong> The multiplier is relative to an upper enclosure of this record’s exact KL. The floor is a lower bound on achievable error at a given average length. No observed decoder is required to attain it. At larger budgets the line can become uninformative.</p>
+</section>
+<section id="results" class="panel"><div class="wrap">
+<p class="kicker"><i></i> 02 &nbsp; A test on two teachers</p>
+<h2>Same bytes, different encoders.</h2>
+<p class="intro">Each teacher predicted one distribution after 64 tokens from each of 32 new C4 documents. PGR2 uses grouped log grids. PGR4 fits a tree of square-root grids. Both packets include all labels, tables, digits and padding. Lower KL is better.</p>
+<div class="tabbox" role="region" tabindex="0" aria-label="Observed KL by model">
+<table><caption>Mean measured forward KL in nats per prediction</caption>
+<thead><tr><th scope="col">Teacher</th><th scope="col">Bytes each</th><th scope="col">PGR2</th><th scope="col">PGR4</th><th scope="col">Reduction</th><th scope="col">PGR4 wins</th></tr></thead>
+<tbody><tr><th scope="row">GPT-2 small</th><td>50,273</td><td>3.610e-07</td><td>2.294e-07</td><td>36.46%</td><td>32/32</td></tr><tr><th scope="row">Qwen3-0.6B</th><td>151,952</td><td>7.817e-08</td><td>4.810e-08</td><td>38.47%</td><td>32/32</td></tr></tbody></table></div>
+<div class="tabbox" role="region" tabindex="0" aria-label="Rate bounds by model">
+<table><caption>Bits per entry and the two one-sided test limits</caption>
+<thead><tr><th scope="col">Teacher</th><th scope="col">Actual</th><th scope="col">Mean floor</th><th scope="col">Mean gap</th><th scope="col">Gap upper</th><th scope="col">Max gap</th><th scope="col">KL ratio upper</th></tr></thead>
+<tbody><tr><th scope="row">GPT-2 small</th><td>8.00255</td><td>7.45958</td><td>0.54297</td><td>0.56482</td><td>0.69428</td><td>0.66475</td></tr><tr><th scope="row">Qwen3-0.6B</th><td>8.00084</td><td>7.56483</td><td>0.43601</td><td>0.44710</td><td>0.49288</td><td>0.63437</td></tr></tbody></table></div>
+<p class="small">Scroll wide tables horizontally. Reported gaps bound how much an optimal code might still save. Each upper limit uses the 98.75th percentile of 50,000 paired bootstrap resamples. Intervals are approximate. The proof for each saved record is deterministic.</p>
+<div class="field">
+<h3>The combined test passed.</h3>
+<p>Every record had to be within one bit per entry of its bound. Each mean gap and upper limit had to be below 0.65 bits. Both mean KL ratios and upper limits had to be below 0.80. We published the <a href="https://github.com/grapheneaffiliate/precisiongpt/commit/ce6eab29afa0a90f41bbf83472d041feab006cfe">test plan</a> first. The 32nd GPT-2 record exceeded an integer range. We kept all inputs and published the <a href="https://github.com/grapheneaffiliate/precisiongpt/commit/376506234231e5be2fe0c01bf668cbaebffec6ad">arithmetic extension</a> before resuming.</p>
+</div>
+</div></section>
+
+
+<section class="wrap" id="law">
+<p class="kicker"><i></i> 03 &nbsp; The cost of assuming independence</p>
+<h2>Use each number once.</h2>
+<p class="intro">Drawing probabilities independently allows repeats. Shuffling a fixed list keeps its exact counts. How far apart can the two information costs be? The worst difference per entry follows this order, with an explicit lower and upper constant.</p>
+<div class="formula" aria-label="Worst discrepancy per entry is of order the smaller of one and n squared times D to the negative one third power">
+<span>g(n, D) &nbsp;=&nbsp; min { 1, &nbsp;(n<sup>2</sup>D)<sup>−1/3</sup> }</span>
+</div>
+<div class="geometry interactive" hidden>
+<div class="geoInputs">
+<h3>Move the error target.</h3>
+<p>Here <i>n</i> is the number of entries and <i>D</i> is the total KL target in nats. This calculation uses no model measurements.</p>
+<label for="count">List size <output id="displayN"></output></label>
+<input id="count" type="range" min="15" max="20" value="16" step="1">
+<label for="tolerance">Total KL target <output id="displayD"></output></label>
+<input id="tolerance" type="range" min="-140" max="-20" value="-80" step="1">
+<p class="small" id="boundary"></p>
+</div>
+<div class="geoOutput">
+<div class="geoK">Order function &nbsp;g(n, D)</div><output id="valueG" aria-live="polite"></output>
+<svg role="img" aria-labelledby="curveTitle curveDesc" id="cubeChart" viewBox="0 0 440 215">
+<title id="curveTitle">Constant to inverse cube root</title><desc id="curveDesc"></desc><g id="cubeLayer"></g>
+</svg>
+<p class="small">Both axes use logarithmic scales. The worst gap lies between g / 64 and 12g nats per entry. The constants are loose.</p>
+</div>
+</div>
+<div class="field"><h3>When can the assumption matter?</h3>
+<p>As n grows, the worst discrepancy per entry vanishes exactly when n²D tends to infinity, for positive D up to 0.01. The bound compares the independent generalized KL information cost with either the shuffled-list information cost or the expected length of its best deterministic prefix code. It does not predict the error of any one network. <a href="cost.pdf">Read the 14-page derivation.</a></p>
+</div>
+<div class="field"><h3>Can a simple table ever win?</h3>
+<p>Yes. In one development example with 4,309 distinct probabilities, a single table needed at least 266 distinct values to match PGR4. Clustering the same logits while keeping every probability distinct dropped that number to 105. A 256-value table wins the second comparison. The result depends on the distribution. <a href="https://github.com/grapheneaffiliate/precisiongpt/blob/v1.1.0/research/v11/orbit/contrast.py">See both constructions.</a></p>
+</div>
+</section>
+<section class="panel" id="use"><div class="wrap">
+<p class="kicker"><i></i> 04 &nbsp; Run the checks</p>
+<h2>Proofs you can replay.</h2>
+<p class="intro">The Rates ZIP includes all 64 records in sorted order. Extract it and run the command below from its main directory with Python 3.12 and NumPy. It checks the saved proofs without downloading a model.</p>
+<pre><code>python orbit/widen.py results.py --verify</code></pre>
+<div class="buttons">
+<a class="button" href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Rates.zip">Records and proofs</a>
+<a class="button" href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Codec.zip">Offline encoder</a>
+</div>
+<ul class="links"><li><a href="orbit.pdf">Storage paper</a></li><li><a href="cost.pdf">Cube-root proof</a></li><li><a href="https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11/orbit">Source and guide</a></li><li><a href="https://github.com/grapheneaffiliate/precisiongpt/blob/v1.1.0/downloads/SHA256SUMS.txt">Checksums</a></li><li><a href="rate-card-v11.png" download>Share image</a></li></ul>
+<p class="small">These tests measure storage and distortion after prediction. They do not measure inference energy, training quality or hardware speed. The ranking of competitors can change for a decoder that knows the prompt or learns token patterns from other positions.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="./">Packed model study</a><span>Research notes 07–08 &nbsp; · &nbsp; December 2026</span><a href="rounding.html">Rounding and tables</a></div></footer>
+</body></html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One byte per outcome · PrecisionGPT</title>
+<meta name="description" content="A sharp rounding formula and a test of full-vocabulary prediction records on GPT-2 and Qwen3. Explore each comparison, the proof and a counterexample.">
+<link rel="canonical" href="https://grapheneaffiliate.github.io/precisiongpt/packed/rounding.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://grapheneaffiliate.github.io/precisiongpt/packed/rounding.html">
+<meta property="og:title" content="One byte per outcome">
+<meta property="og:description" content="Can an entire prediction fit in one byte per token ID and beat every 256-value table? Explore 96 tests and a proof.">
+<meta property="og:image" content="https://grapheneaffiliate.github.io/precisiongpt/packed/rounding-v11.png">
+<meta property="og:image:secure_url" content="https://grapheneaffiliate.github.io/precisiongpt/packed/rounding-v11.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One byte per outcome. A comparison of full-vocabulary prediction records on GPT-2 and Qwen3.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One byte per outcome">
+<meta name="twitter:description" content="Explore the sharp rounding formula and all 96 comparisons.">
+<meta name="twitter:image" content="https://grapheneaffiliate.github.io/precisiongpt/packed/rounding-v11.png">
+<meta name="theme-color" content="#0e3234">
+<link rel="icon" href="../allocation/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rounding.css">
+<script defer src="packets.js"></script>
+<script defer src="rounding.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to the research</a>
+<header><div class="wrap nav">
+<a href="./" class="brand"><svg aria-hidden="true" width="30" height="29" viewBox="0 0 30 29" fill="currentColor"><rect y="12" rx="2" width="7" height="15"/><rect x="10" y="2" rx="2" width="7" height="25"/><rect x="20" y="8" rx="2" width="7" height="19"/></svg> PrecisionGPT</a>
+<nav aria-label="On this page"><a href="#loss">Proof</a><a href="#records">Records</a><a href="#limits">Limits</a><a href="#use">Code</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">PrecisionGPT <span></span> Prediction storage</p>
+<h1>One byte <em>per outcome.</em></h1>
+<div class="lead">
+<p>Save a model’s entire next-token distribution, including unlikely tokens. Give each vocabulary entry one byte on average. Add a 16-byte header. Can it beat every shared table with 256 probability values?</p>
+<a class="button" href="#records">Explore all 96 records <span aria-hidden="true">↓</span></a>
+</div>
+<div class="summary">
+<div><strong>50,273</strong><p>Bytes per GPT-2 prediction</p></div>
+<div><strong>151,952</strong><p>Bytes per Qwen3 prediction</p></div>
+<div><strong>96 / 96</strong><p>Deterministic comparisons certified</p></div></div>
+<p class="heroNote">Conditional on these vectors and this comparison class. The records store completed predictions. <a href="./">See the separate weight and CPU study.</a></p><p class="nextNote"><a href="rate.html">Next · A storage bound for any prefix code</a> &nbsp; Try a smaller budget on 64 fresh predictions under uniform relabeling.</p>
+</div></div>
+
+<section class="wrap" id="loss">
+<div class="kicker">01 <i></i> The proof</div>
+<h2>Rounding changes the sum.</h2>
+<p class="intro">Round the second weight in (1, 2) to either 1 or 3 with equal probability. Divide by the new total. The first outcome now averages 37.5% instead of 33⅓%. Choose the two results in proportion to their totals, 2 and 4, and the mean is exactly right again.</p>
+<div class="geometry">
+<div class="geoInputs">
+<h3>Try the hardest grid.</h3>
+<p>We placed a log grid at the worst possible offset for two outcomes. Move the original probability or the gap between log weights. Two neighboring points tie for the lowest forward KL. A precise mix of them recovers the original probability in expectation.</p>
+<label for="prob">First outcome <output id="probText" for="prob">50%</output></label>
+<input id="prob" type="range" min="2" max="98" step="1" value="50">
+<label for="gap">Log step, d <output id="gapText" for="gap">2.1972</output></label>
+<input id="gap" type="range" min=".1" max="6" step="any" value="2.1972245773362196">
+<button type="button" id="reset">Reset example</button>
+</div>
+<div class="geoOutput" id="demo">
+<div class="geoK">First outcome probability</div>
+<div class="rail" aria-hidden="true">
+<div id="spread"></div>
+<i id="low"></i><i id="high"></i><i id="probPoint"></i>
+</div>
+<div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+<table><thead><tr><th>Stored state</th><th>Probability</th><th>Share of draws</th></tr></thead><tbody>
+<tr><td>Lower</td><td id="lowValue">25%</td><td id="lowWeight">50%</td></tr>
+<tr><td>Higher</td><td id="hiValue">75%</td><td id="hiWeight">50%</td></tr>
+<tr><th>Mean</th><td id="meanValue">50%</td><td>100%</td></tr>
+</tbody></table>
+<p class="small">Worst placement · forward KL in nats</p>
+<output class="amount" id="risk" for="prob gap" aria-live="polite">0.143841</output>
+<p id="roundLaws" class="small">Each possible result has the same loss here.</p>
+</div>
+</div>
+<div class="callout">
+<div><div class="kicker">The exact worst case</div>
+<p class="formula">R(p, d) = Φ(d) − ∑ p<sub>i</sub> Φ(dp<sub>i</sub>)</p>
+<p class="small">Φ(x) = ln[sinh(x/2) / (x/2)] with Φ(0) = 0</p></div>
+<div><p>For any positive distribution <em>p</em>, this is the largest possible loss of its nearest normalized log-grid point as the grid moves. Requiring the stored probabilities to have mean <em>p</em> leaves that worst expected loss unchanged.</p>
+<a href="phase.pdf#page=6">Derivation and equality cases ↗</a></div>
+</div>
+<details><summary>Where the original cubic equation returns</summary>
+<p>A group with probability mass P, conditional probabilities p, log range w and C equally spaced log levels contributes at most P·w²·(1 − ∑pᵢ³) / [24·(C − 1)²] to expected forward KL under the ideal rounding rule. Writing C = 2<sup>b</sup> gives the proposed finite-rate curve as a bound with an explicit coefficient. The packet uses integer tables, so it gets a separate check for every possible draw.</p>
+<p>The same rounding probabilities describe a channel on a circle. For n possible input locations, set Rₙ(d) = Φ(d) − Φ(d/n). Its maximum order-s Sibson information is [Rₙ(sd) − sRₙ(d)] / (s − 1), with the continuous limit at one. <a href="phase.pdf#page=13">See the channel theorem.</a></p>
+</details>
+</section>
+
+<section id="records" class="panel"><div class="wrap">
+<div class="kicker">02 <i></i> Source by source</div>
+<h2>What happened on real predictions?</h2>
+<p class="intro">Each point is a separate 64-token context from WikiText-2. A shared table may choose any 256 values for that context, with every value supplied for free. Our record uses different numbers of levels by group. It pays for every label and scale.</p>
+<div id="resultText"><p><strong>Deterministic records.</strong> The bounds certify 96 of 96 comparisons. The mean upper bound is 95.98% below the mean table floor on GPT-2 and 99.25% below it on Qwen3.</p><p><strong>Every possible unbiased draw.</strong> The bounds certify 96 of 96 comparisons. The mean upper bound is 93.44% below the mean table floor on GPT-2 and 98.92% below it on Qwen3.</p></div>
+<div id="explorer">
+<div class="choices"><label>Model<select id="panel"><option value="gpt2">GPT-2 small</option><option value="qwen3">Qwen3-0.6B</option></select></label>
+<label>Record type<select id="flavor"><option value="det">Deterministic</option><option value="draw">Unbiased · every draw</option></select></label>
+<label>Context<select id="case"></select></label></div>
+<div class="compare">
+<div>
+<div class="geoK" id="chartTitle">Packet ceiling / shared-table floor</div>
+<svg id="scatter" viewBox="0 0 520 245" role="img" aria-labelledby="scTitle scDesc"><title id="scTitle">Bound ratio across contexts</title><desc id="scDesc">Values below 1 show strict separation from the whole 256-value table class. The highlighted point is the chosen context.</desc>
+<g id="scGrid"></g><g id="scData"></g>
+</svg>
+<p class="small" id="panelNote"></p>
+</div>
+<div class="detail" aria-live="polite">
+<div class="geoK" id="recordKey">Selected context</div>
+<output class="amount" id="verdict"></output>
+<div id="boundFields"><div class="caseLine"><span>Packet upper bound</span><b id="upper"></b></div>
+<div class="caseLine"><span>Best table lower bound</span><b id="lower"></b></div>
+<div class="caseLine"><span id="measuredName">Measured KL</span><b id="real"></b></div>
+</div>
+<div id="threshold" hidden>
+<label for="kCap"><span>Test a table size</span><output id="kValue" for="kCap">256</output></label>
+<input id="kCap" type="range" min="1" max="3072" step="1" value="256">
+</div>
+<p class="small" id="description"></p><a id="raw">Download this record ↗</a>
+</div>
+</div>
+</div>
+<noscript>JavaScript is needed for the individual comparison selector. All records are available in the study download.</noscript>
+<p class="small">KL values are in millionths of a nat. Lower is better. An upper bound below a lower bound proves a comparison. A missed bound is inconclusive. Requiring strict wins on all examples and a 50% mean reduction on each panel was fixed before reading the scores. The two formats reuse the same contexts.</p>
+<details class="thresholdNote"><summary>How many values would a table actually need?</summary>
+<p>Select <strong>Smallest matching table</strong> above and move the slider. For each context we exhibit a table that matches or improves on the deterministic packet. For one fewer value, a verified bound excludes every table. The threshold calculation was added after the original test. It uses the same inputs.</p>
+<p><a href="cache.pdf#page=17">Read the inverse formula</a> or <a href="https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11/inverse">check the exact comparison</a>.</p></details>
+<div class="buttons"><a class="button" href="cache.pdf">Read the comparison</a><a href="phase.pdf#page=20">See the all-draw test ↗</a></div>
+</div></section>
+<section class="wrap" id="limits">
+<div class="kicker">03 <i></i> Boundary case</div>
+<h2>When a shared table wins.</h2>
+<p class="intro">A synthetic test exposed a weakness. We took 4,309 normally distributed logits and applied softmax. After trying several cuts, a table with 242 probability values beat both the deterministic record and one draw of the unbiased record.</p>
+<div class="losses">
+<div><b>13.41</b>Free table</div>
+<div><b>17.83</b>Deterministic</div>
+<div><b>19.34</b>One unbiased draw</div>
+</div>
+<p class="small">Forward KL in millionths of a nat. <a href="https://github.com/grapheneaffiliate/precisiongpt/blob/v1.1.0/research/v11/norm/boundary.py">Reproduce the synthetic example.</a></p>
+<div class="field"><h3>What this comparison leaves open</h3>
+<p>An arbitrary eight-bit format can also use groups, a predictive model or vector codes. These proofs concern the number of distinct probability values per source. A different representation can use more values on the same budget. This test gives no guarantee about a new document, a trained student, inference speed or energy.</p></div>
+</section>
+<section class="panel" id="use"><div class="wrap">
+<div class="kicker">04 <i></i> Run the code</div>
+<h2>Try it with NumPy.</h2>
+<p class="intro">After extracting the codec, run the demo from its directory with Python 3.12 and NumPy. It makes a synthetic distribution in memory. The optional integer verification uses a separate local C++ build.</p>
+<pre><code>python norm/cli.py demo --seed 17</code></pre>
+<div class="buttons">
+<a class="button" href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Codec.zip">Download the codec ↓</a>
+<a href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Study.zip">Full study and data ↓</a>
+<a href="https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11/norm">Source and guide ↗</a></div>
+<ul class="links"><li><a href="phase.pdf">Rounding and capacity</a></li><li><a href="cache.pdf">Shared-table comparison</a></li><li><a href="https://github.com/grapheneaffiliate/precisiongpt/tree/d75e847bd411bc48a8ef3f75af4e0367aa86082e/research/v11/norm">First protocol</a></li><li><a href="https://github.com/grapheneaffiliate/precisiongpt/tree/711993f17bcbb69925aafdcfbb3c8d9aa42a42fc/research/v11/phase">Second protocol</a></li></ul>
+</div></section>
+</main><footer><div class="wrap"><a href="./">← Packed inference</a><span>PrecisionGPT · v1.1.0 · December 2026</span><a href="rounding-v11.png">Share image</a></div></footer>
+</body></html>

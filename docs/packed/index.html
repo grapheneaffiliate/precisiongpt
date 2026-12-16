@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>What four bits can buy · PrecisionGPT</title>
+<meta name="description" content="One byte selects rounding offsets for 32 weights. Inspect five equal-size GPT-2 comparisons, the proof, nine papers and runnable CPU models.">
+<link rel="canonical" href="https://grapheneaffiliate.github.io/precisiongpt/packed/">
+<meta property="og:site_name" content="PrecisionGPT Research">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One byte for 32 rounding decisions · PrecisionGPT">
+<meta property="og:url" content="https://grapheneaffiliate.github.io/precisiongpt/packed/">
+<meta property="og:description" content="At the same file size, four Walsh bases lowered GPT-2 teacher KL by 14.24% against our strongest prior fit on 256 new C4 documents.">
+<meta property="og:image" content="https://grapheneaffiliate.github.io/precisiongpt/packed/equal-bytes-v11.png">
+<meta property="og:image:secure_url" content="https://grapheneaffiliate.github.io/precisiongpt/packed/equal-bytes-v11.png">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One byte for 32 offsets. On 256 documents, GPT-2 teacher KL fell from 0.02047 to 0.01755 nats per token. Each model occupies 205,805,888 bytes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One byte for 32 rounding decisions · PrecisionGPT">
+<meta name="twitter:description" content="A measured GPT-2 comparison with tuned controls, proofs and code.">
+<meta name="twitter:image" content="https://grapheneaffiliate.github.io/precisiongpt/packed/equal-bytes-v11.png">
+<meta name="twitter:image:alt" content="The four-basis model reduced GPT-2 teacher KL by 14.24% compared with our earlier fit at the same file size.">
+<meta name="theme-color" content="#123033">
+<link rel="icon" href="../allocation/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to the study</a>
+<header><div class="wrap nav">
+<a href="../" class="brand"><svg aria-hidden="true" width="30" height="29" viewBox="0 0 30 29" fill="currentColor"><rect y="12" rx="2" width="7" height="15"/><rect x="10" y="2" rx="2" width="7" height="25"/><rect x="20" y="8" rx="2" width="7" height="19"/></svg> PrecisionGPT</a>
+<nav aria-label="Study"><a href="#results">Results</a><a href="#try">Try a row</a><a href="#math">Math</a><a href="#download">Downloads</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Research series <span></span> 04 &nbsp; / &nbsp; Packed inference</p>
+<h1>What four bits can buy<br> <em>at the same file size.</em></h1>
+<div class="lead">
+<p>One byte picks a rounding pattern for 32 weights. On 256 fresh documents, four Walsh bases beat all five controls. Every compressed GPT-2 file took <strong>205,805,888 bytes.</strong></p>
+<a class="button" href="field.pdf">Read the result <span><svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></span></a>
+</div>
+<div class="summary"><div><strong>14.24%</strong><p>Lower KL than our best prior fit</p></div><div><strong>8.00%</strong><p>Lower KL than one Walsh basis</p></div><div><strong>0 bytes</strong><p>Added to the complete model file</p></div></div>
+<p class="heroNote">C4 validation · GPT-2 small · 16,384 next-token predictions. These figures measure distribution quality. Energy was unmeasured.</p><p class="nextNote"><a href="#offsets">The theorem and JPG</a> &nbsp; · &nbsp; <a href="#offset-download">Run the model</a> &nbsp; · &nbsp; <a href="rate.html">Explore the storage bound</a></p>
+</div></div>
+<section class="wrap" id="results">
+<div class="kicker">01 <i></i> Evidence</div>
+<h2>Change the comparison.</h2>
+<p class="intro">KL measures how far the model’s next-token probabilities move from the teacher. Lower is better. The baseline you choose changes what you can conclude.</p>
+<div class="chart">
+<div class="controls"><label for="pair">Compare models</label><select id="pair">
+<option value="field_signed">C4 · Four bases vs prior best</option>
+<option value="field_walsh">C4 · Four bases vs one</option>
+<option value="field_rows">C4 · Four bases vs row choice</option>
+<option value="field_affine">C4 · Four bases vs affine</option>
+<option value="field_stock">C4 · Four bases vs stock</option>
+<option value="stock">Paired model vs stock</option>
+<option value="two">Paired model vs tuned base</option>
+<option value="local">Coupled vs isolated allocator</option>
+<option value="row">Row choice vs tuned affine</option>
+<option value="matrix">Row choice vs matrix choice</option>
+<option value="compact">Compact model vs previous release</option>
+<option value="q_stock">Qwen3 · Row choice vs stock</option>
+<option value="q_affine">Qwen3 · Row choice vs affine</option>
+<option value="q_matrix">Qwen3 · Row choice vs matrix choice</option>
+<option value="signed_rows">C4 · Four matrices vs row choice</option>
+<option value="signed_matrix">C4 · Four matrices vs matrix choice</option>
+<option value="signed_affine">C4 · Four matrices vs affine</option>
+<option value="signed_stock">C4 · Four matrices vs stock</option>
+<option value="locked_gpt2_affine">C4 · GPT-2 rows vs affine</option>
+<option value="locked_gpt2_six">C4 · GPT-2 rows vs six modes</option>
+<option value="locked_gpt2_matrix">C4 · GPT-2 rows vs matrix choice</option>
+<option value="locked_qwen3_affine">C4 · Qwen3 rows vs affine</option>
+<option value="locked_qwen3_six">C4 · Qwen3 rows vs six modes</option>
+<option value="locked_qwen3_matrix">C4 · Qwen3 rows vs matrix choice</option>
+</select></div>
+<div class="chartGrid">
+<div>
+<div class="barTitle"><span id="baseName">Four-matrix policy</span><b id="baseKL">0.02047</b></div>
+<div class="track"><div id="baseWidth"></div></div>
+<div class="barTitle"><span id="newName">Four Walsh bases</span><b id="newKL">0.01755</b></div>
+<div class="track"><div id="newWidth"></div></div>
+<div class="small" id="metric">Mean teacher KL in nats per prediction · 205,805,888 bytes each</div>
+</div>
+<div class="result" aria-live="polite"><p id="delta">14.24% lower</p><b id="interval">Adjusted 95% interval, 10.57% to 17.46% lower</b><p id="comment">The earlier policy used a different codec in four of 48 projections. The four-base comparison held the total bytes fixed.</p></div>
+</div>
+</div>
+<noscript><p>Enable JavaScript to change the comparison or edit a row. All measured results are also in the linked papers.</p></noscript>
+<details><summary>How the comparison was measured</summary>
+<p>Only the 48 transformer projections use the four-bit code budget. Metadata brings their storage to 4.5 bits per weight. All 52 other fixed tensors, including the tied FP32 vocabulary, are byte-identical. Existing projection biases may be refitted. Program code, tokenizer and working memory are separate.</p>
+<p>We used the same four CPU threads, batch size one and 64-token contexts for each arm. The interval resamples complete windows in pairs. Secondary comparisons use Bonferroni adjustment across four primary-study controls or eight extension controls. The first C4 follow-up adjusts its four planned comparisons separately. The larger C4 follow-up adjusts six planned ratios across two models. Its stock result is descriptive. The new C4 test compares four Walsh bases to five controls. The adjusted upper KL ratio had to be below 0.95 for every earlier model and below 1.00 for the one-basis control. The compact model has its own test windows, its own byte count and quantized vocabulary.</p>
+<p>On the separate last-word task, the row model scored 166 of 545 and stock scored 155. The difference was inconclusive. The research runtime and downloadable executables use different numerical paths. The paper reports them separately.</p>
+</details>
+<div class="offsets" id="offsets">
+<div><div class="kicker">Theorem <i></i> 09</div><h3>How much of a fifth bit fits in a byte?</h3>
+<p>At a fixed scale, each weight can use either of two offsets. Give every weight its own bit and it can choose the better one. The gap from random choices is the potential gain.</p>
+<p>With just eight shared bits, our design captures <strong>at least a quarter</strong> of that gain for any 32 additive losses. No set of four quadratic Walsh bases can guarantee more. A direct proof uses six-point sets in a plane of 16 points. A separate computer check uses 1,413 integer certificates.</p>
+<p>The held-out result comes from a separate test. The new model made <strong>5,166</strong> correct next-token predictions, seven fewer than our prior four-matrix fit. Its lower KL means a closer match to the teacher’s probabilities.</p>
+<p><a href="../PrecisionGPT-Full-Proof.jpg" download>Full proof · 3600 × 5400 JPG ↓</a></p><p><a href="field.pdf#page=11">Geometric proof</a> &nbsp; · &nbsp; <a href="https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11/field">Verify the result</a></p></div>
+<figure><a href="../PrecisionGPT-Theorem.jpg" download><img width="2160" height="2700" src="../PrecisionGPT-Theorem.jpg" alt="One byte selects offsets for 32 weights. The four-base method lowered KL by 14.24 percent against the prior four-matrix fit."><span>Download the poster · 2160 × 2700 JPG ↓</span></a></figure>
+</div>
+<div class="field"><h3>What happened on new text?</h3><p>In a separate C4 test, the row selector passed four of six comparisons. It beat all three controls on Qwen3 and the six-mode control on GPT-2. The GPT-2 comparisons with fitted affine and matrix selection were inconclusive after adjustment, so the joint test failed. No perplexity warning fired. GPT-2 used 3,072 documents and Qwen3-0.6B used 1,024. See <a href="packed.pdf#page=21">pages 21–22</a> for all six comparisons. The 256-document test of the four bases used a different C4 shard.</p></div>
+</section>
+<section id="try" class="panel"><div class="wrap">
+<div class="kicker">02 <i></i> A real decision</div>
+<h2>Try a GPT-2 row.</h2>
+<p class="intro">Each button represents two groups of 32 weights. Cycle through 4/4, 3/5 or 5/3. The pair always takes 36 bytes. Moving a bit between groups can help or hurt another pair on the same row.</p>
+<div class="rowbox">
+<div class="meta"><b>Block 1 · attention output · row 266</b><span>432 bytes in every configuration</span></div>
+<div id="pairs" aria-label="Bit widths for 12 weight pairs"></div>
+<div class="actions"><button id="flat">All four-bit</button><button id="isolated">Pick separately</button><button id="opt">Load exact minimum</button><button id="brute">Check all 531,441</button></div>
+<div class="rowResult" aria-live="polite"><div><span class="small">Change in the row objective</span><strong id="rowCost">0</strong></div>
+<p id="status">The initial row is the reference. Smaller values are better.</p></div>
+<div id="enumerated" role="status"></div>
+</div>
+<p class="small">This row was chosen for a large disagreement between independent and coupled choices. The computation uses exact integers for the rounded reconstruction objective. Its units differ from end-to-end KL. <a href="https://github.com/grapheneaffiliate/precisiongpt/blob/v1.1.0/research/v11/price/gpt2-row.json">Inspect the cost table <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a></p>
+</div></section>
+<section id="math" class="wrap">
+<div class="kicker">03 <i></i> The mathematics</div>
+<h2>When do more choices help?</h2>
+<p class="intro">The continuous theory, the packed search and the measured model answer different questions. Each paper includes a way to check its main result.</p>
+<div class="papers">
+<a href="splitting.pdf"><div class="badge">Theory <b>01 <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></b></div><h3>When does splitting have diminishing returns?</h3><p>A necessary and sufficient condition, an exact four-variable counterexample and a convergent solver for unequal exponents.</p><span>Read the PDF</span></a>
+<a href="packed.pdf"><div class="badge">Experiment <b>02 <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></b></div><h3>What can four bits buy?</h3><p>Bit packing, paired tests, the discrete search certificate and the cases where the strongest tuned controls won.</p><span>Read the PDF</span></a>
+<a href="secants.pdf"><div class="badge">Finite changes <b>03 <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></b></div><h3>Which rows changed the answer?</h3><p>A sharp logarithmic-mean bound, a three-outcome example and a test of whether exact accounting helps choose swaps.</p><span>Read the PDF</span></a>
+<a href="matrix.pdf"><div class="badge">Matrix inequality <b>04 <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></b></div><h3>What changes with noncommuting fields?</h3><p>Two worst-case scales, a sharper asymptotic formula and an exact binary result for sign perturbations.</p><span>Read the PDF</span></a>
+<a href="cache.pdf"><div class="badge">Prediction storage <b>05 <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></b></div><h3>Can one byte beat every scalar table?</h3><p>Full-support records on two teachers, compared with every single table of up to 256 output values.</p><span>Read the PDF</span></a>
+<a href="phase.pdf"><div class="badge">Rounding and information <b>06 <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></b></div><h3>Can rounding preserve the mean?</h3><p>A shared random phase, a sharp worst-case formula and a connection to channel capacity at every positive order.</p><span>Read the PDF</span></a>
+<a href="orbit.pdf"><div class="badge">Information theory <b>07 <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></b></div><h3>What does it cost to put the probabilities back?</h3><p>A lower bound for any prefix code under uniform relabeling and an encoder tested on 64 new records.</p><span>Read the PDF</span></a>
+<a href="cost.pdf"><div class="badge">A sharp order bound <b>08 <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></b></div><h3>The cost of assuming independence</h3><p>How the worst discrepancy between two optimized costs depends on list size and total error.</p><span>Read the PDF</span></a>
+<a href="field.pdf"><div class="badge">Weight quantization <b>09 <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></b></div><h3>One byte for 32 offsets</h3><p>The sharp quarter guarantee, the exact certificates and the five-control GPT-2 experiment.</p><span>Read the PDF</span></a>
+</div>
+<div class="field"><h3>How many bits could a better code save?</h3><p><a href="rate.html">Explore the rate bound for a shuffled list</a> and its 64 proofs. Change the storage budget and see the minimum mean loss it implies. A separate worst-case theorem explains when treating positions as independent can be costly.</p></div>
+<div class="field" id="cache"><h3>Explore the prediction records</h3>
+<p>Each model has already produced its probabilities. A second experiment compresses that complete distribution, including the least likely tokens. <a href="rounding.html">Move the grid, inspect 96 certificates and see a counterexample.</a></p></div>
+<div class="geometry" id="bound">
+<div class="geoInputs">
+<div class="kicker">Paper 03 <i></i> Interactive proof</div>
+<h3>A worst case in three outcomes</h3>
+<p>Two formulas can agree on the change in KL between two models yet disagree about a third. How much extra error can the explicit logarithmic mean introduce compared with the best one-sided guarantee?</p>
+<label for="gr">Largest allowed absolute log ratio <output id="grv" for="gr">2.0</output></label>
+<input type="range" id="gr" min="0.1" max="8" step=".1" value="2">
+<label for="gb">Chernoff information limit <output id="gbv" for="gb">0.010 nats</output></label>
+<input type="range" id="gb" min="-5" max=".5" step=".1" value="-2">
+</div>
+<div class="geoOutput">
+<div class="geoK">Sharp excess bound in nats</div>
+<output id="excess" for="gr gb" aria-live="polite">0.00026265</output>
+<div class="geoK">Two distributions that attain it</div>
+<table aria-label="Probabilities at the worst case"><thead><tr><th scope="col">Outcome</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead>
+<tbody id="witness"></tbody></table>
+<p class="small" id="gtxt"></p>
+<p class="small">The bound concerns extrapolation at the output layer. <a href="secants.pdf#page=5">See the proof on pages 5–7.</a></p>
+</div></div>
+<div id="matrix" class="geometry">
+<div class="geoInputs">
+<div class="kicker">Supplement 04 <i></i> Matrix inequality</div>
+<h3>What changes when order matters?</h3>
+<p>Two opposite perturbations cancel to first order. If a matrix and its perturbation commute, the relative entropy falls at least as fast as the fourth power of the field strength <em>h</em>. With noncommuting matrices, a nearly empty state can absorb a tiny rotation. The worst-case scale changes.</p>
+<label for="logfield">Log inverse strength, L <output for="logfield" id="logl">100</output></label>
+<input type="range" id="logfield" min=".30103" step="any" max="5" value="2">
+<p class="small">Here L = ln(1/h). Move right to make the perturbation weaker. The reference state changes with it. <a href="matrix.pdf">Read the proof and the two-state example.</a></p>
+<p class="small">A sharper formula sets h = 2A exp(−A/2) on the branch A &gt; 2. It predicts the unrestricted supremum up to a smaller-order remainder. <a href="matrix.pdf#page=11">See page 11</a> and the <a href="matrix.pdf#page=25">balanced sign case</a>.</p>
+</div>
+<div class="geoOutput matrixChart">
+<div class="geoK">Relative entropy scaled by L / h²</div>
+<output id="observed" for="logfield" aria-live="polite">0.116886</output>
+<svg viewBox="0 0 390 183" role="img" aria-labelledby="curveTitle curveDesc">
+<title id="curveTitle">The two-state example approaches one eighth</title>
+<desc id="curveDesc">The horizontal axis uses a logarithmic scale for L. The curve increases from about zero to the predicted limit, 0.125.</desc>
+<path d="M18 17H342" stroke="#8c4214" fill="none" stroke-width="1.5" stroke-dasharray="5 4"></path>
+<text x="354" y="5" text-anchor="end" fill="#803a13">⅛ limit</text>
+<path d="M18 17V144H342" fill="none" stroke="#7a9a96" stroke-width="1.3"></path>
+<path id="shape" fill="none" stroke="#006856" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"></path>
+<path id="vertical" fill="none" stroke="#378573" stroke-width="1.3" stroke-dasharray="3 3"></path>
+<circle id="moving" cx="132" cy="24" r="6.3" fill="#0c3238" stroke="white" stroke-width="2.5"></circle>
+<g fill="#3f575a"><text x="18" y="166" text-anchor="middle">2</text><text x="135.15" y="166" text-anchor="middle">100</text><text x="342" y="166" text-anchor="middle">100,000</text></g>
+</svg>
+<p class="small">The dot uses log gap 4L. The refined example below uses gap 2A. Both have limiting value 0.125.</p>
+<table aria-label="Refined two-state comparison"><tbody>
+<tr><th>Refined example</th><td id="refined"></td></tr>
+<tr><th>Scaled formula</th><td id="asymptotic"></td></tr>
+</tbody></table>
+<p class="small">The finite-field example is a lower bound. The formula is asymptotic. Neither measures hardware energy.</p>
+</div>
+</div>
+<div class="field"><h3>From continuous widths to real files</h3><p>The continuous theorem says when one more split is worth less than the last. A real file must also store the decision. We found room inside the scale fields for a reversible row choice. That saves file space compared with separate tags, while runtime dispatch still has a cost.</p></div>
+</section>
+<section class="panel" id="download"><div class="wrap">
+<div class="kicker">04 <i></i> Reproduction</div>
+<h2>Run the smaller CPU model.</h2>
+<p class="intro">The practical version uses a 92,422,912-byte model. On its own test it lowered teacher KL by 33.99% relative to the previous release at the same size. The CPU download includes the model, tokenizer, source code and both local programs.</p>
+<div class="buttons"><a class="button" href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-CPU-x64.zip">Windows + Linux x64 · 94.2 MB <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4V20M5 13L12 20L19 13"/></svg></a><a class="button" href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Study.zip">Papers + data <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4V20M5 13L12 20L19 13"/></svg></a>
+<a href="https://github.com/grapheneaffiliate/precisiongpt/releases/tag/v1.1.0">All files and hashes <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a></div>
+<p class="small">Extract the CPU archive. Open <code>PrecisionGPT.exe</code> on Windows or run <code>./PrecisionGPT-Linux</code> on Linux. Use a Haswell-class x86-64 CPU with AVX2, FMA, F16C, BMI1, BMI2, LZCNT and POPCNT. Windows was tested under Wine on Linux. These builds are unsigned. Keep your security settings enabled. GPT-2 completes text and can generate inaccurate or offensive material.</p>
+<div class="field" id="offset-download"><h3>Get the four-base model and control</h3>
+<p>Download the <a href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Field.zip">separate 94.1 MB kit</a>. Extract it and run <code>python recover.py --download field</code> with Python 3.11 or newer. This fetches the pinned GPT-2 source and verifies the complete 205,805,888-byte model. Use the program in this kit with <code>--model field.bin</code>. Its one-basis control and exact mathematical verifier are also included.</p></div>
+<div class="field" id="energy"><h3>Can it save energy on your processor?</h3>
+<p>We have no metered result for this code. The <a href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Meter.zip">optional CPU measurement kit</a> runs paired prompts. Extract it beside the CPU kit and read START-HERE.txt. It separates prompt processing from cached generation. Hardware counters or an aligned package-power trace are required for joules. A timing-only run cannot verify an energy saving. <a href="packed.pdf#page=17">See the measurement boundary and the public trace comparison.</a></p></div>
+<div class="field"><h3>Build the 205.8 MB comparison files</h3>
+<p>The optional <a href="https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Models.zip">research model kit</a> contains the calibrated projection data. With Python 3.11 or newer, run <code>python recover.py --download rows</code> in its extracted folder. This fetches the 548 MB GPT-2 checkpoint, restores the unchanged tensors and verifies the full model hash. You can also supply your own pinned copy.</p></div>
+<ul class="links"><li><a href="https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11">Source and reproduction guide</a></li><li><a href="https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11/levels/data">Paired test data</a></li><li><a href="equal-bytes-v11.png" download>Share image</a></li></ul>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="../"><svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5L4 12L11 19"/></svg> PrecisionGPT</a><span>Research release 1.1.0 &nbsp; · &nbsp; December 2026</span><a href="https://github.com/grapheneaffiliate/precisiongpt">GitHub <svg aria-hidden="true" style="height:1em;width:1em;vertical-align:-.12em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a></div></footer>
+</body></html>

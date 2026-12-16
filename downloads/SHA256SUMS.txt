@@ -1,0 +1,7 @@
+a58d875a635fb9d48f8e6570681f5d5013150e95fda7d4fa8b611e1c0967a41d  PrecisionGPT-v1.1.0-CPU-x64.zip
+6dfa4c54aaa3c39615b9189a67e5598ed07a9b12d749ba8933894384513e95df  PrecisionGPT-v1.1.0-Meter.zip
+1f1a1bb99fbe93ccf918ed5adabef855adbfeb40649ac9e2377cb56b8af3cfc6  PrecisionGPT-v1.1.0-Models.zip
+c154946c8706c5bb6ecd95051affa2312899478ae995e0d441f2a586a284d56c  PrecisionGPT-v1.1.0-Field.zip
+b3b2bb6de7952f81f928846a75417e72f4b4b0f489cf0583aa3424b363ae751c  PrecisionGPT-v1.1.0-Study.zip
+8c324e5325892478bdaaa4643e11bfbb43d0f64460ec239954b57f79c8fc75d3  PrecisionGPT-v1.1.0-Codec.zip
+3a504bb9baf9bb1d3ace6709b523550f1a4b33eb5cdd6402e1093d1367c8e6bc  PrecisionGPT-v1.1.0-Rates.zip
