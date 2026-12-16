@@ -1,0 +1,55 @@
+{
+  "sha256": {
+    "PrecisionGPT-Linux": "787984511931b9130146efd1d0908607c62dc3407b658bdaee94a74eb5bf663b",
+    "PrecisionGPT.exe": "e5858f7d1c405e1d3f2306abb0c29d29f4a88aa0dc2f1097ae63bec6049a8907",
+    "tokens.bin": "26d5410b9b4220bee935a1264c7d92228cf852e79bb88a37a27e3721c01dd785"
+  },
+  "prompt": "Beyond the river",
+  "options": "--threads 4 --count 8 --fixed --ids",
+  "tokens": {
+    "field": {
+      "linux": [
+        11,
+        262,
+        7850,
+        318,
+        257,
+        845,
+        4950,
+        1295
+      ],
+      "wine": [
+        11,
+        262,
+        7850,
+        318,
+        257,
+        845,
+        4950,
+        1295
+      ]
+    },
+    "walsh": {
+      "linux": [
+        11,
+        262,
+        7850,
+        318,
+        257,
+        845,
+        4950,
+        1295
+      ],
+      "wine": [
+        11,
+        262,
+        7850,
+        318,
+        257,
+        845,
+        4950,
+        1295
+      ]
+    }
+  }
+}

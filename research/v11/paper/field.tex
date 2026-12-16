@@ -1,0 +1,213 @@
+\input{style.tex}
+\newcommand{\paperid}{09}
+\newcommand{\headname}{A sharp guarantee for 256 rounding patterns}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\adv}{\mathcal A}
+\newcommand{\opt}{L_{\rm free}}
+\newcommand{\avg}{L_{\rm avg}}
+\newcommand{\cod}{L_{\rm code}}
+\linespread{1.095}
+\beginpaper
+\artitle{How much of a fifth bit fits in one byte?}{FIXED-SIZE WEIGHT QUANTIZATION \quad / \quad 09}{How much of a fifth bit\\fits in one byte?}
+
+Suppose a block contains 32 weights. Each weight already has four bits. A fifth bit could let each weight choose which way to shift its grid. We have room for only eight of those 32 extra bits. How much of the possible reduction in loss can one shared byte guarantee?
+
+\panel{\key{One quarter, with a sharp class restriction.} Among all unions of four quadratically modulated Walsh bases with both signs, an explicit set of 256 patterns guarantees the optimal worst-case fraction. For $H$ the unnormalized Walsh transform on $\F_2^5$,
+\[
+ \boxed{\displaystyle\max_{|\cB|=4}\ \inf_{d\in\mathbb R^{32}\setminus\{0\}}
+ \frac{\max_{Q\in\cB}\|H((-1)^Q\odot d)\|_\infty}{\|d\|_1}=\frac14.}
+\]
+Here $Q$ is any binary polynomial of degree at most two. The real number $d_i$ is the difference in cost between two scalar choices at position $i$.}
+
+\sub{What the fraction measures}
+The denominator measures how much all 32 independent offsets could improve on a fair coin at each coordinate. An optimal shared pattern recovers at least a quarter of that improvement. The proof applies to arbitrary real cost differences, including highly unequal penalties for the 32 coordinates. A counting argument limits every design. Integer witnesses certify the matching construction.
+
+\sub{How it becomes a model}
+We divide the usual two scale bytes into one scale byte and one pattern byte. With the 16 bytes of nibbles, each group still takes 18 bytes. A CPU kernel evaluates this representation directly. A fixed-size GPT-2 experiment compares it with four previous codecs and a one-basis ablation.
+
+\input{fieldlead.tex}
+\note{The fraction is a local guarantee for additive costs at a fixed scale. End-to-end KL, prediction accuracy, latency and joules require separate evidence.}
+
+\topic{02}{From two scalar losses to four transforms}{THE ENCODING RULE}
+For each position $i$, suppose the two possible grid offsets give losses $e_i^+,e_i^-$ after optimizing the local nibble. Define
+\[
+ d_i=e_i^+-e_i^-,\quad \avg=\tfrac12\sum_i(e_i^++e_i^-),\quad
+ \opt=\sum_i\min\{e_i^+,e_i^-\}.
+\]
+For any sign pattern $\sigma$ the cost is $\avg+\sigma\T d/2$. In particular $\opt=\avg-\|d\|_1/2$. The all-zero difference case is an exact tie.
+
+\sub{One index, three fields}
+Identify $i$ with $x\in\F_2^5$. Two bits choose a quadratic $Q$, five bits select $a\in\F_2^5$ and one bit gives an overall sign $b$. The $x$ entry of this row is
+\[
+ \sigma_x=(-1)^{Q(x)+a\cdot x+b}.
+\]
+A linear or constant term of $Q$ can be absorbed into $(a,b)$. The best $b$ changes any correlation to its negative magnitude. Therefore
+\[
+ \cod=\avg-\tfrac12\adv_\cB(d),\qquad
+ \adv_\cB(d)=\max_{Q\in\cB}\left\|H\left((-1)^Q\odot d\right)\right\|_\infty .
+\]
+This is an exact search. Each length-32 Walsh transform has five stages of 16 sum-and-difference butterflies. The four transforms take 640 additions or subtractions after the scalar losses and sign changes, followed by a maximum search. Evaluating 256 dense length-32 inner products would involve 8,192 signed terms.
+
+\panel{\key{The guarantee in loss units.} For the chosen design,
+\[
+ \cod\le\avg-\frac{\|d\|_1}{8}=\frac34\avg+\frac14\opt.
+\]
+For example, if one choice costs zero and the other costs one at every coordinate, a pattern with at most 12 mistakes always exists. The sharp example on page 5 needs all 12.}
+
+\note{The construction also applies to unequal mistakes, which is where a Hamming radius alone is insufficient. This result need not improve on an alternative codec with different scales or different candidate values.}
+
+\topic{03}{Why a better worst-case fraction is impossible}{A COUNTING PROOF}
+The argument applies to every choice of the four polynomials. Their polar forms are alternating $5$-by-$5$ binary matrices. A quadratic $q$ has polar form
+\[
+ B_q(x,y)=q(x+y)+q(x)+q(y)+q(0)
+\]
+over $\F_2$. Each of the ten unordered pairs of distinct coordinates specifies one upper-triangular coefficient. Thus there are $2^{10}=1,024$ possible polar forms, each realized by a quadratic.
+
+\sub{Only 156 of them have rank below four}
+Alternating forms have even rank, as follows by splitting off a symplectic plane whenever the form is nonzero. Every rank-two form is $u(x)v(y)+u(y)v(x)$ for two independent linear functionals $u,v$. Its image in the dual is their plane, and each ordered basis of that plane gives the same form since every invertible binary two-by-two matrix has determinant one. This counts
+\[
+ \frac{(2^5-1)(2^5-2)}{(2^2-1)(2^2-2)}=155
+\]
+rank-two forms. Include the zero form. Each prescribed $Q$ forbids only 156 common shifts if we require $B_Q+B_q$ to have rank four. Since $4\cdot156<1,024$, some $q$ satisfies all four requirements at once.
+
+\sub{Each shifted transform has peak eight}
+Put $d_x=(-1)^{q(x)}$. For $f=q+Q$ and a character $a$, square its Walsh coefficient and substitute $y=x+h$ in the double sum.
+\[
+ \left|\sum_x(-1)^{f(x)+a\cdot x}\right|^2
+ =32\sum_{h\in\ker B_f}(-1)^{f(h)+f(0)+a\cdot h}.
+\]
+Summing the linear character in $x$ kills every $h$ outside the radical. Rank four leaves two elements, so each squared coefficient is 0 or 64. Some coefficient is nonzero since $H$ is invertible. The peak is 8 and $\|d\|_1=32$.
+
+\panel{The upper bound already holds with equal error magnitudes. The same argument works with as many as six quadratics. We make no claim that a general dictionary of 256 unrelated sign patterns faces this obstruction.}
+
+\topic{04}{A design that reaches the limit}{THE LOWER BOUND}
+Use the polynomial basis of $\F_4=\F_2[z]/(z^2+z+1)$. Write a position as $(u,v,t)\in\F_4^2\times\F_2$. The first two bits encode the coefficients of $u$ in order $1,z$, the next two encode $v$ and the fifth is $t$. If $[w]$ denotes the coordinate pair of $w$, use
+\[
+ Q_\beta(u,v,t)=\beta\cdot[uv],\qquad \beta\in\F_2^2.
+\]
+These four quadratics differ by nonzero bilinear forms. No two are equal modulo affine functions, so all 256 sign patterns are distinct.
+
+\sub{Reducing the lower bound by half}
+On the 16 pairs $(u,v)$, let $A$ be the matrix of all 128 corresponding signed rows, including the 16 linear characters per $\beta$ and their negatives. Define
+\[
+ P=\{h\in\mathbb R^{16}:Ah\le\mathbf1\},\qquad
+ F(S)=\max_{h\in P}\sum_{i\in S}|h_i|.
+\]
+The set $P$ is bounded since it includes constraints on both signs of every ordinary Walsh coefficient. Write $d=(a,b)$ by its two $t$ slices. The linear character of $t$ chooses addition or subtraction, hence
+\[
+ \adv_\cB(d)\le1\quad\Longleftrightarrow\quad
+ h=a+b\in P,\quad k=a-b\in P .
+\]
+Since $(|x+y|+|x-y|)/2=\max(|x|,|y|)$, the exact reciprocal guarantee is
+\[
+ \boxed{\sup_{\adv_\cB(d)\le1}\|d\|_1
+ =\max_{h,k\in P}\sum_{i=1}^{16}\max\{|h_i|,|k_i|\}
+ =\max_{S\subseteq[16]}[F(S)+F(S^c)].}
+\]
+At each coordinate assign the larger absolute value to its slice. Once the assignment is fixed, the two constrained maximizations are independent.
+
+\panel{The remaining maximum is exactly four. Page 5 gives the finite proof and an independent tight example. By homogeneity the transformed peak is always at least $\|d\|_1/4$. Together with the counting argument this proves the minimax equality.}
+
+\topic{05}{Checking all real cost differences with integers}{FINITE CERTIFICATES}
+For fixed $S$, expand the absolute values by maximizing $v\T h$ over all $v$ with entries $\pm1$ on $S$ and zero elsewhere. Each signed problem is a linear program over $P$. Its maximum is verified by integers $D>0$, $x$ and $y$ satisfying
+\[
+ Ax\le D\mathbf1,\quad y\ge0,\quad A\T y=Dv,\quad
+ v\T x=\mathbf1\T y .
+\]
+Indeed $v\T h=y\T Ah/D\le\mathbf1\T y/D$ for all feasible $h$, and equality holds at $h=x/D$. Numerical optimization only proposes witnesses.
+
+\sub{Why the replay has 1,413 objectives}
+The verifier enumerates the $2^{16}$ subsets. It checks that each of five coordinate permutations preserves the entire sign matrix as a set of rows. The permutations translate $u$ by 1, swap $u,v$, multiply $u$ by $z$, replace $u$ by $u+v$, or square both field elements. Closing subsets under these generators leaves 72 orbits. The complementary subset is looked up separately in this list.
+
+On each representative, the verifier exhausts sign assignments modulo multiplication by rows of $A$. It checks closure of the row set under multiplication, which proves that these diagonal sign changes preserve $P$. The resulting 1,413 integer primal and dual checks give maximum complementary sum four. The full table, all denominator checks and all subset reductions are in \file{field/cover.py}{cover.py} and \file{field/cover.json}{cover.json}.
+
+\sub{An extremizer in 32 signs}
+Take $d_x=(-1)^{x_0x_4+x_2x_3}$. Directly taking its dot products with the 256 patterns gives peak 8. This costs 12 unit mistakes and reaches the bound. Such costs arise from an actual two-grid problem by choosing each input on the preferred grid and scaling the common squared mistake to one.
+
+\panel{\key{Independent upper check.} \file{field/upper.py}{upper.py} also finds a witness supported on 16 of the 32 positions for every four-base choice. Translate away the first form and reduce the second to one of three canonical ranks. Across $3\cdot1,024^2$ cases, a hyperplane and a four-variable quadratic shift make all four restricted peaks equal to 4. The counting proof on page 3 suffices without this computation.}
+
+
+\topic{06}{Fitting 32 weights into 18 bytes}{THE DECODER}
+A standard signed four-bit block spends 16 bytes on nibbles and two on a half-precision scale. Our format spends one byte on a restricted magnitude and one on a shared pattern. It retains 16 bytes of nibbles. The CPU expands the group according to
+\[
+ \widehat w_i=s_k(4q_i-30+\sigma_i),\qquad
+ q_i\in\{0,\ldots,15\},\quad \sigma_i\in\{-1,+1\}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=.32cm,y=1cm]
+\fill[jade] (0,0) rectangle (2,1);
+\fill[copper] (2,0) rectangle (4,1);
+\fill[ink] (4,0) rectangle (36,1);
+\node[white] at (1,.5) {$k$};
+\node[white] at (3,.5) {$m$};
+\node[white] at (20,.52) {\small\sffamily 16 bytes \quad / \quad two nibbles per byte};
+\node[anchor=west] at (0,-.44) {\small\sffamily 1 scale byte \quad + \quad 1 pattern byte \quad + \quad 16 payload bytes};
+\end{tikzpicture}
+\end{center}
+
+\sub{Every bit has a defined role}
+Read $k$ as an unsigned integer from 1 to 255 and interpret $64k$ as the bit pattern of a positive IEEE binary16 number $s_k$. Zero is invalid. In $m$, bits 0--4 carry the linear character, bit 5 gives the overall sign and bits 6--7 select $\beta$. For $0\le i<16$, the low and high halves of payload byte $i$ carry $q_i$ and $q_{i+16}$. Together the two offsets cover the 32 odd integers from $-31$ to $31$. The sharing rule prevents independent access to every combination.
+
+\sub{Running the model}
+A fixed 8,192-byte table of offsets follows directly from the formula. Its bytes belong to the executable. There are no trained table values or hidden side files. The AVX2 code shifts masked nibbles, adds a row of offsets, and dots the resulting signed bytes with Q8\_0 activation codes. With magnitudes at most 31 and 127 the absolute pair sum is at most $2\cdot31\cdot127=7,874$, below the signed 16-bit saturation point. Floating-point scaling and accumulation still take place.
+
+\panel{At 4.5 stored bits per projection weight, 84,934,656 weights occupy 47,775,744 bytes. With the tied vocabulary stored once, all other parameters, headers and padding included, each complete compressed model takes \textbf{205,805,888 bytes}. Executable, tokenizer, working memory and caches are separate.}
+
+\topic{07}{Where the exact guarantee ends}{FITTING WITH CORRELATED ACTIVATIONS}
+Consider one output row. Let $X$ contain centered teacher activations and $U$ the centered Q8\_0 inputs actually used by the kernel, with $n$ calibration positions. Eliminating the free intercept gives the regularized objective
+\[
+ J(z)=\frac1n\|Uz-Xw\|_2^2+
+ 0.12\,(z-w)\T\operatorname{diag}(X\T X/n)(z-w).
+\]
+Restore the difference of the uncentered output means in the existing bias field. In finite precision we evaluate the packed output explicitly on calibration rows to check the fit. This criterion is local, without a fitted conversion to prediction KL.
+
+\sub{A block step}
+Let $g=\nabla J(z)/2$ and $H=\nabla^2 J(z)/2$. For a 32-position block $B$, the change from adding $a$ on the block is
+\[
+ 2g_B\T a+a\T H_{BB}a .
+\]
+If $H_{BB}$ is positive definite, complete the square about $z_B-H_{BB}^{-1}g_B$. With its diagonal as cost weights, the scalar loss at either offset is the best of 16 squared errors at that scale. The transform search is exact for these two sets of losses.
+
+\sub{How the full candidate is chosen}
+Start from $z=w$. At each step search at most 21 scale indices around the nearest scale to the target's largest absolute entry divided by 30. Retain the four best diagonal proposals, one per scale. Re-evaluate the actual block quadratic, including off-diagonal entries. For each proposal allow up to eight decreasing coordinate changes followed by a scale refit. The incumbent and its refinement also compete after initialization. Update the full gradient after each block. Make three sweeps, alternating the direction.
+
+\panel[peach]{\key{Limit of the theorem.} Correlations can reverse a proposal ranking. Neither limiting the scales nor retaining four proposals certifies the minimum of the full quadratic. Even a better local fit can increase final KL. The decisive test therefore executes the stored bytes through a complete model.}
+
+\topic{08}{One matched test and five ways to lose}{PROSPECTIVE EVALUATION}
+\sub{Development screen}
+On the original 128 WikiText-2 validation windows, sample 96 evenly spaced output rows in each of the four projections from GPT-2 blocks 0, 5 and 11. Form the sum of penalized linear fit errors over those 1,152 rows using the actual packed dot products. These rows served as development data.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Method & Cost relative to the prior row selector\\\midrule
+Restricted scale and constant offsets & 1.10384\\
+One ordinary signed Walsh basis & 0.80663\\
+Four signed bases over $\F_4$ & 0.73508\\\bottomrule
+\end{tabular}
+\end{center}
+The four-base method improved the criterion on 1,133 of 1,152 rows and all twelve sampled projections. This was enough to select one design. No deployment quality or energy conclusion follows from that choice.
+
+\sub{New text and frozen controls}
+The \href{https://github.com/grapheneaffiliate/precisiongpt/tree/635fa7c817eb9d7b393272d38dde1a77e09e88da/research/v11/field}{prospective lock} identifies every model and all 256 documents from English C4 validation shard 00003. The draw excludes each of the prior 4,128 C4 texts and their 65-token windows by exact hashes. This cannot exclude similar passages or pretraining overlap. All compressed files are equally large. The teacher is an FP32 GPT-2 small model. Batch size is one, four CPU threads, with a fresh 64-token context and all 64 next-token distributions counted per document.
+
+For each of five baselines, divide the new model's mean teacher-forward KL by the baseline's mean. Resample whole documents as pairs 50,000 times. Each interval uses the 0.5th and 99.5th percentiles, a Bonferroni adjustment for five two-sided comparisons. Bootstrap coverage is approximate.
+
+\panel{Pass only if all four upper limits against earlier models are below 0.95, and the upper limit against the one-basis ablation is below 1. The ablation changes only the available patterns, leaving the other fitting steps and file size unchanged. Flag any ordinary 95\% upper perplexity ratio above 1.01.}
+
+\input{fieldresults.tex}
+
+\topic{10}{What to verify and where the claim fits}{SOURCES AND REPRODUCTION}
+\sub{Three checks with different jobs}
+First run \texttt{python field/cover.py} in the versioned source tree. This verifies the lower bound with integers. Run \texttt{python field/upper.py} with NumPy for the independent upper obstruction. Neither needs inference. Next, \texttt{python field/analyze.py} replays the document-level analysis, including all five comparisons and the perplexity screen.
+
+A fresh rebuild is the third check. Follow the \file{README.md}{reproduction guide}. The relevant files are \file{field/patterns.hpp}{patterns.hpp}, \file{field/encode.cpp}{encode.cpp}, \file{field/quant.py}{quant.py} and \file{field/run.py}{run.py}. The kernel check covered all 65,280 valid scale and mask pairs. The search matched direct enumeration on 3,005 trials across five menus. In 30,084 output dot products the greatest absolute discrepancy divided by the sum of absolute term magnitudes was below $7.3\cdot10^{-8}$ against an independent accumulation.
+
+\sub{Prior work}
+Searching a signed Walsh basis by correlation is first-order Reed--Muller decoding. \href{https://doi.org/10.1016/S0019-9958(72)90376-2}{Kerdock} used quadratic translates of binary codes. \href{https://doi.org/10.1016/0097-3165(75)90090-4}{Delsarte and Goethals} studied alternating bilinear forms. \href{https://doi.org/10.1016/0097-3165(76)90024-8}{Rothaus} studied bent functions. The transform, rank argument, binary codes, linear programming and integer accounting have established histories.
+
+In neural compression, \arx{2210.17323}{GPTQ} uses second-order compensation, \arx{2401.06118}{AQLM} uses additive codebooks, \arx{2402.04396}{QuIP\#} combines Hadamard mixing with lattice codebooks and \arx{2406.11235}{QTIP} uses trellises. \arx{2606.05429}{SAGE-PTQ} explicitly tackles scaling overhead. Here the signs choose local offsets during decoding. We do not rotate activation vectors by the Walsh transforms.
+
+\panel{\key{What remains open.} The specific mathematics to compare with prior work is the sharp real-weight minimax constant for four quadratic Walsh bases in dimension 32 and the integer certificate attaining it. The experimental contribution is a complete equal-byte comparison implementing that choice. We have no proof of priority, no general compression record and no measurement of a joule reduction for this decoder.}
+\end{document}

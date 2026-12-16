@@ -1,0 +1,56 @@
+PrecisionGPT 1.1.0   /   Rounding patterns for GPT-2 small
+
+This separate research build supports the four-basis model (field.bin)
+and its one-basis control (walsh.bin). These models use format ID 38.
+Use the programs included here with these models. The standalone compact
+CPU download was built separately and has a different model.
+
+1. Extract this folder. Verify the release hash. Use Python 3.11 or later.
+   Choose one way to restore the 205,805,888-byte model.
+
+   python recover.py --download field
+   python recover.py --source PATH_TO_PINNED_MODEL.SAFETENSORS field
+
+   The first command fetches 548,105,171 bytes from Hugging Face. It needs
+   about 1.2 GB free for the download and temporary files. The second uses
+   an existing local copy. Both verify the source and output with SHA-256.
+   Use this pinned source if you prefer to download it yourself.
+
+   https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/model.safetensors
+
+2. Run one of these from the extracted folder with tokens.bin beside the
+   executable. After recovery, inference works offline.
+
+   Windows PowerShell
+   .\PrecisionGPT.exe --model field.bin --prompt "Beyond the river" --threads 4 --count 32
+
+   GNU/Linux x86-64
+   chmod +x PrecisionGPT-Linux
+   ./PrecisionGPT-Linux --model field.bin --prompt "Beyond the river" --threads 4 --count 32
+
+3. To reconstruct the second model using the same verified vocabulary
+   and other shared parameters, run
+
+   python recover.py --shared field.bin walsh
+
+   Change --model field.bin to --model walsh.bin to run the ablation.
+   The common suffix is 157,541,632 bytes. The full file size of each
+   model includes this suffix. The two prefix patches are not usable by
+   themselves.
+
+The executables are unsigned. Follow your own security policy. See
+source/BUILD.md and licenses/ for builds and terms. Both programs need
+an x86-64 CPU with AVX2, FMA, F16C, BMI1/2, POPCNT and LZCNT. The Windows
+executable was checked under Wine on Linux. The Linux program requires
+compatible glibc and libstdc++.
+
+Study scores use the CPU research engine, all 64 positions and exact token
+IDs. The desktop programs have their own numerical path and simplified
+Unicode pretokenizer. Text generation is greedy and may be inaccurate.
+These programs do not measure power or certify an energy reduction.
+
+The exact mathematical verifier needs only Python. From here run
+python research/cover.py
+The optional python research/upper.py check needs NumPy.
+
+https://github.com/grapheneaffiliate/precisiongpt/tree/v1.1.0/research/v11/field

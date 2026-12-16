@@ -1,0 +1,32 @@
+\topic{09}{The held-out comparison}{FIVE PAIRED CONTROLS}
+Each row covers 16,384 next-token predictions on the same 256 documents. The FP32 model supplies the probability reference. The other six files each occupy 205,805,888 bytes. Correct counts use observed next tokens. Agreement counts use the teacher's most probable token.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Format & Mean KL & Perplexity & Correct & Agreement\\\midrule
+FP32 reference & 0.000000 & 59.703 & 5,214 & 16,384\\
+Stock Q4\_0 & 0.065621 & 63.160 & 5,075 & 13,718\\
+Fitted Q4\_K & 0.020591 & 60.475 & 5,176 & 14,864\\
+Row selector & 0.020637 & 60.567 & 5,167 & 14,833\\
+Four-matrix policy & 0.020468 & 60.669 & 5,173 & 14,842\\
+Single basis & 0.019079 & 60.419 & 5,153 & 14,901\\
+\textbf{Four Walsh bases} & 0.017552 & 60.596 & 5,166 & 14,995\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Ratios of mean KL, with the four-base model on top}
+The last column counts documents on which the new model had lower KL. The decision uses the ratio interval and the prospectively fixed limit.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Baseline & Ratio & Adjusted interval & Limit & Wins\\\midrule
+Stock Q4\_0 & 0.2675 & $[0.2550,0.2823]$ & 0.95 & 255\\
+Fitted Q4\_K & 0.8524 & $[0.8176,0.8905]$ & 0.95 & 215\\
+Row selector & 0.8505 & $[0.8195,0.8858]$ & 0.95 & 215\\
+Four-matrix policy & 0.8576 & $[0.8254,0.8943]$ & 0.95 & 209\\
+Single basis & 0.9200 & $[0.8909,0.9541]$ & 1.00 & 187\\
+\bottomrule
+\end{tabular}
+\end{center}
+\panel{\key{All five comparisons passed.} The reduction against the four-matrix policy was 14.24\%. Keeping the fitting procedure and file size fixed while moving from one to four bases reduced KL by 8.00\%. This is the comparison most directly testing the additional patterns.}
+
+The separate perplexity warning was clear. The largest ordinary upper 95\% perplexity ratio was 1.00723 against the Single basis baseline. This screen does not establish downstream task accuracy or an energy benefit. All individual scores and paired intervals are in \file{field/data/report.json}{report.json} and the neighboring CSVs.
