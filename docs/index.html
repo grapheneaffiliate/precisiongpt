@@ -1,8 +1,23 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" prefix="og: https://ogp.me/ns#"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>PrecisionGPT · Mixed-precision research and CPU inference</title><meta name="description" content="Explore a 92.4 MB GPT-2 model, an interactive optimizer, a 24-switch proof, and the mathematics of mixed precision."><meta property="og:title" content="PrecisionGPT · Mixed precision, from proofs to CPU inference"><meta property="og:description" content="Allocate bits under a byte limit. Verify an optimum among 16,777,216 schedules. Read the measured results.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PrecisionGPT Research"><meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://grapheneaffiliate.github.io/precisiongpt/">
+<meta property="og:image" content="https://grapheneaffiliate.github.io/precisiongpt/precisiongpt-share-v1.png">
+<meta property="og:image:secure_url" content="https://grapheneaffiliate.github.io/precisiongpt/precisiongpt-share-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The packed GPT-2 model uses 92.4 MB compared with 497.8 MB for the full-precision file.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PrecisionGPT · Mixed precision, from proofs to CPU inference">
+<meta name="twitter:description" content="Allocate bits under a byte limit. Verify an optimum among 16,777,216 schedules. Read the measured results.">
+<meta name="twitter:image" content="https://grapheneaffiliate.github.io/precisiongpt/precisiongpt-share-v1.png">
+<meta name="twitter:image:alt" content="The packed GPT-2 model uses 92.4 MB compared with 497.8 MB for the full-precision file.">
+<link rel="canonical" href="https://grapheneaffiliate.github.io/precisiongpt/">
+<link rel="image_src" href="https://grapheneaffiliate.github.io/precisiongpt/precisiongpt-share-v1.png">
 <style>
 :root{--ink:#172d42;--muted:#496478;--teal:#006d60;--rule:#cddedb;--snow:#f4f8f7;--green:#e2f3ed;--rust:#914612;--amber:#fcf0da}
 *{box-sizing:border-box}
@@ -85,9 +100,9 @@ footer{padding:2px 10px 30px;text-align:center;color:var(--muted);font-size:13px
 @media(max-width:610px){.selector .control{display:block;padding:15px}.control .actions{margin-bottom:16px}nav{gap:6px;padding:14px 4px}nav div{gap:13px}.matrix{grid-template-columns:45px repeat(12,minmax(0,1fr));gap:2px}.matrix span,.matrix span.name{font-size:11px}.matrix abbr{font-size:11px;line-height:29px}.proofrow{grid-template-columns:104px 1fr;gap:10px}.proofrow b{font-size:20px}.fig{font-size:23px}.hint,small{font-size:13px}.totals small{font-size:12px}.actions{gap:12px}.hero .actions .button{display:flex;width:100%}.hero .actions{justify-content:center}.hero aside{padding:16px}th,td{padding:9px 4px;font-size:12px}th{font-size:11px}.desktop{display:none}h1{font-size:2rem}section{margin-bottom:13px}.button,button{font-size:14px}.hrow{gap:8px}}
 @media(max-width:375px){.fig{font-size:20px}.hero{padding:18px}.fact b{font-size:18px}.matrix abbr{font-size:10px}.matrix span{font-size:10px}}
 @media print{body{background:#fff}button,.button,nav,.actions,.control,footer{display:none}.hero{color:var(--ink);background:white}.hero p,.hero h1 span,.hero .upper,.hero .hint{color:var(--ink)}.hero aside{display:none}.hero,.selector,.grid2{display:block}section{box-shadow:none;border:none;padding:12px}.matrix abbr{color:black;border:1px solid #888}#proof,#evidence{break-before:page}}
-.studies{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:26px 0}.studies a{padding:12px 0;border-top:3px solid var(--teal);text-decoration:none}.studies a:hover strong{text-decoration:underline}.studies strong{font-size:1.1rem}.studies span{display:block;color:var(--muted);font-size:.97rem;padding-top:5px}@media(max-width:730px){.studies{grid-template-columns:1fr;gap:12px}}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.studies{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:26px 0}.studies a{padding:0 0 12px;text-decoration:none}.studies a img{display:block;width:100%;height:auto;border-radius:7px;margin-bottom:.8rem}.studies a:hover strong{text-decoration:underline}.studies strong{font-size:1.1rem}.studies span{display:block;color:var(--muted);font-size:.97rem;padding-top:5px}@media(max-width:730px){.studies{grid-template-columns:1fr;gap:12px}}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
 </style></head><body>
-<nav aria-label="Research"><div class="brand"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="#006d60"><rect x="1" y="13" rx="2" width="6" height="13"/><rect x="10" y="2" rx="2" width="6" height="24"/><rect x="19" y="7" rx="2" width="6" height="19"/></svg>PrecisionGPT</div><div><a href="#allocate">Allocate</a><a href="#proof">Verify</a><a href="#evidence">Results</a><a href="#files">Files</a><a class="server" href="math/">Theory</a><a href="files/optimizer-results.pdf">Paper</a></div></nav>
+<nav aria-label="Research"><div class="brand"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="#006d60"><rect x="1" y="13" rx="2" width="6" height="13"/><rect x="10" y="2" rx="2" width="6" height="24"/><rect x="19" y="7" rx="2" width="6" height="19"/></svg>PrecisionGPT</div><div><a href="#allocate">Allocate</a><a href="#proof">Verify</a><a href="#evidence">Results</a><a href="#files">Files</a><a class="server" href="#research">Studies</a><a href="files/optimizer-results.pdf">Paper</a></div></nav>
 <main>
 <section class="hero"><div><div class="upper">Mixed precision &nbsp; / &nbsp; Research and software</div><h1>Run GPT‑2 on a CPU with a <span>92.4 MB model.</span></h1>
 <p>One vocabulary table handles both input and output. Eight directions stay in higher precision while the CPU rounds the remaining activations.</p>
@@ -104,7 +119,8 @@ footer{padding:2px 10px 30px;text-align:center;color:var(--muted);font-size:13px
 </section>
 <section id="research" aria-label="Research papers"><div class="upper">Mathematical research</div>
 <h2>Three questions about mixed precision</h2>
-<div class="studies"><a href="math/"><strong>How many bits?</strong><span>Explore the finite-rate equation</span></a><a href="math/one-price.pdf"><strong>Which blocks?</strong><span>Read the fixed-price proof</span></a><a href="math/crossings.pdf"><strong>When does the winner change?</strong><span>See three ranking reversals</span></a></div>
+<div class="studies"><a href="allocation/"><img src="allocation/precisiongpt-share-v1.png" alt="" width="1200" height="630"><strong>How many bits?</strong><span>Explore the finite-rate equation</span></a><a href="selection/"><img src="selection/precisiongpt-share-v1.png" alt="" width="1200" height="630"><strong>Which blocks?</strong><span>Test the fixed-price proof</span></a><a href="reversals/"><img src="reversals/precisiongpt-share-v1.png" alt="" width="1200" height="630"><strong>When does the winner change?</strong><span>See three ranking reversals</span></a></div><p class="hint"><a href="math/">Open the mathematical reference</a> &nbsp; · &nbsp; <a href="math/complete.pdf">Read all three papers</a> &nbsp; · &nbsp; <a href="precisiongpt-share-v1.png" download>Save the project image</a></p>
+
 <p class="hint">For the implementation, read <a href="files/optimizer-results.pdf">When to round a low-rank correction</a> or <a href="files/precision-optimizer.zip" download>download the source and data</a>.</p></section>
 <section id="allocate">
 <div class="upper">01 &nbsp; / &nbsp; Interactive allocation</div>
@@ -203,7 +219,7 @@ footer{padding:2px 10px 30px;text-align:center;color:var(--muted);font-size:13px
 <details class="server"><summary>Download checksums · SHA-256</summary>
 <p>Windows x64</p><p class="code">2908fe71aedb44afe23478c939482e4fa84ef3383c948a5bf438e948b2e8b6dd</p><p>Linux x64</p><p class="code">ba2cd0811f5ea6ccc5f05d204b065acbd7ebee3a1aa00efbd5a5413570d2dff0</p><p>Proof package</p><p class="code">97dc7a918dcb122adafed11583e732240b8c22bae768d87b433dd3e5de476427</p><a href="files/hashes.txt">Save checksum list</a>
 </details>
-</section><footer>PrecisionGPT &nbsp; · &nbsp; CPU inference research &nbsp; · &nbsp; 16 December 2026</footer>
+</section><footer><a href="https://github.com/grapheneaffiliate/precisiongpt">GitHub</a> &nbsp; · &nbsp; PrecisionGPT &nbsp; · &nbsp; CPU inference research &nbsp; · &nbsp; 16 December 2026</footer>
 </main>
 <script>
 'use strict';

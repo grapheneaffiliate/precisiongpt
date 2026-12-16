@@ -2,7 +2,7 @@
 
 **A 92.4 MB GPT-2 CPU model, a discrete bit allocator and three mathematical studies of mixed precision.** Explore when additional precision helps, where continuous recommendations fail, and how moving a correction across rounding changes an actual implementation.
 
-[Experiment paper](docs/files/optimizer-results.pdf) · [All 44 pages of mathematics](docs/math/complete.pdf) · [Release downloads](https://github.com/grapheneaffiliate/precisiongpt/releases/tag/v1.0.0) · [Reproduction guide](research/README.md)
+[Project website](https://grapheneaffiliate.github.io/precisiongpt/) · [Experiment paper](docs/files/optimizer-results.pdf) · [All 44 pages of mathematics](docs/math/complete.pdf) · [Release downloads](https://github.com/grapheneaffiliate/precisiongpt/releases/tag/v1.0.0) · [Reproduction guide](research/README.md)
 
 ## Try it
 
@@ -40,6 +40,12 @@ The returned map should occupy **92,422,912 bytes**. The frontier search is exac
 A separate 24-switch Q8_0 experiment certified a unique optimum among 16,777,216 schedules on 64 frozen positions. The search needed four loss scores including the reference. Matrix construction and independent verification required additional work. The fitted mask increased KL on separate text, so the shipped Q5_K model uses the simpler all-before policy. See the [proof](research/PROOF.md) and the [independent interval verifier and numerical panel](https://github.com/grapheneaffiliate/precisiongpt/raw/refs/heads/master/docs/files/GPT2-schedule-proof.zip).
 
 ## Three mathematical papers
+
+Explore the interactive studies on GitHub Pages. Each includes an experiment, its manuscript, verification data and a downloadable share image.
+
+- [One equation for mixed precision](https://grapheneaffiliate.github.io/precisiongpt/allocation/) · [Standalone site](https://precisiongpt-allocation.sweet-grove-9106.chatgpt.site/)
+- [Which blocks should split?](https://grapheneaffiliate.github.io/precisiongpt/selection/) · [Standalone site](https://precisiongpt-one-price.sweet-grove-9106.chatgpt.site/)
+- [When does the best split change?](https://grapheneaffiliate.github.io/precisiongpt/reversals/) · [Standalone site](https://precisiongpt-reversals.sweet-grove-9106.chatgpt.site/)
 
 | Research question | Manuscript | Key qualification |
 |---|---|---|

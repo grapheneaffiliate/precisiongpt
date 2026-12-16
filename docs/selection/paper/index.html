@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a342f">
+<title>Which blocks should split? · PrecisionGPT Research</title>
+<meta name="description" content="Find which blocks should get independent bitwidths. Test the fixed-price certificate on 44 continuous GPT-2 cases.">
+<meta property="og:title" content="Which blocks should split?"><meta property="og:description" content="Find which blocks should get independent bitwidths. Test the fixed-price certificate on 44 continuous GPT-2 cases.">
+<meta property="og:url" content="https://grapheneaffiliate.github.io/precisiongpt/selection/paper/">
+<meta property="og:image" content="https://grapheneaffiliate.github.io/precisiongpt/selection/precisiongpt-share-v1.png">
+<meta property="og:image:secure_url" content="https://grapheneaffiliate.github.io/precisiongpt/selection/precisiongpt-share-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three pairs of separated intervals certify the six selected GPT-2 blocks in the trace-per-weight profile.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which blocks should split?">
+<meta name="twitter:description" content="Find which blocks should get independent bitwidths. Test the fixed-price certificate on 44 continuous GPT-2 cases.">
+<meta name="twitter:image" content="https://grapheneaffiliate.github.io/precisiongpt/selection/precisiongpt-share-v1.png">
+<meta name="twitter:image:alt" content="Three pairs of separated intervals certify the six selected GPT-2 blocks in the trace-per-weight profile.">
+<link rel="canonical" href="https://grapheneaffiliate.github.io/precisiongpt/selection/paper/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="PrecisionGPT Research">
+<link rel="image_src" href="https://grapheneaffiliate.github.io/precisiongpt/selection/precisiongpt-share-v1.png">
+<meta property="og:locale" content="en_US">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="preload" href="../source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css"><script src="../app.js" defer></script>
+</head><body id="top" class="price">
+<a href="#main" class="skip">Skip to article</a>
+<header><div class="inner mast"><a class="identity" href="https://grapheneaffiliate.github.io/precisiongpt/allocation/"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="33" viewBox="0 0 35 33" fill="none" aria-hidden="true"><path d="M2 23V11h6v12zm11 6V4h6v25zm11-4V8h6v17z" fill="currentColor"/><path d="M2 28.5h6m16-25h6" stroke="currentColor" stroke-width="2.8"/></svg>PrecisionGPT<span>Research</span></a><nav class="topnav" aria-label="Research series"><a href="https://grapheneaffiliate.github.io/precisiongpt/allocation/" >Allocation</a><a href="#top" aria-current="page">Selection</a><a href="https://grapheneaffiliate.github.io/precisiongpt/reversals/" >Reversals</a><a href="#files">Downloads</a></nav></div></header>
+<main class="inner" id="main">
+<div class="hero">
+<div class="intro"><div class="eyebrow">A fixed-price certificate</div>
+<h1>Which blocks should split?</h1>
+<p class="lead">Instead of solving every combination, price the error once. When the resulting intervals separate, they prove which groups benefit most from independent bitwidths. <strong>All 44 recorded GPT-2 cases</strong> passed at a four-bit reference.</p>
+<div class="actions"><a class="cta" href="../one-price.pdf">Read the paper</a><a href="../one-price-replication.zip" download class="cta secondary">Data &amp; code</a></div>
+<div class="meta">13 pages &nbsp; · &nbsp; Research draft &nbsp; · &nbsp; 16 December 2026</div>
+</div>
+<figure class="instrument">
+<div class="flex"><h2>Certified separation</h2><span id="cases" class="figure-sub">6 of 12 blocks</span></div>
+<div class="big" id="gap" aria-live="polite"></div>
+<p class="caption">millionths of a bit per eligible weight</p>
+<svg class="plot" id="intervals" viewBox="0 0 500 199" role="img" aria-label="Intervals for marginal gain"></svg>
+<div class="legend"><span id="inlabel">Selected</span><span id="outlabel">Excluded</span></div>
+<figcaption id="readChange"></figcaption>
+</figure>
+</div>
+<section class="band split">
+<div>
+<div class="eyebrow">Explore the data</div>
+<h2>Pick a block budget</h2>
+<p>Each of GPT-2’s 12 blocks contains four projection matrices. A tied block uses one shared bitwidth. A selected block can use four different widths, all drawing on the same global error budget.</p>
+<p>Change the number of selected blocks or how sensitivity is measured. The intervals above update for each choice.</p>
+<button type="button" id="closest">Show the closest decision</button>
+</div>
+<div>
+<div class="selectors"><label>Sensitivity profile<select id="profile"><option value="trace">Total trace</option><option value="trace_avg">Trace per weight</option><option value="directional">Directional</option><option value="isolated">Isolated KL</option></select></label><label>Free blocks<select id="cut"></select></label></div>
+<p class="small">Selected blocks are highlighted. Block indices start at zero.</p><div id="chips" class="chips" role="group"></div>
+<p class="small" id="list" aria-live="polite"></p>
+<table class="table" aria-label="Comparison of methods">
+<thead><tr><th>Method</th><th>Selected<br>lower bound</th><th>Excluded<br>upper bound</th><th>Gap</th></tr></thead><tbody id="scores"></tbody>
+</table>
+<p class="small">All values are in millionths of a bit per eligible weight. Calculations use full precision before rounding for display. The final row uses two separate optimized prices as a comparison.</p>
+<p class="note" id="result"></p>
+</div>
+</section>
+<section class="band split">
+<div>
+<div class="eyebrow">The certificate</div>
+<h2>Why a gap proves the choice</h2>
+<p>The price is a Lagrange multiplier. It measures how much a tighter error budget costs in bits. Evaluating all groups at a common reference price bounds the value of each split, even after the other groups change.</p>
+</div>
+<div>
+<h3>Compare the weakest inclusion with the strongest exclusion</h3>
+<div class="equation" role="math" aria-label="The smallest lower bound in S must exceed the largest upper bound outside S."><span>min<sub>g ∈ S</sub> L<sub>g</sub></span> &gt; <span>max<sub>h ∉ S</sub> U<sub>h</sub></span></div>
+<p>For a chosen set S of k blocks, L and U bound each block’s marginal gain across every other split pattern. If the inequality holds, exchanging any outside choice for a missing member of S improves the allocation. Repeating that exchange reaches S from any competing set of size k.</p>
+<details><summary>How diminishing returns enter the proof</summary><p>With continuous widths the gain has Hessian −ΔΔᵀ / χ. Each element of Δ is the reduction in distortion at a common price and χ is the positive magnitude of the price response. The off-diagonal entries are nonpositive. A second split can therefore be worth less after a first split.</p><p>At a four-bit reference, K = 1 − 2<sup>−4</sup> and γ = 2. The known reference price for normalized distortion is K / (γ ln 2). Pages 4–8 derive the one-price bounds and their sharp limits.</p></details>
+<details><summary>What if two intervals overlap?</summary><p>The test can abstain. In 3,840 synthetic trials the refined test certified 3,452 selections. Sorting the reference scores without checking their separation missed 40 optima. One price does not always decide the answer.</p></details>
+</div>
+</section>
+<section class="band bottom">
+<div><div class="eyebrow">The packed comparison</div><h2>One continuous ranking fell to 47th</h2><p>On an actual menu of three formats, the triple chosen by the isolated-KL profile ranked 47th among 220 triples on the additive discrete objective. Both competing models used 205,663,040 bytes.</p></div>
+<div><p>On separate text the continuous selection had <strong>6.64% higher output KL</strong> than the discrete search winner. The certificate concerns a continuous model with fixed sensitivities. An integer format choice needs its own optimization and validation.</p><p><a href="../one-price.pdf#page=12">Read the packed test on page 12</a></p></div>
+</section>
+
+<section class="band bottom" id="files">
+<div><div class="eyebrow">Reproduction</div><h2>Check the result</h2>
+<p class="paper-title">Certifying mixed-precision group selection at one fixed price. The paper and supporting files are available directly, without an account.</p>
+<div class="illustration"><a href="../precisiongpt-share-v1.png" download aria-label="Download the share image"><img src="../precisiongpt-share-v1.png" loading="lazy" width="1200" height="630" alt="Three pairs of separated intervals certify the six selected GPT-2 blocks in the trace-per-weight profile."></a></div><div class="downloads"><a href="../one-price.pdf" download><span>Research paper · PDF</span><small>235 KB</small></a><a href="../one-price-replication.zip" download><span>Source, data and tests · ZIP</span><small>546 KB</small></a><a href="../packed.csv" download><span>Packed comparison · CSV</span><small>23 KB</small></a><a href="../complete.pdf" download><span>All three papers · PDF</span><small>716 KB</small></a><a href="../precisiongpt-share-v1.png" download><span>Share image · PNG</span><small>130 KB</small></a></div><a href="../SHA256SUMS.txt" class="small">SHA-256 checksums</a>
+</div>
+<div><h3>Run the checks locally</h3>
+<p>Extract the ZIP, open its main folder and use Python 3.12 with assertions enabled.</p>
+<pre><code>python rigorous.py
+python packed.py</code></pre>
+<p class="fine">The first test uses rational bounds for the four recorded profiles. The second checks all 220 ways to free three blocks for a particular discrete format menu. Neither test needs a model download.</p>
+<details><summary>What is included in the download?</summary><p>The archive contains the paper, its typesetting source, numeric inputs, verification code and a README. The checks reproduce the stated calculations using recorded inputs. Repeating neural inference requires a separate model and test environment.</p></details>
+</div>
+</section>
+<section class="band bottom"><div><div class="eyebrow">Companion studies</div><h2>Read the other papers</h2><div class="papers"><a href="https://grapheneaffiliate.github.io/precisiongpt/allocation/"><span>One equation for mixed precision</span><small>20 pp.</small></a><a href="https://grapheneaffiliate.github.io/precisiongpt/reversals/"><span>When does the best split change?</span><small>11 pp.</small></a></div></div><div><h3>From the equations to a working model</h3><p>In a separate CPU experiment, moving a correction before activation rounding improved GPT-2’s match to the teacher distribution. The tuned comparison model answered three more last-word questions correctly. Energy remains unmeasured.</p><p><a href="../optimizer-results.pdf">Read the 10-page applied study</a> &nbsp; · &nbsp; <a href="../precision-optimizer.zip" download>Download the implementation</a></p><p><a href="https://grapheneaffiliate.github.io/precisiongpt/">Try PrecisionGPT on your CPU</a> &nbsp; · &nbsp; <a href="https://github.com/grapheneaffiliate/precisiongpt">GitHub repository</a></p></div></section>
+</main>
+<footer><div class="inner foot"><span>PrecisionGPT Research &nbsp; · &nbsp; AI-assisted draft for independent review</span><span><a href="#top">Back to top</a> All calculations run in your browser.</span></div></footer>
+</body></html>

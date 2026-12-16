@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10273f">
+<title>One equation for mixed precision · PrecisionGPT Research</title>
+<meta name="description" content="Explore how many bits a model can save when each layer gets its own precision. Compare the two terms in the finite-rate identity.">
+<meta property="og:title" content="One equation for mixed precision"><meta property="og:description" content="Explore how many bits a model can save when each layer gets its own precision. Compare the two terms in the finite-rate identity.">
+<meta property="og:url" content="https://grapheneaffiliate.github.io/precisiongpt/allocation/paper/">
+<meta property="og:image" content="https://grapheneaffiliate.github.io/precisiongpt/allocation/precisiongpt-share-v1.png">
+<meta property="og:image:secure_url" content="https://grapheneaffiliate.github.io/precisiongpt/allocation/precisiongpt-share-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="For a two-layer example, the model saves 0.269 bits per weight at a reference width of 1.769 bits.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One equation for mixed precision">
+<meta name="twitter:description" content="Explore how many bits a model can save when each layer gets its own precision. Compare the two terms in the finite-rate identity.">
+<meta name="twitter:image" content="https://grapheneaffiliate.github.io/precisiongpt/allocation/precisiongpt-share-v1.png">
+<meta name="twitter:image:alt" content="For a two-layer example, the model saves 0.269 bits per weight at a reference width of 1.769 bits.">
+<link rel="canonical" href="https://grapheneaffiliate.github.io/precisiongpt/allocation/paper/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="PrecisionGPT Research">
+<link rel="image_src" href="https://grapheneaffiliate.github.io/precisiongpt/allocation/precisiongpt-share-v1.png">
+<meta property="og:locale" content="en_US">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="preload" href="../source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css"><script src="../app.js" defer></script>
+</head><body id="top" class="allocation">
+<a href="#main" class="skip">Skip to article</a>
+<header><div class="inner mast"><a class="identity" href="#top"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="33" viewBox="0 0 35 33" fill="none" aria-hidden="true"><path d="M2 23V11h6v12zm11 6V4h6v25zm11-4V8h6v17z" fill="currentColor"/><path d="M2 28.5h6m16-25h6" stroke="currentColor" stroke-width="2.8"/></svg>PrecisionGPT<span>Research</span></a><nav class="topnav" aria-label="Research series"><a href="#top" aria-current="page">Allocation</a><a href="https://grapheneaffiliate.github.io/precisiongpt/selection/" >Selection</a><a href="https://grapheneaffiliate.github.io/precisiongpt/reversals/" >Reversals</a><a href="#files">Downloads</a></nav></div></header>
+<main class="inner" id="main">
+<div class="hero">
+<div class="intro"><div class="eyebrow">Finite-rate allocation</div>
+<h1>One equation for mixed precision</h1>
+<p class="lead">When two layers respond differently to rounding, how many bits can you save by giving them different widths? <strong>Two relative entropies</strong> account for the entire saving under a continuous error law.</p>
+<div class="actions"><a class="cta" href="../reference.pdf">Read the paper</a><a href="../math-source.zip" download class="cta secondary">Data &amp; code</a></div>
+<div class="meta">20 pages &nbsp; · &nbsp; Research draft &nbsp; · &nbsp; 16 December 2026</div>
+</div>
+<figure class="instrument">
+<div class="flex"><h2>Optimal saving</h2><span class="figure-sub" id="profileLabel">Two equal layers</span></div>
+<div class="big" id="livegain" aria-live="polite">0.2691</div><span class="caption">bits per eligible weight</span>
+<svg class="plot" viewBox="0 0 508 197" id="curve" role="img" aria-label="Optimal saving as the uniform reference bitwidth increases"></svg>
+<div class="legend"><span>Finite-rate gain</span><span>High-rate limit</span></div>
+<div class="rangehead"><label for="width">Uniform reference</label><output id="widthlabel" for="width"></output></div>
+<input type="range" id="width" min="0.05" max="8" step="0.000001" value="1.76906" aria-describedby="drag">
+<div class="axis"><span>0.05 bits</span><span>8 bits</span></div>
+<figcaption class="visually-hidden" id="drag">Set the reference width with the slider or by dragging across the plot. The layer table updates below.</figcaption></figure>
+</div>
+<section class="band split" id="experiment">
+<div><div class="eyebrow">Worked example</div><h2>Where do the bits go?</h2>
+<p id="example">Two equally large layers carry different shares of sensitivity. The model assigns one bit to the first layer and two to the second. The same error budget at uniform precision would require 1.7691 bits per weight.</p>
+<div class="actions"><button id="reset">Reset example</button><a href="#top">Adjust reference width</a></div>
+<p class="caption">The four GPT-2 profiles aggregate the projections within each of 12 transformer blocks. Each profile estimates sensitivity in a different way.</p>
+</div><div>
+<label for="profile">Sensitivity profile</label><select id="profile">
+<option value="hand">Two equal layers</option><option value="equal">Equal shares of cost and sensitivity</option>
+<optgroup label="GPT-2 blocks"><option value="trace">Total trace</option><option value="trace_avg">Trace per weight</option><option value="directional">Directional</option><option value="isolated">Isolated KL</option></optgroup></select>
+<dl class="stats" aria-live="polite">
+<div><dt>Bits saved</dt><dd id="gain"></dd></div><div><dt>Mean width</dt><dd id="cost"></dd></div><div><dt>Gain limit</dt><dd id="limit"></dd></div></dl>
+<table class="table"><thead><tr><th id="unit">Layer</th><th>Weights</th><th>Sensitivity</th><th>Bits</th><th>Error share</th></tr></thead><tbody id="alloc"></tbody></table>
+<div class="meter" aria-hidden="true"><b id="binaryBar"></b><b id="categoricalBar"></b></div>
+<p class="small" id="decomp"></p>
+</div></section>
+<section class="band split">
+<div><div class="eyebrow">The identity</div><h2>Two costs explain the gain</h2>
+<p>The first term measures how far the chosen widths move from the uniform setting. The second compares the optimal error shares with sensitivity shares. Both use base-two logarithms.</p>
+<p><a href="../formula-sheet.pdf">Open the one-page formula</a></p></div>
+<div><div class="equation" role="math" aria-label="G of B equals the minimum sum of the binary and the weighted categorical divergences">
+<span><i>G</i>(<i>B</i>) = min<sub>0 &lt; uᵢ &lt; 1</sub> {</span> <span>∑<sub>i</sub> pᵢ kl₂(uᵢ ‖ K)</span> <span>+ (m / γ) KL₂(p<sup>u</sup> ‖ q) }</span>
+</div>
+<p><strong>p</strong> is the share of eligible weights. <strong>q</strong> is the share of sensitivity. For a uniform reference of <i>B</i> bits, K = 1 − 2<sup>−B</sup>. Set m = ∑ pᵢuᵢ and pᵢ<sup>u</sup> = pᵢuᵢ / m. The minimizing uᵢ gives bᵢ = −log₂(1 − uᵢ).</p>
+<details><summary>Why the gain can be exactly zero</summary><p>If p = q, choose every uᵢ equal to K. Both divergences vanish. Conversely, a zero sum forces both terms to vanish and therefore p = q. Even layers with different raw sensitivities may deserve a uniform width.</p></details>
+<details><summary>How to interpret the curve</summary><p>The assumed per-layer error is sᵢ / (2<sup>bᵢ</sup> − 1)<sup>γ</sup>. This calculator fixes γ = 2. Its upper asymptote is KL₂(p ‖ q) / 2. At large widths the optimized error shares approach p. The paper treats any positive exponent.</p></details>
+<p class="note"><strong>Boundary of the result.</strong> The optimal widths may be fractional. An integer format menu, metadata costs and interactions between layers can change the outcome. The equation alone predicts no joules.</p>
+</div></section>
+
+<section class="band bottom" id="files">
+<div><div class="eyebrow">Reproduction</div><h2>Check the result</h2>
+<p class="paper-title">One equation for continuous mixed precision. The paper and supporting files are available directly, without an account.</p>
+<div class="illustration"><a href="../precisiongpt-share-v1.png" download aria-label="Download the share image"><img src="../precisiongpt-share-v1.png" loading="lazy" width="1200" height="630" alt="For a two-layer example, the model saves 0.269 bits per weight at a reference width of 1.769 bits."></a></div><div class="downloads"><a href="../reference.pdf" download><span>Research paper · PDF</span><small>320 KB</small></a><a href="../math-source.zip" download><span>Source, data and tests · ZIP</span><small>2.80 MB</small></a><a href="../formula-sheet.pdf" download><span>One-page formula · PDF</span><small>168 KB</small></a><a href="../equation.md" download><span>Equation in LaTeX · Markdown</span><small>1 KB</small></a><a href="../complete.pdf" download><span>All three papers · PDF</span><small>716 KB</small></a><a href="../precisiongpt-share-v1.png" download><span>Share image · PNG</span><small>152 KB</small></a></div><a href="../SHA256SUMS.txt" class="small">SHA-256 checksums</a>
+</div>
+<div><h3>Run the checks locally</h3>
+<p>Extract the ZIP, open its main folder and use Python 3.12 with assertions enabled.</p>
+<pre><code>python -m pip install numpy mpmath
+python master.py
+python check.py
+python check_witness.py</code></pre>
+<p class="fine">The first script solves the equation. The other two check the numerical identities and a six-weight counterexample using exact intervals. The full README also covers the other tests and both companion papers.</p>
+<details><summary>What is included in the download?</summary><p>The archive contains the paper, its typesetting source, numeric inputs, verification code and a README. The checks reproduce the stated calculations using recorded inputs. Repeating neural inference requires a separate model and test environment.</p></details>
+</div>
+</section>
+<section class="band bottom"><div><div class="eyebrow">Companion studies</div><h2>Read the other papers</h2><div class="papers"><a href="https://grapheneaffiliate.github.io/precisiongpt/selection/"><span>Which blocks should split?</span><small>13 pp.</small></a><a href="https://grapheneaffiliate.github.io/precisiongpt/reversals/"><span>When does the best split change?</span><small>11 pp.</small></a></div></div><div><h3>From the equations to a working model</h3><p>In a separate CPU experiment, moving a correction before activation rounding improved GPT-2’s match to the teacher distribution. The tuned comparison model answered three more last-word questions correctly. Energy remains unmeasured.</p><p><a href="../optimizer-results.pdf">Read the 10-page applied study</a> &nbsp; · &nbsp; <a href="../precision-optimizer.zip" download>Download the implementation</a></p><p><a href="https://grapheneaffiliate.github.io/precisiongpt/">Try PrecisionGPT on your CPU</a> &nbsp; · &nbsp; <a href="https://github.com/grapheneaffiliate/precisiongpt">GitHub repository</a></p></div></section>
+</main>
+<footer><div class="inner foot"><span>PrecisionGPT Research &nbsp; · &nbsp; AI-assisted draft for independent review</span><span><a href="#top">Back to top</a> All calculations run in your browser.</span></div></footer>
+</body></html>

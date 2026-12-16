@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#221943">
+<title>When does the best split change? · PrecisionGPT Research</title>
+<meta name="description" content="See two groups trade places three times as the error budget changes, then test the observed transitions in GPT-2.">
+<meta property="og:title" content="When does the best split change?"><meta property="og:description" content="See two groups trade places three times as the error budget changes, then test the observed transitions in GPT-2.">
+<meta property="og:url" content="https://grapheneaffiliate.github.io/precisiongpt/reversals/">
+<meta property="og:image" content="https://grapheneaffiliate.github.io/precisiongpt/reversals/precisiongpt-share-v1.png">
+<meta property="og:image:secure_url" content="https://grapheneaffiliate.github.io/precisiongpt/reversals/precisiongpt-share-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The winning pair switches from B to A, back to B and then to A as the uniform reference increases.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When does the best split change?">
+<meta name="twitter:description" content="See two groups trade places three times as the error budget changes, then test the observed transitions in GPT-2.">
+<meta name="twitter:image" content="https://grapheneaffiliate.github.io/precisiongpt/reversals/precisiongpt-share-v1.png">
+<meta name="twitter:image:alt" content="The winning pair switches from B to A, back to B and then to A as the uniform reference increases.">
+<link rel="canonical" href="https://grapheneaffiliate.github.io/precisiongpt/reversals/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="PrecisionGPT Research">
+<link rel="image_src" href="https://grapheneaffiliate.github.io/precisiongpt/reversals/precisiongpt-share-v1.png">
+<meta property="og:locale" content="en_US">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head><body id="top" class="cross">
+<a href="#main" class="skip">Skip to article</a>
+<header><div class="inner mast"><a class="identity" href="https://grapheneaffiliate.github.io/precisiongpt/allocation/"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="33" viewBox="0 0 35 33" fill="none" aria-hidden="true"><path d="M2 23V11h6v12zm11 6V4h6v25zm11-4V8h6v17z" fill="currentColor"/><path d="M2 28.5h6m16-25h6" stroke="currentColor" stroke-width="2.8"/></svg>PrecisionGPT<span>Research</span></a><nav class="topnav" aria-label="Research series"><a href="https://grapheneaffiliate.github.io/precisiongpt/allocation/" >Allocation</a><a href="https://grapheneaffiliate.github.io/precisiongpt/selection/" >Selection</a><a href="#top" aria-current="page">Reversals</a><a href="#files">Downloads</a></nav></div></header>
+<main class="inner" id="main">
+<div class="hero">
+<div class="intro"><div class="eyebrow">A sharp bound on ranking reversals</div>
+<h1>When does the best split change?</h1>
+<p class="lead">Give one of two pairs the freedom to use separate bitwidths. As the reference width increases, the better pair can switch <strong>three times</strong>. Under the quadratic law, that is the maximum unless the two choices always tie.</p>
+<div class="actions"><a class="cta" href="crossings.pdf">Read the paper</a><a href="crossing-replication.zip" download class="cta secondary">Data &amp; code</a></div>
+<div class="meta">11 pages &nbsp; · &nbsp; Research draft &nbsp; · &nbsp; 16 December 2026</div>
+</div>
+<figure class="instrument">
+<div class="flex"><h2>Which split saves more?</h2><span class="figure-sub">Four-component example</span></div>
+<div class="big" id="choice">Pair A wins</div>
+<p class="caption" id="lead">By 290.52 millionths of a bit per weight</p>
+<svg class="plot" id="curve" viewBox="0 0 508 224" role="img" aria-label="The signed cost gap crosses zero three times."></svg>
+<div class="legend"><span>Cost of B minus A</span><span>Tie</span></div>
+<div class="rangehead"><label for="width">Uniform reference width</label><output id="w" for="width">2.00 bits</output></div>
+<input id="width" type="range" min="1" max="4" value="2" step=".01">
+<figcaption class="axis"><span>1 bit</span><span>4 bits</span></figcaption>
+</figure>
+</div>
+<section class="band split">
+<div><div class="eyebrow">The example</div>
+<h2>Four components, three reversals</h2>
+<p>Split one pair into two independent widths. Keep the other pair tied. The bits can vary continuously, and both alternatives have the same total distortion allowance.</p>
+<p>At one bit, splitting B costs less. A wins at two bits, B at three, then A at four. The differences are small, yet each sign is certified by rational bounds.</p>
+</div>
+<div>
+<h3>Compare the two optimized costs</h3>
+<p>The curve shows the cost difference in millionths of a bit per weight. Above zero, A uses fewer bits. Move the slider or choose a reference width.</p>
+<div class="steps" id="anchors" role="group" aria-label="Uniform reference widths"><button type="button" data-b="1">1 bit</button><button type="button" data-b="2">2 bits</button><button type="button" data-b="3">3 bits</button><button type="button" data-b="4">4 bits</button></div>
+<dl class="stats" aria-live="polite"><div><dt>Winner</dt><dd id="winner">A</dd></div><div><dt>Cost of A</dt><dd id="ca">1.292287</dd></div><div><dt>Cost of B</dt><dd id="cb">1.292578</dd></div></dl>
+<p class="small">Costs use modeled bits per weight. The browser uses floating-point arithmetic. The paper’s interval proof places one tie in each of these ranges.</p>
+<table class="table" aria-label="Certified tie intervals in reference bits">
+<thead><tr><th>Winner</th><th>Lower end</th><th>Upper end</th></tr></thead>
+<tbody><tr><td>B → A</td><td>1.1958794</td><td>1.1958799</td></tr><tr><td>A → B</td><td>2.8172289</td><td>2.8172294</td></tr><tr><td>B → A</td><td>3.5198193</td><td>3.5198198</td></tr></tbody></table>
+<details><summary>Recreate this example</summary>
+<p>The four cost shares are (40,785, 12,199, 45,423, 1,593) divided by 100,000. The sensitivity shares are (242, 66,507, 354, 32,897) divided by 100,000. The first two entries make pair A, the last two pair B.</p>
+<p>Sum both kinds of shares within the tied pair. Minimize the cost-weighted mean width with distortion Σ q<sub>i</sub> / (2<sup>bᵢ</sup> − 1)² at most (2<sup>B</sup> − 1)<sup>−2</sup>. Repeat after switching which pair is tied.</p></details>
+</div>
+</section>
+<section class="band split">
+<div>
+<div class="eyebrow">GPT-2 profiles</div>
+<h2>How often did the winner change?</h2>
+<p>For 32 of the 44 choices of profile and block count, the same selection won at every positive reference width. The remaining 12 produced 13 changes of winner.</p>
+<p>Here, each selected block can use distinct widths for four projections. The proof for two pairs does not set a three-switch limit for a competition among many sets.</p>
+<button type="button" id="change">Show the two-switch case</button>
+</div>
+<div>
+<div class="selectors"><label>Sensitivity profile<select id="profile"><option value="trace">Total trace</option><option value="trace_avg">Trace per weight</option><option value="directional">Directional</option><option value="isolated">Isolated KL</option></select></label><label>Free blocks<select id="cut"></select></label></div>
+<div class="rangehead"><label for="gptwidth">Uniform reference width</label><output for="gptwidth" id="gv">2.00 bits</output></div>
+<input type="range" id="gptwidth" min=".01" max="7" step=".01" value="2">
+<div class="axis small"><span>0.01 bits</span><span>7 bits</span></div>
+<p class="small" id="selection" aria-live="polite"></p>
+<div id="chips" class="chips" role="group"></div>
+<div id="events"></div>
+<p class="small">Only changes to the winning set are listed. Three other pairwise ties in the data leave the best selection unchanged. The download includes all 16 intervals.</p>
+</div>
+</section>
+<section class="band bottom">
+<div><div class="eyebrow">The proof</div><h2>Why three is the limit</h2>
+<p>For two children, the split’s sensitivity profile can be represented by a triangular function with three corners. Subtracting two such functions leaves at most six corners. The two outside values are zero, so the remaining four values can change sign at most three times.</p></div>
+<div><h3>From signs to ties</h3>
+<p>The paper shows that the transformation from those profiles to price advantages cannot increase the count for positive integer exponents. It then transfers the tie count to optimized costs at a common error budget. The constructed example reaches the bound at exponent two.</p>
+<p>Two identical cost curves tie everywhere. The count applies to distinct curves under the stated continuous law. A packed implementation or a different error law needs separate analysis.</p>
+<p><a href="crossings.pdf#page=5">Read the proof and example</a> &nbsp; · &nbsp; <a href="phases.json" download>Get the GPT-2 intervals</a></p>
+</div></section>
+
+
+<section class="band bottom" id="files">
+<div><div class="eyebrow">Reproduction</div><h2>Check the result</h2>
+<p class="paper-title">How often can the best precision split change?. The paper and supporting files are available directly, without an account.</p>
+<div class="illustration"><a href="precisiongpt-share-v1.png" download aria-label="Download the share image"><img src="precisiongpt-share-v1.png" loading="lazy" width="1200" height="630" alt="The winning pair switches from B to A, back to B and then to A as the uniform reference increases."></a></div><div class="downloads"><a href="crossings.pdf" download><span>Research paper · PDF</span><small>196 KB</small></a><a href="crossing-replication.zip" download><span>Source, data and tests · ZIP</span><small>317 KB</small></a><a href="phases.json" download><span>Switch intervals · JSON</span><small>11 KB</small></a><a href="complete.pdf" download><span>All three papers · PDF</span><small>716 KB</small></a><a href="precisiongpt-share-v1.png" download><span>Share image · PNG</span><small>167 KB</small></a></div><a href="SHA256SUMS.txt" class="small">SHA-256 checksums</a>
+</div>
+<div><h3>Run the checks locally</h3>
+<p>Extract the ZIP, open its main folder and use Python 3.12 with assertions enabled.</p>
+<pre><code>python verify.py</code></pre>
+<p class="fine">The verifier checks the sign at each end of the three tie intervals, the two-pair example and all recorded GPT-2 transitions. The script uses only the Python standard library.</p>
+<details><summary>What is included in the download?</summary><p>The archive contains the paper, its typesetting source, numeric inputs, verification code and a README. The checks reproduce the stated calculations using recorded inputs. Repeating neural inference requires a separate model and test environment.</p></details>
+</div>
+</section>
+<section class="band bottom"><div><div class="eyebrow">Companion studies</div><h2>Read the other papers</h2><div class="papers"><a href="https://grapheneaffiliate.github.io/precisiongpt/allocation/"><span>One equation for mixed precision</span><small>20 pp.</small></a><a href="https://grapheneaffiliate.github.io/precisiongpt/selection/"><span>Which blocks should split?</span><small>13 pp.</small></a></div></div><div><h3>From the equations to a working model</h3><p>In a separate CPU experiment, moving a correction before activation rounding improved GPT-2’s match to the teacher distribution. The tuned comparison model answered three more last-word questions correctly. Energy remains unmeasured.</p><p><a href="optimizer-results.pdf">Read the 10-page applied study</a> &nbsp; · &nbsp; <a href="precision-optimizer.zip" download>Download the implementation</a></p><p><a href="https://grapheneaffiliate.github.io/precisiongpt/">Try PrecisionGPT on your CPU</a> &nbsp; · &nbsp; <a href="https://github.com/grapheneaffiliate/precisiongpt">GitHub repository</a></p></div></section>
+</main>
+<footer><div class="inner foot"><span>PrecisionGPT Research &nbsp; · &nbsp; AI-assisted draft for independent review</span><span><a href="#top">Back to top</a> All calculations run in your browser.</span></div></footer>
+</body></html>

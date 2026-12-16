@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One equation for mixed precision</title>
-<meta name="description" content="Explore a finite-rate mixed-precision identity, test a bit budget, and read the derivations and counterexamples."><meta name="referrer" content="no-referrer"><style>
+<html lang="en" prefix="og: https://ogp.me/ns#"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One equation for mixed precision</title>
+<meta name="description" content="Explore a finite-rate mixed-precision identity, test a bit budget, and read the derivations and counterexamples."><meta name="referrer" content="no-referrer"><meta property="og:type" content="article"><meta property="og:site_name" content="PrecisionGPT Research"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="One equation for mixed precision"><meta property="og:description" content="Explore a finite-rate mixed-precision identity, test a bit budget, and read the derivations and counterexamples.">
+<meta property="og:url" content="https://grapheneaffiliate.github.io/precisiongpt/math/">
+<meta property="og:image" content="https://grapheneaffiliate.github.io/precisiongpt/allocation/precisiongpt-share-v1.png">
+<meta property="og:image:secure_url" content="https://grapheneaffiliate.github.io/precisiongpt/allocation/precisiongpt-share-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="For a two-layer example, the model saves 0.269 bits per weight at a reference width of 1.769 bits.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One equation for mixed precision">
+<meta name="twitter:description" content="Explore a finite-rate mixed-precision identity, test a bit budget, and read the derivations and counterexamples.">
+<meta name="twitter:image" content="https://grapheneaffiliate.github.io/precisiongpt/allocation/precisiongpt-share-v1.png">
+<meta name="twitter:image:alt" content="For a two-layer example, the model saves 0.269 bits per weight at a reference width of 1.769 bits.">
+<link rel="canonical" href="https://grapheneaffiliate.github.io/precisiongpt/math/">
+<link rel="image_src" href="https://grapheneaffiliate.github.io/precisiongpt/allocation/precisiongpt-share-v1.png">
+<style>
 *{box-sizing:border-box}
 :root{--navy:#172d42;--teal:#006e63;--rust:#a54c20;--muted:#47616e;--paper:#fff;--rule:#ccdedc}
 body{margin:0;background:#f3f7f6;font:16px/1.5 system-ui,sans-serif;color:var(--navy)}
@@ -47,6 +63,7 @@ footer{border-top:1px solid var(--rule);padding-top:17px}
 <h1>One equation for mixed precision</h1>
 <p>How much storage can varying precision save at a fixed modeled error? Use the formula sheet for the result, or the complete edition for the proofs and counterexamples.</p>
 <nav><a href="complete.pdf" target="_blank" rel="noopener">Read 44-page edition</a><a href="complete.pdf" download>Download full PDF</a><a href="formula-sheet.pdf" target="_blank" rel="noopener">One-page formula</a><a href="reference.pdf" target="_blank" rel="noopener">20-page guide</a><a href="math-source.zip" download>Source &amp; checks</a></nav>
+<p>Interactive papers &nbsp; <a href="../allocation/">Allocation</a> &nbsp; · &nbsp; <a href="../selection/">Block selection</a> &nbsp; · &nbsp; <a href="../reversals/">Ranking reversals</a></p>
 <p><a href="../">Run the discrete precision optimizer →</a></p>
 <div class="sheet">
 <div class="math" aria-label="G of B equals minimum over u of mean binary relative entropy plus m over gamma times relative entropy of tilted p against q"><span><i>G</i>(<i>B</i>) =</span><span class="mn">min<small>0 &lt; uᵢ &lt; 1</small></span><span>{ &nbsp;𝔼<sub>p</sub> kl(<i>u</i> ∥ <i>K</i>)</span><span>+ &nbsp;(<i>m</i>/γ) KL(<i>p</i><sup>u</sup> ∥ <i>q</i>) &nbsp;}</span></div>
