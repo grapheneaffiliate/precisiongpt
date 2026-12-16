@@ -1,0 +1,6 @@
+* -text
+*.pdf binary
+*.zip binary
+*.png binary
+*.npz binary
+*.csv -text

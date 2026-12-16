@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One equation for mixed precision</title>
+<meta name="description" content="Explore a finite-rate mixed-precision identity, test a bit budget, and read the derivations and counterexamples."><meta name="referrer" content="no-referrer"><style>
+*{box-sizing:border-box}
+:root{--navy:#172d42;--teal:#006e63;--rust:#a54c20;--muted:#47616e;--paper:#fff;--rule:#ccdedc}
+body{margin:0;background:#f3f7f6;font:16px/1.5 system-ui,sans-serif;color:var(--navy)}
+main{max-width:1010px;margin:auto;padding:28px 26px 60px}
+.kicker{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.115em;color:var(--teal);text-transform:uppercase}
+h1,h2{font:600 clamp(33px,4.6vw,52px)/1.1 Georgia,serif;margin:10px 0;letter-spacing:-.028em}
+h2{font-size:27px;margin:0 0 6px}
+p{margin:7px 0 14px;color:var(--muted)}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+nav a,button{padding:10px 15px;border-radius:7px;border:1px solid #a4c4c1;background:white;color:var(--teal);text-decoration:none;text-align:center;font:600 14px/1.45 system-ui,sans-serif;cursor:pointer}
+nav a:first-child{background:var(--teal);color:white;border:1px solid var(--teal)}
+button:hover,nav a:not(:first-child):hover{background:#e4f2ef}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e39145;outline-offset:3px}
+.sheet{border:1px solid var(--rule);background:var(--paper);border-radius:12px;padding:26px;margin:19px 0}
+.math{font-family:Georgia,serif;font-size:clamp(15px,2.7vw,26px);display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 8px;background:#eaf5f2;padding:22px 8px;border-radius:8px}
+.sym{font-style:italic}
+.mn{display:inline-grid;place-items:center}
+.mn small{font-size:.6em;line-height:1}
+.math sub,.math sup{font-size:.6em}
+#bd{font-family:Georgia,serif;text-align:center;margin:11px 0 18px}
+label,output{font-size:14px;font-weight:620}output{font-variant-numeric:tabular-nums;color:var(--teal);float:right}
+input,select{width:100%;accent-color:var(--teal);font:inherit;font-size:15px;color:var(--navy);margin:8px 0 3px}
+select{padding:10px 8px;border-radius:6px;background:white;border:1px solid #99b8b5}
+input{height:26px}
+.controls,.stats,.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.stats{grid-template-columns:1fr 1fr 1fr;gap:12px;border-top:1px solid var(--rule);margin:22px 0 12px;padding-top:13px}
+.stats strong{display:block;font:600 clamp(24px,3.5vw,33px)/1.4 Georgia,serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.stats .key{color:var(--teal)}
+.small,.stats span,footer{font-size:14px;color:var(--muted)}
+#bar{display:flex;height:14px;border-radius:4px;overflow:hidden;max-width:100%;background:#cedfdb}
+#blue{background:var(--teal)}#amber{background:var(--rust)}
+.pill{display:inline-block;height:10px;width:10px;border-radius:2px;margin:0 6px 0 0}
+#desc{white-space:pre-wrap}
+code,pre{font:13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap;background:#edf3f3;padding:10px;border-radius:5px}
+h3{font-size:17px;margin:0 0 5px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+footer{border-top:1px solid var(--rule);padding-top:17px}
+@media(max-width:590px){main{padding:19px 13px 36px}.sheet{padding:16px}.cols,.controls{grid-template-columns:1fr;gap:9px}.stats{gap:8px}.stats strong{font-size:21px}.stats span{font-size:12.5px}.math{padding:14px 3px;gap:4px}.math .mbr{display:none}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}nav a{padding:10px 4px;font-size:13px}#bd{font-size:15px}footer{font-size:13px}}
+@media print{.sheet{break-inside:avoid}nav,button,details,footer{display:none} body{background:white}}
+</style></head>
+<body><main>
+<div class="kicker">Mathematical reference &nbsp; / &nbsp; PrecisionGPT</div>
+<h1>One equation for mixed precision</h1>
+<p>How much storage can varying precision save at a fixed modeled error? Use the formula sheet for the result, or the complete edition for the proofs and counterexamples.</p>
+<nav><a href="complete.pdf" target="_blank" rel="noopener">Read 44-page edition</a><a href="complete.pdf" download>Download full PDF</a><a href="formula-sheet.pdf" target="_blank" rel="noopener">One-page formula</a><a href="reference.pdf" target="_blank" rel="noopener">20-page guide</a><a href="math-source.zip" download>Source &amp; checks</a></nav>
+<p><a href="../">Run the discrete precision optimizer →</a></p>
+<div class="sheet">
+<div class="math" aria-label="G of B equals minimum over u of mean binary relative entropy plus m over gamma times relative entropy of tilted p against q"><span><i>G</i>(<i>B</i>) =</span><span class="mn">min<small>0 &lt; uᵢ &lt; 1</small></span><span>{ &nbsp;𝔼<sub>p</sub> kl(<i>u</i> ∥ <i>K</i>)</span><span>+ &nbsp;(<i>m</i>/γ) KL(<i>p</i><sup>u</sup> ∥ <i>q</i>) &nbsp;}</span></div>
+<p id="bd">K = 1 − 2<sup>−B</sup> &nbsp; · &nbsp; m = Σ pᵢuᵢ &nbsp; · &nbsp; pᵘᵢ = pᵢuᵢ / m</p>
+<div class="controls">
+<label>Sensitivity profile<select id="profile"><option value="hand">Two groups · worked example</option><option value="trace">GPT-2 · trace, 12 blocks</option><option value="trace_avg">GPT-2 · trace per weight, 12 blocks</option><option value="directional">GPT-2 · directional, 12 blocks</option><option value="isolated">GPT-2 · isolated KL, 12 blocks</option><option value="equal">Uniform optimum · different group sizes</option></select></label>
+<label>Uniform width B <output for="width" id="B"></output><input id="width" type="range" value="1.76906" min=".01" max="12" step=".000001"></label></div>
+<div class="stats" aria-live="polite"><div class="key"><span>Bits saved / weight</span><strong id="gain"></strong></div><div><span>Mean optimal bits</span><strong id="cost"></strong></div><div><span>High-rate ceiling</span><strong id="ceiling"></strong></div></div>
+<div id="bar"><div id="blue"></div><div id="amber"></div></div>
+<p class="small"><span class="pill" style="background:var(--teal)"></span>Binary term <b id="bin"></b> &nbsp; + &nbsp; <span class="pill" style="background:var(--rust)"></span>Weighted KL <b id="cat"></b></p>
+<p class="small" id="desc"></p>
+<button id="reset">Restore worked example</button> <a href="formula-sheet.pdf" download style="display:inline-block;margin:9px 0 0 6px;font-size:14px">Save PDF</a>
+</div>
+<div class="cols">
+<div class="sheet" style="margin-top:0"><h2>How to read it</h2><p>Count weights with <i>p</i> and sensitivity with <i>q</i>. The first term measures departure from the uniform setting. The second measures how allocated error differs from sensitivity. Both use base 2.</p><p class="small">This calculator fixes γ = 2. The optimal widths are −log₂(1 − uᵢ). They can be fractional. Energy and measured accuracy need independent tests.</p><details><summary>Copy the equation</summary><pre id="latex">\boxed{G(B)=\min_{0&lt;u_i&lt;1}\left\{\mathbb E_p\,\mathrm{kl}(u\Vert K)+\frac{m}{\gamma}\mathrm{KL}(p^u\Vert q)\right\}}</pre><a href="equation.md" download>Download the Markdown</a></details></div>
+<div class="sheet" style="margin-top:0"><h2>When a ranking fails</h2><p>The margin test excluded every third choice at the 13 recorded GPT-2 reversals. Page 14 gives a six-weight example where the unique best split never ranks first at any fixed price.</p><p><a href="one-price.pdf">Note I &nbsp;·&nbsp; One fixed price</a><br><a href="crossings.pdf">Note II &nbsp;·&nbsp; Ranking reversals</a></p></div>
+</div>
+<footer>Research draft &nbsp;·&nbsp; 16 December 2026 &nbsp;·&nbsp; All calculations here run locally in your browser.</footer>
+<script>
+const profiles={"hand": [[0.5, 0.5], [0.06896551724137931, 0.9310344827586207]], "equal": [[0.2, 0.8], [0.2, 0.8]], "trace": [[0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333], [0.17996750723196658, 0.08268505519772085, 0.13027629229849727, 0.10622867782391474, 0.0953873949434938, 0.10119942614348304, 0.08473468196722239, 0.05742121579906296, 0.05130053189061275, 0.03808899270057728, 0.03428248265976753, 0.038427741343680794]], "trace_avg": [[0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333], [0.3109705731289488, 0.07207718945216528, 0.11470625361926337, 0.09513308348513212, 0.08059581652569667, 0.08896055423480415, 0.06562979841925479, 0.044025699593686615, 0.04065544798696195, 0.02948081154123653, 0.026426387162906864, 0.03133838484994282]], "directional": [[0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333], [0.06034602335080111, 0.07316624576177641, 0.11019734891001157, 0.10878178551247997, 0.1389276641187994, 0.07928714065712446, 0.09471045333853356, 0.07003832641613685, 0.056176936372364136, 0.059393808200304606, 0.06454658987736477, 0.08442767748430316]], "isolated": [[0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333, 0.08333333333333333], [0.06366809788825634, 0.07425900099902634, 0.13614838566408796, 0.09668911236275651, 0.07758743504656966, 0.10101513660275303, 0.09153653756520666, 0.07721842509068778, 0.06984262991324255, 0.06565844871126802, 0.06631037851679618, 0.08006641163934904]]};
+const $=id=>document.getElementById(id), handB=Math.log2(1+Math.sqrt(29/5));
+function go(override){
+ let B=override===undefined?Number($('width').value):override;const name=$('profile').value,[p,q]=profiles[name];
+ let K=1-Math.pow(2,-B), t=Math.expm1(Math.LN2*B), x=Math.log(K),u,m;
+ function step(x){
+ u=q.map((qi,i)=>{const z=qi/p[i]*t*t*Math.exp(x);let lo=0,hi=1; for(let n=0;n<57;n++){let v=(lo+hi)/2;if(v*v*v<z*(1-v)*(1-v))lo=v;else hi=v}return (lo+hi)/2});
+ m=u.reduce((s,v,i)=>s+p[i]*v,0);
+ }
+ for(let n=0;n<52;n++){step(x);let h=Math.log(m)-x;if(Math.abs(h)<1e-14)break;x+=1.2*h}
+ const mean=fun=>p.reduce((s,pi,i)=>s+pi*fun(pi,u[i],i),0);
+ let bin=mean((pi,ui)=>ui*Math.log2(ui/K)+(1-ui)*Math.log2((1-ui)/(1-K)));
+ let cat=mean((pi,ui,i)=>ui/2*Math.log2(pi*ui/(m*q[i])));
+ let cost=mean((pi,ui)=>-Math.log2(1-ui));
+ let ceil=mean((pi,ui,i)=>.5*Math.log2(pi/q[i]));
+ let gain=Math.max(0,bin+cat), widths=u.map(ui=>-Math.log2(1-ui));
+ let b=v=>Math.max(0,v).toFixed(6);
+ $('B').textContent=B.toFixed(4)+' bits';$('gain').textContent=b(gain);$('cost').textContent=b(cost);$('ceiling').textContent=b(ceil);
+ $('blue').style.width=(gain>1e-13?100*bin/gain:0)+'%';$('amber').style.width=(gain>1e-13?100*cat/gain:0)+'%';
+ $('bin').textContent=b(bin);$('cat').textContent=b(cat);
+ $('desc').textContent='Optimal widths in bits  ·  '+widths.map(t=>t.toFixed(3)).join(', ')+'\nError shares  ·  '+u.map((ui,i)=>(100*ui*p[i]/m).toFixed(1)+'%').join(', ');
+}
+function loadProfile(){const hand=$('profile').value==='hand';$('width').value=hand?handB:4;go(hand?handB:4)}
+$('reset').onclick=()=>{$('profile').value='hand';loadProfile()};$('profile').onchange=loadProfile;$('width').oninput=()=>go();loadProfile();
+</script></main></body></html>
