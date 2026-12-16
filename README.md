@@ -25,6 +25,10 @@ The adjusted 95% intervals for the last two reductions were 10.57–17.46% and 4
 
 For the models in this graphic, extract the [Field kit](https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-Field.zip). Use Python 3.11+ to run **python recover.py --download field** from that folder. It verifies the pinned GPT-2 source and restores the shared vocabulary. Use the executables in that kit for the new format. The [instructions](research/v11/field/START-HERE.txt) include an offline option and the one-basis control. The published scores use the CPU research engine. The desktop programs passed a short generation check on Linux and under Wine.
 
+### Measure the four-basis model on one PC
+
+[Download Field Meter 1](https://github.com/grapheneaffiliate/precisiongpt/archive/refs/tags/field-meter-v1.zip) · [Quick start and optional Claude Code setup](field-meter/README.md). The self-contained kit includes both equal-size GPT-2 models, a CPU test and an offline results page. **Q** checks the machine and forecasts runtime. **E** combines timing with longer windows for a separate HWiNFO package-power log. The Windows binary was checked under Wine on Linux. Physical energy savings remain unverified.
+
 ### A separate compact model
 
 Extract the [Windows and Linux x64 ZIP](https://github.com/grapheneaffiliate/precisiongpt/raw/refs/tags/v1.1.0/downloads/PrecisionGPT-v1.1.0-CPU-x64.zip). It includes both programs, a tokenizer, C++ source, notices and the complete **92,422,912-byte** model. On Windows open PrecisionGPT.exe. On Linux run ./PrecisionGPT-Linux. Use a Haswell-compatible CPU with AVX2, FMA, F16C, BMI1/2, LZCNT and POPCNT. The builds are unsigned. Windows validation ran under Wine on Linux. GPT-2 is a 2019 completion model that can produce inaccurate or offensive text.
