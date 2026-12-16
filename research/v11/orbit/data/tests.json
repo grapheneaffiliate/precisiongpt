@@ -1,0 +1,11 @@
+{
+  "matrices": 448,
+  "permutations": 378432,
+  "nodes": 4068,
+  "products": 1291950,
+  "maxima": 160,
+  "price_terms": 96,
+  "lengths": 1235,
+  "packets": 6,
+  "bad_packets": 18
+}

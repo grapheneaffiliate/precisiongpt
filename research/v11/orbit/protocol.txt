@@ -1,0 +1,90 @@
+How close can an eight-bit record come to a rate-distortion converse?
+
+Scope and order
+This is a new experiment. The previous 96 WikiText-2 predictions and synthetic
+inputs were development data for this design. They were used to choose the
+format, numerical parameters and decision margins. The 32 C4 documents below
+are new, sampled from a different C4 validation shard. PGR2 is the frozen
+grouped format of the earlier experiment. PGR4 is an adaptive tree format
+based on a square-root coordinate. The current test covers these two encoders
+and the uniform-permutation thought experiment. It does not test weights,
+inference speed, energy, extra training or general model performance.
+
+One claim to try to break
+On every source, the new record is within one bit per vocabulary entry of
+the minimum expected bits needed by any prefix-free code for a uniformly
+random relabeling at its forward KL. Also test that mean excess length is
+below 0.65 bits per entry on each model, and that the new record improves
+mean measured KL by more than 20 percent over PGR2 on each model. Fail the
+combined claim if any individual certificate fails, if a decision threshold
+is missed or if either panel is incomplete.
+
+Information bound
+Fix the predicted vector p. Uniformly permute its entries. The comparator
+may be given the sorted values of p for free. It may be randomized and
+use arbitrary scalar or vector representations. It may have independent
+shared randomness. It must communicate the permutation-dependent information
+in a prefix-free message or a fixed-length record. No further information
+correlated with the realized permutation is free. Take expectation over the
+permutation and any randomization. The comparison asks about this source
+law, not arbitrary token IDs drawn from natural language. Each context is
+a distinct experiment. Do not assume independent relabelings model a shared
+vocabulary across many positions. No result is claimed for arbitrary source
+distributions, prompt-aware decoding or recomputation.
+
+With natural logs let d(x,y)=x log(x/y)-x+y. For any positive price lambda
+and 0<v_i<1 such that sum_i v_i exp(-lambda*d(p_i,y)) <= 1 for every y>0,
+a code at expected KL <= D has mean length in bits at least
+
+   [log(n!) - lambda D + sum_i (1 + log(v_i)/(1-v_i))] / log(2).
+
+Use D equal to an upper enclosure on the exact packet KL. Use lambda*D
+= (15/32)*n. The proof is by conditional entropy with a uniformly random
+revelation order and one-dimensional maximization. For each source verify the
+continuum of kernel constraints with conservative integer bounds. Check
+signed logarithm enclosures on all stored masses and conditional probabilities.
+Keep the weights, packet, and input in a jointly permuted archive. Check its
+hash. Recheck the inequality from the saved data without scipy or the solver.
+
+Inputs
+Use the pinned English C4 validation file 00002 of 00008. Choose 32 distinct
+texts by digest, excluding all 4,096 documents used for prior C4 studies.
+Verify token-window digests against earlier C4 windows and the previous
+WikiText-2 test of packet storage. manifest.py fixes document, tokenization,
+start and all PRNG choices. Use one independently selected 65-token window
+per tokenizer per document. Feed the first 64 entries to GPT-2 small and
+Qwen3-0.6B, CPU FP32, four inference threads, batch one, separate prompts.
+Use the original tied vocabulary head and binary64 softmax. Interpret the
+positive output vector divided by its exact sum as p. No next-token label
+enters the encoder or the proof. Pretraining overlap is unknown.
+
+Bit accounting
+The total length for each format is 16+n bytes, with all memberships,
+mass and grid values, tree structure, radix codes, and padding. No external
+dictionary is used by PGR4. A PGR4 leaf uses its stored binary32 mass and
+end ratio in exact arithmetic, with rational conditional probabilities.
+A common permutation of memberships and digits preserves the distribution
+up to the same permutation. This gives a code of that length and distortion
+for every relabeling. PGR2 uses its existing binary64 decoder.
+
+Test statistics
+For both packets report the forward KL from the teacher to the decoded
+binary64 array. Require PGR4 KL to be within 1e-12 nats of the exact
+interval to allow ordinary decoder roundoff. All converse decisions use
+the rational packet. Define the per-entry gap as 8+128/n minus the lower
+bound, rounded outward. Require max gap below 1 in each panel. Require mean
+gap below 0.65 and the ratio of mean PGR4 to mean PGR2 measured KL below
+0.8 separately in each panel. For each of those four mean comparisons
+also require the paired bootstrap upper 98.75th percentile below the same
+threshold. Resample whole contexts, 50,000 draws with seeds 410061 and
+410062. These are approximate bounds with nominal one-sided allocation
+0.0125 each. A deterministic inequality for a saved record needs no bootstrap.
+Any claim about other data is more uncertain than the per-input inequalities.
+
+Secondary
+Report the number of PGR4 wins, teacher argmax agreement and descriptive
+next-token hits for both. Count actual groups and bits including all overhead.
+Keep every valid outcome and any counterexample. After a technical interruption,
+restart only against the same manifest and retained measurements. Inspect
+test conclusions after both panels are complete. If a correction is necessary,
+preserve the old commit and describe the change. No independent priority claim.
