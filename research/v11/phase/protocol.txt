@@ -1,0 +1,58 @@
+A secondary test of normalized stochastic rounding
+
+Status
+This follow-up was designed after the PGR2 trial began. Its design, solver
+and analysis are locked while the original trial runs and before inspection
+of its test scores. It uses the same two datasets as PGR2. This is a stronger
+per-record mathematical comparison on reused examples, not an independent
+replication. Development used the same four validation windows per model,
+synthetic examples and exact derivations. There is no pilot on a test vector.
+
+Inputs
+Use exactly the 64 GPT-2 and 32 Qwen3 reference vectors from the experiment
+at d75e847bd411bc48a8ef3f75af4e0367aa86082e. Their joint relabeling removes
+vocabulary IDs. No comparison needs any token identity. Preserve the given
+order, and charge a complete Huffman label per token even though the records
+in this archive have been relabeled. Arbitrary permutations preserve the
+sizes and the interval proof. Keep the entire vocabulary. Include a 16-byte
+header and one byte per outcome, counting group descriptors, memberships,
+base-C values and padding. A coding error or a missing result fails the test.
+
+Method
+Use the rank groups and alphabet menu of PGR2. Forbid one-level alphabets.
+For group mass P, conditional distribution p and log span w, minimize the
+sum of P (1 - sum p_i^3) w^2 / [24 (C - 1)^2] at the same discrete budget.
+No per-rate inference evaluation, trained parameter or fitted scale. The
+integer ladder only approximates the geometric grid. All claims about the
+actual implementation use its own rational proof. The shift in a group is
+random. Size-bias shared thresholds by the sum of the unnormalized outcomes.
+Repeat this on the vector of binary64 group masses. Require unbiased
+reconstruction in the ideal fair-bit model, interpreting the positive
+binary64 source and the integer decoder in exact normalized arithmetic.
+The seeded draws are examples and never determine the winner.
+
+Decision
+For every record, upper-bound forward KL for every possible PGR3 draw.
+Include rounded masses, group assignments, finite ladder discrepancies
+and every threshold. Compare against a lower bound for the best single
+palette with 256 probability levels and all centers given for free.
+Independently lower-bound the dyadic entropy term with tangent lines.
+Use the same proposed fee as the PGR2 test. Verify every price potential
+inequality with Python integers. Round the upper up and the lower down to
+units of 2^-48 nats. Require strict separation for every context. A missed
+bound is inconclusive. Also apply the same 50 percent aggregate target to
+the ratio of means using conservative bounds, with one-sided 97.5th
+percentiles of 50,000 bootstrap draws per model, seeds 73199 and 73200.
+Retain all misses. No new population claim follows from reusing panels.
+This comparison is to the restricted shared-alphabet class only.
+
+Secondary checks
+Report the number of contexts where the simpler log-span bound suffices.
+Archive a reproducible draw for each vector with seed 190105 + index for
+GPT-2 or 191105 + index for Qwen3. Verify that each draw belongs to the
+allowed set. Report both measured KL directions descriptively. The palette
+comparison uses forward KL only. The deterministic guarantee concerns
+every packet drawn from this encoder on the specified vectors. It excludes
+decoding bugs, random bit failures, runtime efficiency and unknown inputs.
+Rerun a technical interruption on identical inputs and preserve the code
+history for any correction.

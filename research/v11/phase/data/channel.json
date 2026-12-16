@@ -1,0 +1,20 @@
+{
+  "prior": 324,
+  "geometry": 54,
+  "full": 324,
+  "quadrature": 324,
+  "perturbations": 5184,
+  "integer_compositions": 31374,
+  "capacity_derivatives": 80,
+  "orders": [
+    0.07,
+    0.25,
+    0.5,
+    0.9,
+    1.0,
+    1.25,
+    2.0,
+    4.0,
+    11.0
+  ]
+}

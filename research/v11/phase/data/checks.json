@@ -1,0 +1,9 @@
+{
+  "grid_instances": 200,
+  "grid_points": 1458200,
+  "identities": 1000,
+  "forward_witness": 1000,
+  "reverse_witness": 32,
+  "degenerate": 40,
+  "finite_grids": 1000
+}
