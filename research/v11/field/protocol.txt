@@ -1,0 +1,60 @@
+PrecisionGPT • Fixed-size GPT-2 comparison on C4 validation shard 00003
+
+Question and decision
+At exactly 205,805,888 serialized bytes can a half-step grid indexed by one
+byte of correlated signs lower held-out teacher-forward KL? This new test
+uses the four bases determined by multiplication in GF(4). The 18 bytes
+per 32 weights include the sign index, a restricted positive scale and
+16 bytes of nibbles. Activations use Q8_0. The learned biases are in the
+original FP32 fields. There are no additional learned side tables. Model
+bytes exclude shared code, tokenizer, caches and workspace.
+
+Primary endpoints are the ratios of mean KL for this model to five fixed
+controls on the same documents. For a positive result require the upper
+limit of each two-sided Bonferroni-adjusted interval to lie below
+  0.95 versus stock Q4_0, fitted affine Q4_K, the prior row selector and
+       the prior four-matrix update (signed)
+  1.00 versus walsh, the ablation retaining only the unmodified Walsh
+       basis and antipodes. The fitting procedure and storage are otherwise
+       identical, with two unused mask bits in the ablation.
+Report all five. The joint decision is negative if any comparison fails.
+Separately flag if the ordinary two-sided 95% upper limit for perplexity
+relative to any of these controls exceeds 1.01. Perplexity, observed
+top-one next-token hits and agreement with the FP32 teacher are secondary.
+This test says nothing about downstream task parity, speed or energy.
+
+Development
+The concept was selected after previous GPT-2 experiments. On calibration
+features we checked 96 output rows per projection of blocks 0, 5 and 11,
+including a constant-sign control. Four bases improved the penalized
+calibration criterion in all 12 projections. Fit both complete models
+from the same 128 WikiText-2 validation windows at offset 512 used for
+the earlier fixed-size methods. Use teacher features, centered activation
+moments, the previous 0.12 diagonal penalty, four retained scale proposals,
+eight coordinate steps, scale radius ten and three alternating sweeps.
+Keep the incumbent after initialization. Run fitting with one CPU thread.
+No feedback from the fresh C4 data is permitted. Freeze model, analysis,
+protocol, input and source hashes before evaluating the new text.
+
+Evaluation
+Use the pinned English C4 validation shard 00003 of 00008. Permute record
+indices with NumPy default_rng(939700). Choose the first 256 distinct
+texts of at least 65 GPT-2 tokens after excluding the 4,128 distinct
+texts in the previous C4 studies. Uniformly draw one valid start per
+eligible document, seed 939701. Exclude duplicate 65-token windows and
+the corresponding GPT-2 window hashes from those C4 studies. Advance the
+start generator for any window collision. Hash IDs as little-endian int32.
+Exact exclusions do not address near-duplicates or pretraining overlap.
+Use batch one, four CPU threads and a fresh 64-token context for each
+document. Run the actual packed CPU kernels with the same frozen token IDs
+for every arm. Use all 16,384 next-token distributions over 50,257 classes,
+with log-softmax in binary64. KL is in nats per prediction with the FP32
+model as reference. Reuse only complete, digest-matched batches of 32.
+
+Resample whole paired documents 50,000 times with replacement, seed 939702.
+Use the percentile interval with tail probabilities 0.025/5 for each KL
+ratio. Include ordinary 95% limits as well. Perplexity is the exponential
+of mean observed next-token NLL. Publish outcomes even in case of failure.
+No extension of the sample, tuning, interim decision or replacement of a
+control. If a technical error stops verification, preserve the evidence,
+record the correction and rerun the affected checks.

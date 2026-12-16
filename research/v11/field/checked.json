@@ -1,0 +1,8 @@
+{
+  "groups": 65280,
+  "nibbles": 2088960,
+  "distinct": 256,
+  "choices": 3005,
+  "scalar_dots": 30084,
+  "max_normwise": 7.273018193455011e-08
+}
